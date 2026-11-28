@@ -199,6 +199,50 @@ slots.glance = glanceOrder.map(function (slug) {
         "<tr data-slug=\"" + esc(slug) + "\" class=\"eco-open-row\"><td class=\"eco-open m-full\" colspan=\"" + (vCols.length + 3) + "\">" + open + "</td></tr>";
 }).join("");
 slots["glance-caption"] = esc("Governance labels as of " + govModel.as_of + ". " + govModel.note + " Verification statuses as of " + verification.as_of + ". Each row's sources open under it.");
+
+const policy = JSON.parse(fs.readFileSync(path.join(root, "data/policy-defaults.json"), "utf8"));
+const policyBySlug = {};
+(policy.rows || []).forEach(function (row) {
+    if (policyBySlug[row.slug]) throw new Error("policy: duplicate " + row.slug);
+    policyBySlug[row.slug] = row;
+});
+const policyCols = (policy.shared || []).concat(policy.options || []);
+function policyCell(row, col) {
+    var text = row.cells && row.cells[col.id];
+    if (!text) throw new Error("policy cell missing " + row.slug + "/" + col.id);
+    return text;
+}
+function policyHead(cols) {
+    return "<th scope=\"col\">Implementation</th>" + cols.map(function (col) {
+        return "<th scope=\"col\">" + esc(col.name) + "</th>";
+    }).join("");
+}
+function policyBody(slugs, cols) {
+    return slugs.map(function (slug) {
+        var row = policyBySlug[slug];
+        var named = vBySlug[slug];
+        if (!row || !named) throw new Error("policy row missing for " + slug);
+        var isInt = slug === internal;
+        return "<tr data-slug=\"" + esc(slug) + "\"><th scope=\"row\"" + (isInt ? " class=\"internal\"" : "") + ">" + esc(named.name) + "</th>" +
+            cols.map(function (col) {
+                return "<td data-label=\"" + esc(col.name) + "\">" + esc(policyCell(row, col)) + "</td>";
+            }).join("") + "</tr>";
+    }).join("");
+}
+glanceOrder.forEach(function (slug) {
+    if (!policyBySlug[slug]) throw new Error("policy row missing for " + slug);
+    policyCols.forEach(function (col) { policyCell(policyBySlug[slug], col); });
+});
+(policy.option_slugs || []).forEach(function (slug) {
+    if (glanceOrder.indexOf(slug) < 0) throw new Error("policy option slug is not on the page: " + slug);
+});
+slots["policy-head"] = policyHead(policy.shared);
+slots.policy = policyBody(glanceOrder, policy.shared);
+slots["policy-caption"] = esc("Unset relay defaults at each pin, read " + policy.as_of + ". A cell is that default. It is not a score. The page's measured date stays " + data.measured_at + ".");
+slots["policy-knots-head"] = policyHead(policy.options);
+slots["policy-knots"] = policyBody(policy.option_slugs, policy.options);
+slots["policy-knots-caption"] = esc("Options read on the Core-layout trees, " + policy.as_of + ". The other eight pins do not contain these option names.");
+slots["policy-note"] = esc("BLVM's row is the node admission path at c789e8c. blvm-consensus is_standard_tx at 7aeb677 allows one OP_RETURN of at most 83 bytes, and the node pin does not call it. Floresta's mempool accept path checks structure only. Hornet has no relay-policy default. libbitcoin-system's null-data comment says 0 to 80 bytes of data, and the pattern test checks the leading opcode. btcd's minimum relay is satoshis per 1,000 serialized bytes. Roots sets the incremental rate at 100 sat/kvB and the minimum relay at 1,000.");
 slots["verify-note"] = esc(verification.note);
 slots["verify-key"] = vCols.map(function (col) {
     return "<div><dt>" + esc(col.name) + "</dt><dd>" + esc(col.what) + "</dd></div>";
