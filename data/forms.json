@@ -2,7 +2,7 @@
   "schema_version": 1,
   "as_of": "2026-11-12",
   "total_points": 30,
-  "note": "The article's nine forms, in the article's order. Each score is a judgment of a form, not a measurement of a tree. A higher total is not a rank of the implementations on this page. n/a: the article does not score a form it reads as unable to apply to Bitcoin.",
+  "note": "The article's nine forms, in the article's order. Each score is a judgment of a form, not a measurement of an implementation. A higher total does not rank the implementations. n/a: the article does not score a form it reads as unable to apply to Bitcoin.",
   "source": {
     "label": "Bitcoin Has Governance",
     "href": "https://secsovereign.github.io/articles/bitcoin-has-governance/",

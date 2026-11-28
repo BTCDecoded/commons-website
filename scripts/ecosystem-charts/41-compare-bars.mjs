@@ -104,7 +104,7 @@ export default {
             id: "fig-compare-bars",
             headline: trees.length + " measured trees. Program lines, checkout, large files, tests per line, and rules share, as bars.",
             caption: "Each bar chart uses one scale, from zero to the largest measured value on that chart. Orange is BLVM. Checkout is program, test lines, tooling, vendored, and locale, and the bars share the largest checkout. Rules share uses each tree's own cut, so that chart is not a ranking. A rules share that is not measured is named and is not drawn as zero.",
-            measures: "The same five measures as the star above.",
+            measures: "The same five measures as the comparison star.",
             takeaway: "A longer bar is a larger measured number. It is not a score.",
             title: "Code comparisons as bars",
             desc: rows.map(function (t) {
