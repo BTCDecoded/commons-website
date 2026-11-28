@@ -87,9 +87,9 @@ const HINT = {
     "CI jobs": "GitHub Actions jobs at the pin.",
     "Fuzz targets": "Declared fuzz harnesses at the pin."
 };
-function fact(label, text, extra) {
+function fact(label, text, extra, opt) {
     var title = [HINT[label] || "", extra || ""].filter(Boolean).join(" ");
-    return "<div class=\"eco-fact\"><dt>" + esc(label) + "</dt><dd" + (title ? " title=\"" + esc(title) + "\"" : "") + ">" + esc(text) + "</dd></div>";
+    return "<div class=\"eco-fact" + (opt ? " eco-fact-opt" : "") + "\"><dt>" + esc(label) + "</dt><dd" + (title ? " title=\"" + esc(title) + "\"" : "") + ">" + esc(text) + "</dd></div>";
 }
 function liveFact(label, text, extra) {
     if (text === "not measured" || text === "no cut") return "";
@@ -150,14 +150,17 @@ export default {
             if (policyBySlug[row.slug]) throw new Error("cards: duplicate policy " + row.slug);
             policyBySlug[row.slug] = row;
         });
-        const policyCols = (policy.shared || []).concat(policy.options || []);
+        const optionSlug = {};
+        (policy.option_slugs || []).forEach(function (slug) { optionSlug[slug] = true; });
         function policyFacts(slug) {
             var row = policyBySlug[slug];
             if (!row) throw new Error("cards: no policy row for " + slug);
-            return policyCols.map(function (col) {
+            var cols = (policy.shared || []).concat(optionSlug[slug] ? (policy.options || []) : []);
+            return cols.map(function (col) {
                 var text = row.cells && row.cells[col.id];
                 if (!text) throw new Error("cards: policy cell missing " + slug + "/" + col.id);
-                return fact(col.name, text, col.what);
+                var opt = (policy.options || []).some(function (c) { return c.id === col.id; });
+                return fact(col.name, text, col.what, opt);
             });
         }
         const diagramBySlug = {};
@@ -442,7 +445,7 @@ export default {
             id: "fig-cards",
             cls: "ch-wide-fig",
             headline: "The median implementation scores " + med + "% on assurance. One card per implementation.",
-            caption: "The card leads with a short description of what that tree is, then language, license, age, and release, then the three scores. The assurance score carries this page's rank for that tree. Then this page's governance reading, then the layer diagram with the three charts. Relay defaults from the 2026-11-28 reading sit under Other counts. The compare view lines two trees up, and a grey row is the same default. The description is taken from that tree's README at its pin, or from the history already on this page. The reading uses the same mark as the graph. A signature count is one dot per key: orange must sign, gray is another key in the set. BLVM's reading includes the written rule, the governance-node quorum, and the five written repository layers. Every profile then draws the libraries or crates its default node links, in the same panel. On a fork, a light blue shaded dotted outline marks a library whose sources differ from the parent that fork names. A box marked vendored is a path the line counter already treats that way. These drawings are not signature layers. Not classified means this reading did not assign a label. The article's form scores are not copied onto the project. The blvm-node box opens a diagram of that crate. Clicking the open diagram returns to the layer diagram. On a wide card the three charts sit above the layer diagram. On a narrower card they sit beside it. Selecting one replaces the diagram. Selecting it again, or clicking the open chart, returns the diagram. Language, license, and age, when this page states them, are badges on the card. A hatched spoke is not measured, and it is not drawn as zero. A count that is not measured is left off the card. When none of the five comparisons is measured, that chart is left off the card.",
+            caption: "The card leads with a short description of what that tree is, then language, license, age, and release, then the three scores. The assurance score carries this page's rank for that tree. Then this page's governance reading, then the layer diagram with the three charts. Relay defaults from the 2026-11-28 reading sit under Other counts. The seven options read on the Core-layout trees stay on that table, and a card lists them only for those trees. The compare view lines two trees up. It shows one of those options only when both trees were read for it. A grey row is the same default. The description is taken from that tree's README at its pin, or from the history already on this page. The reading uses the same mark as the graph. A signature count is one dot per key: orange must sign, gray is another key in the set. BLVM's reading includes the written rule, the governance-node quorum, and the five written repository layers. Every profile then draws the libraries or crates its default node links, in the same panel. On a fork, a light blue shaded dotted outline marks a library whose sources differ from the parent that fork names. A box marked vendored is a path the line counter already treats that way. These drawings are not signature layers. Not classified means this reading did not assign a label. The article's form scores are not copied onto the project. The blvm-node box opens a diagram of that crate. Clicking the open diagram returns to the layer diagram. On a wide card the three charts sit above the layer diagram. On a narrower card they sit beside it. Selecting one replaces the diagram. Selecting it again, or clicking the open chart, returns the diagram. Language, license, and age, when this page states them, are badges on the card. A hatched spoke is not measured, and it is not drawn as zero. A count that is not measured is left off the card. When none of the five comparisons is measured, that chart is left off the card.",
             html: "<div class=\"eco-cards\">" + cards + "</div>",
             measures: "Assurance counts which of six kinds of evidence each project shows that it follows Bitcoin's rules; it matters because a node that disagrees with the others splits from them.",
             takeaway: cardsTakeaway(rows),
