@@ -1302,10 +1302,17 @@
         .eco-tablefold > summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
         .eco-tablefold[open] > summary { margin-bottom: 0.5rem; }
         .ch-seg-muted { stroke: #8a8a94; stroke-width: 1; }
-        .eco-stab { margin: 0.5rem 0 0; }
+        .eco-stab { margin: 0.5rem 0 0; container-type: inline-size; container-name: stab; }
         .eco-stab-h { margin: 0 0 0.25rem; font-size: 0.9rem; }
         .eco-stab-h .nm { color: #c4c4cc; }
         .eco-stab-meter { display: flex; flex-direction: column; align-items: stretch; gap: 6px; list-style: none; margin: 0; padding: 0; }
+        @container stab (min-width: 34rem) {
+            .eco-stab-meter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 0.55rem; }
+            .eco-stab-meter .eco-stab-seg { min-width: 0; }
+        }
+        @container stab (min-width: 64rem) {
+            .eco-stab-meter { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
         .eco-stab-seg { flex: 1; min-height: 1.5rem; display: flex; align-items: center; justify-content: center; border-radius: 4px; font-size: 0.85rem; border: 1px solid #8a8a94; color: var(--white); }
         .eco-stab-meter .eco-stab-seg { flex: none; justify-content: flex-start; gap: 0.65rem; min-height: 44px; padding: 0.45rem 0.75rem; }
         .eco-stab-name { flex: 1; text-align: left; font-size: 1rem; line-height: 1.3; }
