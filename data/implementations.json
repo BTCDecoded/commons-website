@@ -1804,8 +1804,8 @@
       {
         "slug": "libbitcoin",
         "name": "libbitcoin",
-        "text": "GitHub attributes 8,145 of 10,489 commits on libbitcoin-system to one maintainer, Eric Voskuil, across 66 people. The repository dates from 2013. A code owners file is in the tree.",
-        "basis": "GitHub contributors for libbitcoin/libbitcoin-system, read 2026-11-11. The measured checkout is shallow and starts in 2026-07, so the reading uses the contributor total. The measured commit is 9f9cce3."
+        "text": "GitHub attributes 8,145 of 10,489 commits on libbitcoin-system to one maintainer, Eric Voskuil, across 66 people. The repository dates from 2013-05-15. A code owners file is in the tree.",
+        "basis": "GitHub contributors for libbitcoin/libbitcoin-system, read 2026-11-11. The repository creation time is 2013-05-15, read 2026-11-28. The measured checkout is shallow and starts in 2026-07, so the reading uses the contributor total. The measured commit is 9f9cce3."
       },
       {
         "slug": "hornet",

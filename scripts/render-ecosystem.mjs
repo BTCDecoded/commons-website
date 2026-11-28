@@ -465,7 +465,7 @@ const PROJECT_START = {
     "bitcoin-core": { field: "note", quote: "oldest visible 2009-08-30", date: "2009-08-30" },
     "bitcoin-rs": { field: "note", quote: "repository begins 2026-05-19", date: "2026-05-19" },
     "satd": { field: "history", quote: "repository from 2026-03-17", date: "2026-03-17" },
-    "libbitcoin": { field: "history", quote: "The repository dates from 2013.", date: "2013" },
+    "libbitcoin": { field: "history", quote: "The repository dates from 2013-05-15.", date: "2013-05-15" },
     "hornet": { field: "history", quote: "from 2025-05-03 to 2026-04-15", date: "2025-05-03" },
     "floresta": { field: "history", quote: "The repository dates from 2022-11-22.", date: "2022-11-22" },
     "rbitcoin": { field: "history", quote: "The repository dates from 2026-08-07.", date: "2026-08-07" },
