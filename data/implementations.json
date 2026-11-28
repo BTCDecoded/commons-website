@@ -1744,8 +1744,8 @@
       {
         "slug": "rbitcoin",
         "name": "rbitcoin",
-        "share": 37.2,
-        "who": "rearden-grok bot, 2,576 of 6,930",
+        "share": 82.8,
+        "who": "reardencode and the prompting bot, 5,602 of 6,769",
         "instrument": "commits",
         "span": "repository from 2026-08-07"
       },
@@ -1822,8 +1822,8 @@
       {
         "slug": "rbitcoin",
         "name": "rbitcoin",
-        "text": "GitHub attributes 2,576 of 6,930 contributor commits to the rearden-grok bot. The next account, reardencode, has 1,707. The repository dates from 2026-08-07. Line counts for this tree are not on this week's cut.",
-        "basis": "GitHub contributors for reardencode/rbitcoin, read 2026-11-12."
+        "text": "SECURITY.md says the first-party code was written by AI under the prompting of one person, the reardencode account. GitHub attributes 3,420 contributor commits to the rearden-grok bot and 2,182 to that account, 5,602 of 6,769. The next account has 371. The repository dates from 2026-08-07.",
+        "basis": "SECURITY.md authorship section and GitHub contributors for rbitcoin-org/rbitcoin, read 2026-11-28."
       },
       {
         "slug": "btcd",
@@ -2079,9 +2079,9 @@
       },
       {
         "slug": "rbitcoin",
-        "label": "Not classified",
-        "detail": "Largest share under half. No rule file read.",
-        "basis": "landing: rearden-grok bot, 2,576 of 6,930 (37.2%)."
+        "label": "Single maintainer",
+        "detail": "One person directs the first-party code. That account and its prompting bot are 82.8% of contributor commits.",
+        "basis": "SECURITY.md: first-party code is written under one person's prompting. GitHub contributors, read 2026-11-28: rearden-grok bot 3,420 and reardencode 2,182 of 6,769."
       },
       {
         "slug": "btcd",

@@ -112,7 +112,7 @@
           "field": "implementations.json` `governance_model.labels",
           "what": "A short label for who can change the tree and how.",
           "why": "The people who can land a change are the people who can change the rules the network runs.",
-          "how": "`governance_model.labels[].label`, as of 2026-11-12. The file's note: labels are read from the institution board and the commit and merge shares on this page, and are redone with each reading. Current labels: Commons governance (BLVM); maintainer group with merge rights (Bitcoin Core); foundation, one signing key (Bitcoin Roots); single maintainer (Knots Legacy, Bit-Block, bitcoin-rs, satd, libbitcoin, Hornet); not classified (Floresta, rbitcoin, btcd).",
+          "how": "`governance_model.labels[].label`, as of 2026-11-12. The file's note: labels are read from the institution board and the commit and merge shares on this page, and are redone with each reading. Current labels: Commons governance (BLVM); maintainer group with merge rights (Bitcoin Core); foundation, one signing key (Bitcoin Roots); single maintainer (Knots Legacy, Bit-Block, bitcoin-rs, satd, libbitcoin, Hornet, rbitcoin); not classified (Floresta, btcd). The rbitcoin label was read 2026-11-28. The others stay the 2026-11-12 reading.",
           "caveats_omitted": "contains figures; the page shows them from data",
           "link": "#institution"
         },
