@@ -3,6 +3,68 @@
   "measured_at": "2026-11-12",
   "internal_slug": "blvm",
   "internal_name": "BLVM",
+  "card_lede": [
+    {
+      "slug": "blvm",
+      "text": "A Bitcoin node whose consensus decisions are made in blvm-consensus. Bitcoin Commons is the specification and the governance model, and BLVM is one implementation of that spec.",
+      "basis": "blvm-node README at 36bb40c."
+    },
+    {
+      "slug": "bitcoin-core",
+      "text": "Connects to the Bitcoin peer-to-peer network to download and fully validate blocks and transactions. A wallet and a graphical interface can be built with it. This page treats that tree as the reference implementation.",
+      "basis": "README at f0de87f. The reference line is this page's lineage label."
+    },
+    {
+      "slug": "knots-legacy",
+      "text": "Continues Bitcoin Knots v29.3.knots20260507. Its docs say it makes no consensus changes of its own.",
+      "basis": "governance.history for knots-legacy."
+    },
+    {
+      "slug": "bit-block",
+      "text": "A fork of Bitcoin Knots v29.1.knots20250903 by the Knots Legacy maintainer. Its docs say the changes are local relay and mining policy, not consensus.",
+      "basis": "governance.history for bit-block."
+    },
+    {
+      "slug": "bitcoin-roots",
+      "text": "A patch series on Bitcoin Core v32.1 that carries selected policy features from the Knots 29.3.knots20260507 line. The README names the Plan B Foundation as maintainer.",
+      "basis": "governance.history for bitcoin-roots."
+    },
+    {
+      "slug": "bitcoin-rs",
+      "text": "An independent Bitcoin full node and an embeddable Rust workspace. It owns chainstate, storage, sync, the mempool, mining templates, and the servers.",
+      "basis": "README at 9b8e91ae."
+    },
+    {
+      "slug": "satd",
+      "text": "A Bitcoin full node in Rust, written to be compatible with Bitcoin Core. Its Rust consensus engine decides by default, and libbitcoinkernel shadow-checks scripts.",
+      "basis": "README at f0ea0e5."
+    },
+    {
+      "slug": "libbitcoin",
+      "text": "A set of cross-platform C++ libraries for building Bitcoin applications. This row is libbitcoin-system, the foundational library the others depend on.",
+      "basis": "libbitcoin-system README at 9f9cce3."
+    },
+    {
+      "slug": "hornet",
+      "text": "A minimal executable specification of Bitcoin's consensus rules, in declarative C++ and a domain-specific language. It includes a lightweight node that can perform initial block download.",
+      "basis": "README at 151462fa."
+    },
+    {
+      "slug": "floresta",
+      "text": "A lightweight Bitcoin client that runs as a fully validating node or embeds as a library. It implements Utreexo, and it validates with libbitcoinkernel instead of its own script interpreter.",
+      "basis": "README at cdbcf5a."
+    },
+    {
+      "slug": "rbitcoin",
+      "text": "A Bitcoin full node in Rust for server-side use, with multi-peer initial block download, relay, optional JSON-RPC, and in-process Electrum and Esplora. Consensus and script are a pure-Rust path, around a relational archive.",
+      "basis": "README at ca7bf804."
+    },
+    {
+      "slug": "btcd",
+      "text": "An alternative full node written in Go. It downloads, validates, and relays blocks and transactions, and it does not include a wallet.",
+      "basis": "README at dd169fe."
+    }
+  ],
   "class": "Bitcoin full-node source trees already compared on this machine, plus Bitcoin Core as the secsov baseline and Knots Legacy, Bit-Block, and Bitcoin Roots because those checkouts use Core's src layout. GridPool is outside this class. The 2026-10-01 Commons Pool note is a reward-network request.",
   "tree_methods": [
     {
