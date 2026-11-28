@@ -89,7 +89,7 @@ const HINT = {
 };
 function fact(label, text, extra) {
     var title = [HINT[label] || "", extra || ""].filter(Boolean).join(" ");
-    return "<dt>" + esc(label) + "</dt><dd" + (title ? " title=\"" + esc(title) + "\"" : "") + ">" + esc(text) + "</dd>";
+    return "<div class=\"eco-fact\"><dt>" + esc(label) + "</dt><dd" + (title ? " title=\"" + esc(title) + "\"" : "") + ">" + esc(text) + "</dd></div>";
 }
 function liveFact(label, text, extra) {
     if (text === "not measured" || text === "no cut") return "";
@@ -233,14 +233,19 @@ export default {
             const rank = assuranceRank(a);
             const emblem = "<p class=\"eco-emblem\" title=\"" + esc(rank.why) + "\">" + assuranceEmblem(rank.id) + "<span class=\"eco-emblem-l\"><b>" + esc(rank.label) + "</b><small>" + esc(rank.why) + "</small></span></p>";
             const pickBits = "<span class=\"eco-pick-bits\" hidden><span class=\"eco-gov eco-gov-" + pk.kind + "\" title=\"" + esc(pk.label) + "\"><span class=\"visually-hidden\">" + esc(pk.label) + ". </span>" + govMark(pk.kind) + (pk.keepers ? "<span class=\"eco-keepers\">" + pk.keepers + "</span>" : "") + "</span><span class=\"eco-rel eco-rel-" + rel.id + "\" title=\"" + esc(rel.why) + "\"><span class=\"visually-hidden\">" + esc(rel.label) + ". </span>" + releaseMark(rel.id) + "</span>" + (pk.age ? "<span class=\"eco-pick-age\" title=\"" + esc(pk.from) + "\">" + esc(pk.age) + "</span>" : "") + "</span>";
-            const releaseBadge = "<p class=\"eco-release eco-rel-" + rel.id + "\" title=\"" + esc(rel.why) + "\">" + releaseMark(rel.id) + "<span>" + esc(rel.label) + "</span></p>";
-            function pill(text) {
-                if (!text || text === "not measured" || text === "no cut") return "";
-                return "<li class=\"eco-badge\">" + esc(text) + "</li>";
+            function idChip(kind, value, extra) {
+                if (!value || value === "not measured" || value === "no cut") return "";
+                extra = extra || {};
+                return "<li class=\"eco-id\"><span class=\"eco-id-k\">" + esc(kind) + "</span><span class=\"eco-id-v" + (extra.cls ? " " + extra.cls : "") + "\"" + (extra.title ? " title=\"" + esc(extra.title) + "\"" : "") + ">" + (extra.html || esc(value)) + "</span></li>";
             }
-            var langPills = (r.stack && r.stack.languages ? r.stack.languages.split(",") : []).map(function (s) { return pill(s.trim()); });
-            var badges = langPills.concat([pill(r.stack && r.stack.license), pill(pk.age)]).filter(Boolean).join("");
-            const badgeRow = badges ? "<ul class=\"eco-badges\" aria-label=\"Badges\">" + badges + "</ul>" : "";
+            var langNames = (r.stack && r.stack.languages ? r.stack.languages.split(",") : []).map(function (s) { return s.trim(); }).filter(Boolean);
+            var idItems = [
+                idChip(langNames.length > 1 ? "Languages" : "Language", langNames.join(", ")),
+                idChip("License", r.stack && r.stack.license),
+                idChip("Age", pk.age),
+                idChip("Release", rel.label, { cls: "eco-rel-" + rel.id, title: rel.why, html: releaseMark(rel.id) + esc(rel.label) })
+            ].filter(Boolean).join("");
+            const badgeRow = idItems ? "<ul class=\"eco-ids\" aria-label=\"What this tree is\">" + idItems + "</ul>" : "";
             ctx.selectionMinis = ctx.selectionMinis || {};
             ctx.selectionMinis[r.slug] = [
                 assuranceRadial(cells, { size: 64, labels: "none", cls: radialCls }),
@@ -253,7 +258,7 @@ export default {
             });
             const profile = "<dl class=\"eco-profile\">" +
                 "<div><dt>Independence</dt><dd>" + esc(r.lineage.label) + "</dd></div>" +
-                "<div><dt>Assurance</dt><dd>" + esc(a.score + " of " + a.max) + "</dd></div>" +
+                "<div><dt>Assurance</dt><dd>" + esc(a.score + " of " + a.max) + "</dd>" + emblem + "</div>" +
                 "<div><dt>Accountability</dt><dd>" + esc(r.accountability.label) + "</dd></div>" +
                 "</dl><script type=\"application/json\" class=\"eco-axes\">" + axesData + "</script>";
             const read = r.reading || { label: "Not classified", detail: "", basis: "", writtenPair: "", writtenWait: "", quorumPair: "", quorum: "" };
@@ -376,12 +381,13 @@ export default {
                 "<h3 id=\"" + id + "-h\">" + esc(r.name) + "</h3>" +
                 "<div class=\"eco-sheet\">" +
                 "<div class=\"eco-sheet-main\">" +
+                "<div class=\"eco-card-head\">" +
                 "<p class=\"eco-card-lede\">" + esc(r.lede) + "</p>" +
-                emblem +
-                "<div class=\"eco-meta\">" + releaseBadge + badgeRow + "</div>" +
+                "<div class=\"eco-meta\">" + badgeRow + "</div>" +
                 profile +
+                "</div>" +
                 govRead +
-                stage +
+                "<div class=\"eco-band\"><h4 class=\"eco-card-label\">Layer diagram</h4>" + stage + "</div>" +
                 "</div>" +
                 fold("eco-onchart-fold", "On the charts",
                     liveGroup("Code", [
@@ -419,7 +425,7 @@ export default {
             id: "fig-cards",
             cls: "ch-wide-fig",
             headline: "The median implementation scores " + med + "% on assurance. One card per implementation.",
-            caption: "The card leads with a short description of what that tree is, then the rank, the release, and the three scores, then this page's governance reading, then the layer diagram, then the charts. The description is taken from that tree's README at its pin, or from the history already on this page. The reading uses the same mark as the graph. A signature count is one dot per key: orange must sign, gray is another key in the set. BLVM's reading includes the written rule, the governance-node quorum, and the five written repository layers. Every profile then draws the libraries or crates its default node links, in the same panel. On a fork, a light blue shaded dotted outline marks a library whose sources differ from the parent that fork names. A box marked vendored is a path the line counter already treats that way. These drawings are not signature layers. Not classified means this reading did not assign a label. The article's form scores are not copied onto the project. The blvm-node box opens a diagram of that crate. Clicking the open diagram returns to the layer diagram. The three charts sit beside the layer diagram. Selecting one replaces the diagram. Selecting it again, or clicking the open chart, returns the diagram. Language, license, and age, when this page states them, are badges on the card. A hatched spoke is not measured, and it is not drawn as zero. A count that is not measured is left off the card. When none of the five comparisons is measured, that chart is left off the card.",
+            caption: "The card leads with a short description of what that tree is, then language, license, age, and release, then the three scores. The assurance score carries this page's rank for that tree. Then this page's governance reading, then the layer diagram with the three charts. The description is taken from that tree's README at its pin, or from the history already on this page. The reading uses the same mark as the graph. A signature count is one dot per key: orange must sign, gray is another key in the set. BLVM's reading includes the written rule, the governance-node quorum, and the five written repository layers. Every profile then draws the libraries or crates its default node links, in the same panel. On a fork, a light blue shaded dotted outline marks a library whose sources differ from the parent that fork names. A box marked vendored is a path the line counter already treats that way. These drawings are not signature layers. Not classified means this reading did not assign a label. The article's form scores are not copied onto the project. The blvm-node box opens a diagram of that crate. Clicking the open diagram returns to the layer diagram. On a wide card the three charts sit above the layer diagram. On a narrower card they sit beside it. Selecting one replaces the diagram. Selecting it again, or clicking the open chart, returns the diagram. Language, license, and age, when this page states them, are badges on the card. A hatched spoke is not measured, and it is not drawn as zero. A count that is not measured is left off the card. When none of the five comparisons is measured, that chart is left off the card.",
             html: "<div class=\"eco-cards\">" + cards + "</div>",
             measures: "Assurance counts which of six kinds of evidence each project shows that it follows Bitcoin's rules; it matters because a node that disagrees with the others splits from them.",
             takeaway: cardsTakeaway(rows),
