@@ -1339,7 +1339,7 @@
         .eco-dock .eco-card-head { display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; }
         .eco-dock .eco-card-head .eco-card-lede,
         .eco-dock .eco-card-head .eco-meta,
-        .eco-dock .eco-card-head .eco-profile { margin: 0; }
+        .eco-dock .eco-card-head .eco-profile { margin: 0; max-width: 48rem; }
         .eco-dock .eco-card-lede { max-width: 42rem; }
         .eco-ids { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
         .eco-id { display: flex; flex-direction: column; gap: 0.1rem; min-width: 6.2rem; padding: 0.4rem 0.65rem; border: 1px solid #3a3a42; border-radius: 8px; background: #1d1d21; }
@@ -1366,8 +1366,6 @@
         .eco-dock .eco-fact dt { margin: 0; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
         .eco-dock .eco-fact dd { margin: 0.12rem 0 0; font-size: 1rem; overflow-wrap: anywhere; }
         @media (min-width: 1100px) {
-            .eco-dock:not(.is-compare) .eco-sheet-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr); gap: 1.15rem 1.35rem; align-items: start; }
-            .eco-dock:not(.is-compare) .eco-band { grid-column: 1 / -1; }
             .eco-dock:not(.is-compare) .eco-counts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); }
         }
         @container (min-width: 40rem) {
