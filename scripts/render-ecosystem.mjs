@@ -199,6 +199,50 @@ slots.glance = glanceOrder.map(function (slug) {
         "<tr data-slug=\"" + esc(slug) + "\" class=\"eco-open-row\"><td class=\"eco-open m-full\" colspan=\"" + (vCols.length + 3) + "\">" + open + "</td></tr>";
 }).join("");
 slots["glance-caption"] = esc("Governance labels as of " + govModel.as_of + ". " + govModel.note + " Verification statuses as of " + verification.as_of + ". Each row's sources open under it.");
+
+const policy = JSON.parse(fs.readFileSync(path.join(root, "data/policy-defaults.json"), "utf8"));
+const policyBySlug = {};
+(policy.rows || []).forEach(function (row) {
+    if (policyBySlug[row.slug]) throw new Error("policy: duplicate " + row.slug);
+    policyBySlug[row.slug] = row;
+});
+const policyCols = (policy.shared || []).concat(policy.options || []);
+function policyCell(row, col) {
+    var text = row.cells && row.cells[col.id];
+    if (!text) throw new Error("policy cell missing " + row.slug + "/" + col.id);
+    return text;
+}
+function policyHead(cols) {
+    return "<th scope=\"col\">Implementation</th>" + cols.map(function (col) {
+        return "<th scope=\"col\">" + esc(col.name) + "</th>";
+    }).join("");
+}
+function policyBody(slugs, cols) {
+    return slugs.map(function (slug) {
+        var row = policyBySlug[slug];
+        var named = vBySlug[slug];
+        if (!row || !named) throw new Error("policy row missing for " + slug);
+        var isInt = slug === internal;
+        return "<tr data-slug=\"" + esc(slug) + "\"><th scope=\"row\"" + (isInt ? " class=\"internal\"" : "") + ">" + esc(named.name) + "</th>" +
+            cols.map(function (col) {
+                return "<td data-label=\"" + esc(col.name) + "\">" + esc(policyCell(row, col)) + "</td>";
+            }).join("") + "</tr>";
+    }).join("");
+}
+glanceOrder.forEach(function (slug) {
+    if (!policyBySlug[slug]) throw new Error("policy row missing for " + slug);
+    policyCols.forEach(function (col) { policyCell(policyBySlug[slug], col); });
+});
+(policy.option_slugs || []).forEach(function (slug) {
+    if (glanceOrder.indexOf(slug) < 0) throw new Error("policy option slug is not on the page: " + slug);
+});
+slots["policy-head"] = policyHead(policy.shared);
+slots.policy = policyBody(glanceOrder, policy.shared);
+slots["policy-caption"] = esc("Unset relay defaults at each pin, read " + policy.as_of + ". A cell is that default. It is not a score. The page's measured date stays " + data.measured_at + ".");
+slots["policy-knots-head"] = policyHead(policy.options);
+slots["policy-knots"] = policyBody(policy.option_slugs, policy.options);
+slots["policy-knots-caption"] = esc("Options read on the Core-layout trees, " + policy.as_of + ". The other eight pins do not contain these option names.");
+slots["policy-note"] = esc("BLVM's row is the node admission path at c789e8c. blvm-consensus is_standard_tx at 7aeb677 allows one OP_RETURN of at most 83 bytes, and the node pin does not call it. Floresta's mempool accept path checks structure only. Hornet has no relay-policy default. libbitcoin-system's null-data comment says 0 to 80 bytes of data, and the pattern test checks the leading opcode. btcd's minimum relay is satoshis per 1,000 serialized bytes. Roots sets the incremental rate at 100 sat/kvB and the minimum relay at 1,000.");
 slots["verify-note"] = esc(verification.note);
 slots["verify-key"] = vCols.map(function (col) {
     return "<div><dt>" + esc(col.name) + "</dt><dd>" + esc(col.what) + "</dd></div>";
@@ -355,7 +399,7 @@ const depthCols = [
     { id: "releases_12m", key: "releases", label: "Tagged releases, 12 months" },
     { id: "release_lines_12m", key: "series", label: "Release series, 12 months" },
     { id: "shipped_12m", key: "shipped", label: "Shipped releases, 12 months" },
-    { id: "release_year", key: "year", label: "Release year" },
+    { id: "release_checks", key: "checks", label: "Release checks" },
     { id: "ci_workflows", key: "workflows", label: "CI workflows" },
     { id: "ci_jobs", key: "jobs", label: "CI jobs" }
 ];
@@ -363,14 +407,21 @@ function depthRow(slug) {
     var r = metricBySlug[slug];
     if (!r) throw new Error("metrics row missing for " + slug);
     var isInt = slug === internal;
+    function depthCell(col) {
+        if (col.id === "release_checks") {
+            var st = stabilityFor(slug);
+            return { value: st.notMeasured ? null : st.met, text: st.text, status: st.notMeasured ? "not-measured" : "measured", note: "" };
+        }
+        return metricCell(r, col.id);
+    }
     var dataAttrs = depthCols.map(function (col) {
-        return "data-" + col.key + "=\"" + metricVal(metricCell(r, col.id)) + "\"";
+        return "data-" + col.key + "=\"" + metricVal(depthCell(col)) + "\"";
     }).join(" ");
     var tds = depthCols.map(function (col) {
-        return "<td data-label=\"" + esc(col.label) + "\">" + esc(metricText(metricCell(r, col.id))) + "</td>";
+        return "<td data-label=\"" + esc(col.label) + "\">" + esc(metricText(depthCell(col))) + "</td>";
     }).join("");
     var notes = depthCols.map(function (col) {
-        var c = metricCell(r, col.id);
+        var c = depthCell(col);
         if (!c.note) return "";
         return "<li><span class=\"eco-meta\">" + esc(col.label) + ".</span> " + esc(c.note) + "</li>";
     }).filter(Boolean).join("");
@@ -379,8 +430,8 @@ function depthRow(slug) {
         (open ? "<tr data-slug=\"" + esc(slug) + "\" class=\"eco-open-row\"><td class=\"eco-open m-full\" colspan=\"" + (depthCols.length + 1) + "\">" + open + "</td></tr>" : "");
 }
 slots.depth = glanceOrder.map(depthRow).join("");
-slots["depth-caption"] = esc("Declared fuzz targets; test lines split into in-source tests and test-folder tests (a folder split, not unit vs integration), plus fuzz and property test lines; test-vector and spec file counts; human commit authors from 2025-11-25 through 2026-11-25 (identical email addresses, bots and agents excluded); tagged releases in the 12 months from " + (metrics.window_start || "2025-11-12") + " to " + (metrics.window_end || "2026-11-12") + "; release series in that window (a new major, or a new 0.y before 1.0); shipped releases in that window (no release candidates); the release year, which multiplies a 1-or-2 series fit by shipment fill capped at 13; and GitHub Actions workflow and job counts. Measured " + (metrics.as_of || data.measured_at) + ". Sort buttons need JavaScript; the figures are in the table without it.");
-slots["depth-note"] = Object.keys(metrics.methods || {}).filter(function (k) { return k !== "plugin_system" && k !== "blvm_size"; }).map(function (k) {
+slots["depth-caption"] = esc("Declared fuzz targets; test lines split into in-source tests and test-folder tests (a folder split, not unit vs integration), plus fuzz and property test lines; test-vector and spec file counts; human commit authors from 2025-11-25 through 2026-11-25 (identical email addresses, bots and agents excluded); tagged releases in the 12 months from " + (metrics.window_start || "2025-11-12") + " to " + (metrics.window_end || "2026-11-12") + "; release series in that window (a new major, or a new 0.y before 1.0); shipped releases in that window (no release candidates); release checks met out of the seven on the stability grid; and GitHub Actions workflow and job counts. Measured " + (metrics.as_of || data.measured_at) + ". Sort buttons need JavaScript; the figures are in the table without it.");
+slots["depth-note"] = Object.keys(metrics.methods || {}).filter(function (k) { return k !== "plugin_system" && k !== "blvm_size" && k !== "release_year"; }).map(function (k) {
     return "<li>" + esc(k) + ". " + esc(metrics.methods[k]) + "</li>";
 }).join("");
 
@@ -458,7 +509,7 @@ const PROJECT_START = {
     "bitcoin-core": { field: "note", quote: "oldest visible 2009-08-30", date: "2009-08-30" },
     "bitcoin-rs": { field: "note", quote: "repository begins 2026-05-19", date: "2026-05-19" },
     "satd": { field: "history", quote: "repository from 2026-03-17", date: "2026-03-17" },
-    "libbitcoin": { field: "history", quote: "The repository dates from 2013.", date: "2013" },
+    "libbitcoin": { field: "history", quote: "The repository dates from 2013-05-15.", date: "2013-05-15" },
     "hornet": { field: "history", quote: "from 2025-05-03 to 2026-04-15", date: "2025-05-03" },
     "floresta": { field: "history", quote: "The repository dates from 2022-11-22.", date: "2022-11-22" },
     "rbitcoin": { field: "history", quote: "The repository dates from 2026-08-07.", date: "2026-08-07" },
@@ -509,6 +560,11 @@ function buildModel() {
     verification.rows.forEach(function (r) { ver[r.slug] = r; });
     data.trees.forEach(function (t) { trees[t.slug] = t; });
     metricRows.forEach(function (r) { met[r.slug] = r; });
+    const ledeOf = {};
+    (data.card_lede || []).forEach(function (item) {
+        if (!item || !item.slug || !item.text) throw new Error("model: card lede missing a slug or a sentence");
+        ledeOf[item.slug] = item.text;
+    });
     const rows = stack.rows.map(function (r) {
         let lineage;
         if (r.slug === "bitcoin-core") lineage = { cls: "core", label: "Bitcoin Core", text: "The reference implementation." };
@@ -531,6 +587,10 @@ function buildModel() {
         const t = trees[r.slug];
         return {
             slug: r.slug, name: r.name, internal: r.slug === data.internal_slug,
+            lede: (function () {
+                if (!ledeOf[r.slug]) throw new Error("model: no card lede for " + r.slug);
+                return ledeOf[r.slug];
+            })(),
             lineage: lineage,
             accountability: acc ? { rank: acc.rank, label: acc.label, full: g.label, detail: g.detail } : { rank: null, label: "Not classified", full: g ? g.label : "Not classified", detail: g ? g.detail : "" },
             reading: (function () {

@@ -3,6 +3,68 @@
   "measured_at": "2026-11-12",
   "internal_slug": "blvm",
   "internal_name": "BLVM",
+  "card_lede": [
+    {
+      "slug": "blvm",
+      "text": "A Bitcoin node whose consensus decisions are made in blvm-consensus. Bitcoin Commons is the specification and the governance model, and BLVM is one implementation of that spec.",
+      "basis": "blvm-node README at 36bb40c."
+    },
+    {
+      "slug": "bitcoin-core",
+      "text": "Connects to the Bitcoin peer-to-peer network to download and fully validate blocks and transactions. A wallet and a graphical interface can be built with it. This page treats that tree as the reference implementation.",
+      "basis": "README at f0de87f. The reference line is this page's lineage label."
+    },
+    {
+      "slug": "knots-legacy",
+      "text": "Continues Bitcoin Knots v29.3.knots20260507. Its docs say it makes no consensus changes of its own.",
+      "basis": "governance.history for knots-legacy."
+    },
+    {
+      "slug": "bit-block",
+      "text": "A fork of Bitcoin Knots v29.1.knots20250903 by the Knots Legacy maintainer. Its docs say the changes are local relay and mining policy, not consensus.",
+      "basis": "governance.history for bit-block."
+    },
+    {
+      "slug": "bitcoin-roots",
+      "text": "A patch series on Bitcoin Core v32.1 that carries selected policy features from the Knots 29.3.knots20260507 line. The README names the Plan B Foundation as maintainer.",
+      "basis": "governance.history for bitcoin-roots."
+    },
+    {
+      "slug": "bitcoin-rs",
+      "text": "An independent Bitcoin full node and an embeddable Rust workspace. It owns chainstate, storage, sync, the mempool, mining templates, and the servers.",
+      "basis": "README at 9b8e91ae."
+    },
+    {
+      "slug": "satd",
+      "text": "A Bitcoin full node in Rust, written to be compatible with Bitcoin Core. Its Rust consensus engine decides by default, and libbitcoinkernel shadow-checks scripts.",
+      "basis": "README at f0ea0e5."
+    },
+    {
+      "slug": "libbitcoin",
+      "text": "A set of cross-platform C++ libraries for building Bitcoin applications. This row is libbitcoin-system, the foundational library the others depend on.",
+      "basis": "libbitcoin-system README at 9f9cce3."
+    },
+    {
+      "slug": "hornet",
+      "text": "A minimal executable specification of Bitcoin's consensus rules, in declarative C++ and a domain-specific language. It includes a lightweight node that can perform initial block download.",
+      "basis": "README at 151462fa."
+    },
+    {
+      "slug": "floresta",
+      "text": "A lightweight Bitcoin client that runs as a fully validating node or embeds as a library. It implements Utreexo, and it validates with libbitcoinkernel instead of its own script interpreter.",
+      "basis": "README at cdbcf5a."
+    },
+    {
+      "slug": "rbitcoin",
+      "text": "A Bitcoin full node in Rust for server-side use, with multi-peer initial block download, relay, optional JSON-RPC, and in-process Electrum and Esplora. Consensus and script are a pure-Rust path, around a relational archive.",
+      "basis": "README at ca7bf804."
+    },
+    {
+      "slug": "btcd",
+      "text": "An alternative full node written in Go. It downloads, validates, and relays blocks and transactions, and it does not include a wallet.",
+      "basis": "README at dd169fe."
+    }
+  ],
   "class": "Bitcoin full-node source trees already compared on this machine, plus Bitcoin Core as the secsov baseline and Knots Legacy, Bit-Block, and Bitcoin Roots because those checkouts use Core's src layout. GridPool is outside this class. The 2026-10-01 Commons Pool note is a reward-network request.",
   "tree_methods": [
     {
@@ -1744,8 +1806,8 @@
       {
         "slug": "rbitcoin",
         "name": "rbitcoin",
-        "share": 37.2,
-        "who": "rearden-grok bot, 2,576 of 6,930",
+        "share": 82.8,
+        "who": "reardencode and the prompting bot, 5,602 of 6,769",
         "instrument": "commits",
         "span": "repository from 2026-08-07"
       },
@@ -1804,8 +1866,8 @@
       {
         "slug": "libbitcoin",
         "name": "libbitcoin",
-        "text": "GitHub attributes 8,145 of 10,489 commits on libbitcoin-system to one maintainer, Eric Voskuil, across 66 people. The repository dates from 2013. A code owners file is in the tree.",
-        "basis": "GitHub contributors for libbitcoin/libbitcoin-system, read 2026-11-11. The measured checkout is shallow and starts in 2026-07, so the reading uses the contributor total. The measured commit is 9f9cce3."
+        "text": "GitHub attributes 8,145 of 10,489 commits on libbitcoin-system to one maintainer, Eric Voskuil, across 66 people. The repository dates from 2013-05-15. A code owners file is in the tree.",
+        "basis": "GitHub contributors for libbitcoin/libbitcoin-system, read 2026-11-11. The repository creation time is 2013-05-15, read 2026-11-28. The measured checkout is shallow and starts in 2026-07, so the reading uses the contributor total. The measured commit is 9f9cce3."
       },
       {
         "slug": "hornet",
@@ -1816,19 +1878,19 @@
       {
         "slug": "floresta",
         "name": "Floresta",
-        "text": "GitHub attributes 712 of 1,523 contributor commits to Davidson-Souza, across 75 people. The repository dates from 2022-11-22. Line counts for this tree are not on this week's cut.",
+        "text": "GitHub attributes 712 of 1,523 contributor commits to Davidson-Souza, across 75 people. The repository dates from 2022-11-22.",
         "basis": "GitHub contributors for getfloresta/Floresta, read 2026-11-12."
       },
       {
         "slug": "rbitcoin",
         "name": "rbitcoin",
-        "text": "GitHub attributes 2,576 of 6,930 contributor commits to the rearden-grok bot. The next account, reardencode, has 1,707. The repository dates from 2026-08-07. Line counts for this tree are not on this week's cut.",
-        "basis": "GitHub contributors for reardencode/rbitcoin, read 2026-11-12."
+        "text": "SECURITY.md says the first-party code was written by AI under the prompting of one person, the reardencode account. GitHub attributes 3,420 contributor commits to the rearden-grok bot and 2,182 to that account, 5,602 of 6,769. The next account has 371. The repository dates from 2026-08-07.",
+        "basis": "SECURITY.md authorship section and GitHub contributors for rbitcoin-org/rbitcoin, read 2026-11-28."
       },
       {
         "slug": "btcd",
         "name": "btcd",
-        "text": "GitHub attributes 1,662 of 4,517 contributor commits to davecgh, across 265 people. The repository dates from 2013-08-06. Line counts for this tree are not on this week's cut.",
+        "text": "GitHub attributes 1,662 of 4,517 contributor commits to davecgh, across 265 people. The repository dates from 2013-08-06.",
         "basis": "GitHub contributors for btcsuite/btcd, read 2026-11-12."
       }
     ],
@@ -2079,9 +2141,9 @@
       },
       {
         "slug": "rbitcoin",
-        "label": "Not classified",
-        "detail": "Largest share under half. No rule file read.",
-        "basis": "landing: rearden-grok bot, 2,576 of 6,930 (37.2%)."
+        "label": "Single maintainer",
+        "detail": "One person directs the first-party code. That account and its prompting bot are 82.8% of contributor commits.",
+        "basis": "SECURITY.md: first-party code is written under one person's prompting. GitHub contributors, read 2026-11-28: rearden-grok bot 3,420 and reardencode 2,182 of 6,769."
       },
       {
         "slug": "btcd",

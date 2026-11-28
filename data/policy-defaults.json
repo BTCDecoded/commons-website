@@ -1,0 +1,264 @@
+{
+  "as_of": "2026-11-28",
+  "shared": [
+    {"id": "carrier", "name": "Carrier", "what": "Unset data-carrier size at the pin."},
+    {"id": "outputs", "name": "OP_RETURN outputs", "what": "How many OP_RETURN outputs the unset policy admits."},
+    {"id": "bare", "name": "Bare multisig", "what": "Whether a bare multisig output is standard when the option is unset."},
+    {"id": "min_relay", "name": "Min relay", "what": "Unset minimum relay fee, in the unit that tree states."},
+    {"id": "incremental", "name": "Incremental relay", "what": "Extra fee rate a replacement must pay, when the tree sets one."},
+    {"id": "rbf", "name": "RBF", "what": "What happens to a conflicting transaction when no RBF option is set."},
+    {"id": "package", "name": "Package limit", "what": "Unset cluster limit, or the ancestor and descendant limits when the tree has those instead."}
+  ],
+  "options": [
+    {"id": "full_count", "name": "Full count", "what": "Whether the carrier budget counts data beyond one OP_RETURN output."},
+    {"id": "data_weight", "name": "Data weight", "what": "Weight units charged per data byte. 4 is the witness scale factor."},
+    {"id": "reject_tokens", "name": "Reject tokens", "what": "Unset -rejecttokens. When on, an OP_13 second byte or the tree's OLGA witness pattern."},
+    {"id": "reject_parasites", "name": "Reject parasites", "what": "Unset -rejectparasites. When on, nLockTime 21."},
+    {"id": "dust_dynamic", "name": "Dust dynamic", "what": "Unset -dustdynamic. off means the option exists and the default string is off."},
+    {"id": "subdust", "name": "Sub-dust penalty", "what": "Unset -subdustfeepenalty."},
+    {"id": "spk_reuse", "name": "Script reuse", "what": "Unset -spkreuse. allow means reuse is allowed."}
+  ],
+  "option_slugs": ["bitcoin-core", "knots-legacy", "bit-block", "bitcoin-roots"],
+  "rows": [
+    {
+      "slug": "bitcoin-core",
+      "commit": "f0de87f040621468b956f01f526a43a010310501",
+      "cells": {
+        "carrier": "100,000 vbytes",
+        "outputs": "More than one, while the budget remains",
+        "bare": "Permitted",
+        "min_relay": "100 sat/kvB",
+        "incremental": "100 sat/kvB",
+        "rbf": "Replaces without a signal",
+        "package": "Cluster 64, 101 kvB",
+        "full_count": "No such option",
+        "data_weight": "No such option",
+        "reject_tokens": "No such option",
+        "reject_parasites": "No such option",
+        "dust_dynamic": "No such option",
+        "subdust": "No such option",
+        "spk_reuse": "No such option"
+      }
+    },
+    {
+      "slug": "knots-legacy",
+      "commit": "7936c49b6739640eb71e55eb2b5f720179b9c3b4",
+      "cells": {
+        "carrier": "83",
+        "outputs": "One",
+        "bare": "Not permitted",
+        "min_relay": "1,000 sat/kvB",
+        "incremental": "1,000 sat/kvB",
+        "rbf": "Always",
+        "package": "No cluster constant in policy.h",
+        "full_count": "true",
+        "data_weight": "4",
+        "reject_tokens": "false",
+        "reject_parasites": "true",
+        "dust_dynamic": "off",
+        "subdust": "true",
+        "spk_reuse": "allow"
+      }
+    },
+    {
+      "slug": "bit-block",
+      "commit": "c52f1161349e6a76463156fea39bce191951b915",
+      "cells": {
+        "carrier": "42",
+        "outputs": "One",
+        "bare": "Not permitted",
+        "min_relay": "1,000 sat/kvB",
+        "incremental": "1,000 sat/kvB",
+        "rbf": "Always",
+        "package": "No cluster constant in policy.h",
+        "full_count": "true",
+        "data_weight": "4",
+        "reject_tokens": "true",
+        "reject_parasites": "true",
+        "dust_dynamic": "off",
+        "subdust": "No constant in policy.h",
+        "spk_reuse": "allow"
+      }
+    },
+    {
+      "slug": "bitcoin-roots",
+      "commit": "f0393f2688656ba544b40fe508db909152201c18",
+      "cells": {
+        "carrier": "83 vbytes",
+        "outputs": "One",
+        "bare": "Not permitted",
+        "min_relay": "1,000 sat/kvB",
+        "incremental": "100 sat/kvB",
+        "rbf": "Always",
+        "package": "Cluster 64, 101 kvB",
+        "full_count": "true",
+        "data_weight": "4",
+        "reject_tokens": "false",
+        "reject_parasites": "true",
+        "dust_dynamic": "off",
+        "subdust": "true",
+        "spk_reuse": "allow"
+      }
+    },
+    {
+      "slug": "blvm",
+      "commit": "c789e8c66e050ad2f855a9abbb40af82a99dc1f0",
+      "cells": {
+        "carrier": "100,000 bytes per script",
+        "outputs": "No output count",
+        "bare": "Standard up to 3 keys",
+        "min_relay": "100 sat per 1,000 vbytes",
+        "incremental": "100 sat/kvB",
+        "rbf": "Standard. No signal required",
+        "package": "Ancestor 25 and descendant 25",
+        "full_count": "not in this tree",
+        "data_weight": "not in this tree",
+        "reject_tokens": "not in this tree",
+        "reject_parasites": "not in this tree",
+        "dust_dynamic": "not in this tree",
+        "subdust": "not in this tree",
+        "spk_reuse": "not in this tree"
+      }
+    },
+    {
+      "slug": "bitcoin-rs",
+      "commit": "9b8e91ae1aadfaad08e7fccbfa895bcbf41c6620",
+      "cells": {
+        "carrier": "83, summed",
+        "outputs": "No one-output cap",
+        "bare": "Permitted",
+        "min_relay": "1,000 sat/kvB",
+        "incremental": "1,000 sat/kvB",
+        "rbf": "Full RBF",
+        "package": "Cluster 64, 101,000 vbytes",
+        "full_count": "not in this tree",
+        "data_weight": "not in this tree",
+        "reject_tokens": "not in this tree",
+        "reject_parasites": "not in this tree",
+        "dust_dynamic": "not in this tree",
+        "subdust": "not in this tree",
+        "spk_reuse": "not in this tree"
+      }
+    },
+    {
+      "slug": "satd",
+      "commit": "f0ea0e5dfa8446d9cb63fef0a22eaf5f976216ce",
+      "cells": {
+        "carrier": "100,000",
+        "outputs": "One",
+        "bare": "Permitted",
+        "min_relay": "100 sat/kvB",
+        "incremental": "100 sat/kvB",
+        "rbf": "Full RBF",
+        "package": "Cluster 64",
+        "full_count": "not in this tree",
+        "data_weight": "not in this tree",
+        "reject_tokens": "not in this tree",
+        "reject_parasites": "not in this tree",
+        "dust_dynamic": "not in this tree",
+        "subdust": "not in this tree",
+        "spk_reuse": "not in this tree"
+      }
+    },
+    {
+      "slug": "rbitcoin",
+      "commit": "ca7bf804ed44d7efdca3da219ead6e644d35fd9e",
+      "cells": {
+        "carrier": "No byte budget",
+        "outputs": "No one-output cap",
+        "bare": "Shape check does not reject it",
+        "min_relay": "100 sat/kvB",
+        "incremental": "100 sat/kvB",
+        "rbf": "Full RBF. No signal required",
+        "package": "Cluster 64, 101,000 vbytes",
+        "full_count": "not in this tree",
+        "data_weight": "not in this tree",
+        "reject_tokens": "not in this tree",
+        "reject_parasites": "not in this tree",
+        "dust_dynamic": "not in this tree",
+        "subdust": "not in this tree",
+        "spk_reuse": "not in this tree"
+      }
+    },
+    {
+      "slug": "btcd",
+      "commit": "dd169fe0c32a56087d28b92fff3b8cf4fb43477a",
+      "cells": {
+        "carrier": "80 bytes of pushed data",
+        "outputs": "One",
+        "bare": "Standard up to 3 keys",
+        "min_relay": "1,000 sat per 1,000 bytes",
+        "incremental": "No separate constant",
+        "rbf": "Opt-in. The existing transaction must signal",
+        "package": "No cluster constant in the policy file",
+        "full_count": "not in this tree",
+        "data_weight": "not in this tree",
+        "reject_tokens": "not in this tree",
+        "reject_parasites": "not in this tree",
+        "dust_dynamic": "not in this tree",
+        "subdust": "not in this tree",
+        "spk_reuse": "not in this tree"
+      }
+    },
+    {
+      "slug": "libbitcoin",
+      "commit": "9f9cce3086074840951cedf1d381f08112275bfd",
+      "cells": {
+        "carrier": "not in this tree",
+        "outputs": "not in this tree",
+        "bare": "not in this tree",
+        "min_relay": "not in this tree",
+        "incremental": "not in this tree",
+        "rbf": "not in this tree",
+        "package": "not in this tree",
+        "full_count": "not in this tree",
+        "data_weight": "not in this tree",
+        "reject_tokens": "not in this tree",
+        "reject_parasites": "not in this tree",
+        "dust_dynamic": "not in this tree",
+        "subdust": "not in this tree",
+        "spk_reuse": "not in this tree"
+      }
+    },
+    {
+      "slug": "hornet",
+      "commit": "151462fa5ceece39c159674886dcfa6cfe9b1234",
+      "cells": {
+        "carrier": "not in this tree",
+        "outputs": "not in this tree",
+        "bare": "not in this tree",
+        "min_relay": "not in this tree",
+        "incremental": "not in this tree",
+        "rbf": "not in this tree",
+        "package": "not in this tree",
+        "full_count": "not in this tree",
+        "data_weight": "not in this tree",
+        "reject_tokens": "not in this tree",
+        "reject_parasites": "not in this tree",
+        "dust_dynamic": "not in this tree",
+        "subdust": "not in this tree",
+        "spk_reuse": "not in this tree"
+      }
+    },
+    {
+      "slug": "floresta",
+      "commit": "cdbcf5a13cba2b0aab505977ba413f707bc06290",
+      "cells": {
+        "carrier": "not in this tree",
+        "outputs": "not in this tree",
+        "bare": "not in this tree",
+        "min_relay": "not in this tree",
+        "incremental": "not in this tree",
+        "rbf": "not in this tree",
+        "package": "not in this tree",
+        "full_count": "not in this tree",
+        "data_weight": "not in this tree",
+        "reject_tokens": "not in this tree",
+        "reject_parasites": "not in this tree",
+        "dust_dynamic": "not in this tree",
+        "subdust": "not in this tree",
+        "spk_reuse": "not in this tree"
+      }
+    }
+  ]
+}
