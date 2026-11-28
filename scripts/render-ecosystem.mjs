@@ -516,6 +516,11 @@ function buildModel() {
     verification.rows.forEach(function (r) { ver[r.slug] = r; });
     data.trees.forEach(function (t) { trees[t.slug] = t; });
     metricRows.forEach(function (r) { met[r.slug] = r; });
+    const ledeOf = {};
+    (data.card_lede || []).forEach(function (item) {
+        if (!item || !item.slug || !item.text) throw new Error("model: card lede missing a slug or a sentence");
+        ledeOf[item.slug] = item.text;
+    });
     const rows = stack.rows.map(function (r) {
         let lineage;
         if (r.slug === "bitcoin-core") lineage = { cls: "core", label: "Bitcoin Core", text: "The reference implementation." };
@@ -538,6 +543,10 @@ function buildModel() {
         const t = trees[r.slug];
         return {
             slug: r.slug, name: r.name, internal: r.slug === data.internal_slug,
+            lede: (function () {
+                if (!ledeOf[r.slug]) throw new Error("model: no card lede for " + r.slug);
+                return ledeOf[r.slug];
+            })(),
             lineage: lineage,
             accountability: acc ? { rank: acc.rank, label: acc.label, full: g.label, detail: g.detail } : { rank: null, label: "Not classified", full: g ? g.label : "Not classified", detail: g ? g.detail : "" },
             reading: (function () {
