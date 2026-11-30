@@ -240,6 +240,10 @@ nav {
   align-items: center;
 }
 
+.implementations > * {
+  min-width: 0;
+}
+
 .implementations-title {
   font-size: 22px;
   font-weight: 400;
@@ -257,9 +261,11 @@ nav {
 
 .implementation-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  max-width: 100%;
   padding: 20px 22px;
   border: 1px solid var(--rule);
   border-radius: 4px;
@@ -271,8 +277,10 @@ nav {
   font-weight: 600;
   color: var(--white);
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 8px;
+  min-width: 0;
 }
 
 .implementation-version {
@@ -301,8 +309,10 @@ nav {
 
 .implementation-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* ── SECTION ── */
