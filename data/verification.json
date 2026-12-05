@@ -388,7 +388,9 @@
           "source": "https://github.com/tobysharp/hornet/blob/151462fa5ceece39c159674886dcfa6cfe9b1234/docs/spec.md"
         },
         "test_vectors": {
-          "status": "not found"
+          "status": "not found",
+          "text": "The pin has its own consensus tests. They are not Core's script corpus or the transaction valid and invalid corpora.",
+          "source": "https://github.com/tobysharp/hornet/tree/151462fa5ceece39c159674886dcfa6cfe9b1234/tests"
         },
         "property_tests": {
           "status": "not found"
@@ -400,7 +402,9 @@
           "status": "not found"
         },
         "differential": {
-          "status": "not found"
+          "status": "not found",
+          "text": "A test downloads mainnet block 481,824 from bitcoind and checks Hornet's merkle root against that block's header. It does not compare accept or reject with Core.",
+          "source": "https://github.com/tobysharp/hornet/blob/151462fa5ceece39c159674886dcfa6cfe9b1234/tests/integration/validation/merkle_root_validation_test.cpp"
         }
       }
     },
@@ -430,8 +434,8 @@
           "status": "not found"
         },
         "differential": {
-          "status": "not found",
-          "text": "Validates with libbitcoinkernel, Core's engine",
+          "status": "n/a",
+          "text": "Script validation uses libbitcoinkernel, so this row has no separate script verdict to compare with Core.",
           "source": "https://github.com/getfloresta/Floresta/blob/cdbcf5a13cba2b0aab505977ba413f707bc06290/README.md"
         }
       }
@@ -455,7 +459,7 @@
         },
         "fuzzing": {
           "status": "yes",
-          "text": "cargo-fuzz targets and a fuzz workflow",
+          "text": "Targets include script and block differentials against bitcoind, plus wire and peer targets.",
           "source": "https://github.com/reardencode/rbitcoin/tree/ca7bf804ed44d7efdca3da219ead6e644d35fd9e/fuzz/fuzz_targets"
         },
         "formal_verification": {
