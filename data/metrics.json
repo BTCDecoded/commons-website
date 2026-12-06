@@ -437,6 +437,125 @@
       }
     },
     {
+      "slug": "knots-untangled",
+      "name": "Knots Untangled",
+      "commit": "e3bd4cf2825cad625d3f698c4124434fb36aacba",
+      "measured_at": "2026-11-12",
+      "fuzz_targets": {
+        "value": 218,
+        "text": "218",
+        "status": "measured",
+        "note": "Declared fuzz targets at the pin. knots-untangled: 218 FUZZ_TARGET("
+      },
+      "test_insource": {
+        "value": 41763,
+        "text": "41,763",
+        "status": "measured",
+        "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+      },
+      "test_folder": {
+        "value": 68633,
+        "text": "68,633",
+        "status": "measured",
+        "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+      },
+      "test_unit": {
+        "value": 41763,
+        "text": "41,763",
+        "status": "measured",
+        "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+      },
+      "test_integration": {
+        "value": 68633,
+        "text": "68,633",
+        "status": "measured",
+        "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+      },
+      "test_fuzz": {
+        "value": 17814,
+        "text": "17,814",
+        "status": "measured"
+      },
+      "test_property": {
+        "value": 0,
+        "text": "0",
+        "status": "measured"
+      },
+      "test_split_total": {
+        "value": 128210,
+        "text": "128,210",
+        "status": "measured"
+      },
+      "vector_files": {
+        "value": 9,
+        "text": "9",
+        "status": "measured"
+      },
+      "spec_files": {
+        "value": 0,
+        "text": "0",
+        "status": "measured"
+      },
+      "authors_12m": {
+        "value": 2,
+        "text": "2",
+        "status": "measured",
+        "note": "Two email addresses on the two commits since parent 4bb7c0e8. The private mailmap was not applied, so the two addresses stay separate. Authors already in that parent are not counted. Recount window 2025-11-25 through 2026-11-25, read 2026-12-05."
+      },
+      "releases_12m": {
+        "value": 0,
+        "text": "0",
+        "status": "measured",
+        "note": "The repository has no tags. Read 2026-12-05."
+      },
+      "ci_workflows": {
+        "value": 1,
+        "text": "1",
+        "status": "measured"
+      },
+      "ci_jobs": {
+        "value": 23,
+        "text": "23",
+        "status": "measured",
+        "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list."
+      },
+      "repo_set": "authors: the two commits since 4bb7c0e8. tests, fuzz, vectors, and CI: this tree at e3bd4cf.",
+      "plugin_system": {
+        "value": "no",
+        "text": "no",
+        "status": "measured"
+      },
+      "plugin_own": {
+        "value": 0,
+        "text": "0",
+        "status": "measured"
+      },
+      "plugin_independent": {
+        "value": null,
+        "text": "not found",
+        "status": "not-found"
+      },
+      "plugin_source": "Same Core IPC/multiprocess layout (doc/multiprocess.md, src/ipc/). No loadable plugin API found at e3bd4cf.",
+      "release_lines_12m": {
+        "value": 0,
+        "text": "0",
+        "status": "measured",
+        "note": "0 release series. The repository has no tags. CMake sets the client version to 1.0.0 and marks it a release; that is not a tag."
+      },
+      "shipped_12m": {
+        "value": 0,
+        "text": "0",
+        "status": "measured",
+        "note": "0 shipped releases. The repository has no tags."
+      },
+      "release_year": {
+        "value": 0,
+        "text": "0%",
+        "status": "measured",
+        "note": "Series fit 0 from 0 series. Shipment fill 0/13. Year 0%."
+      }
+    },
+    {
       "slug": "bit-block",
       "name": "Bit-Block",
       "commit": "c52f1161349e6a76463156fea39bce191951b915",

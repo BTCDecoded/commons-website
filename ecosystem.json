@@ -108,8 +108,8 @@
   ],
   "policy": {
     "as_of": "2026-11-28",
-    "caption": "Unset relay defaults at each pin, read 2026-11-28. A cell is that default. It is not a score. The page's measured date stays 2026-11-12.",
-    "options_caption": "Options read on the Core-layout trees, 2026-11-28. The other eight pins do not contain these option names.",
+    "caption": "Unset relay defaults at each pin. The rows other than Knots Untangled were read 2026-11-28. Knots Untangled was read 2026-12-05. A cell is that default. It is not a score. The page's measured date stays 2026-11-12.",
+    "options_caption": "Options read on the Core-layout trees. The rows other than Knots Untangled were read 2026-11-28. Knots Untangled was read 2026-12-05. The other eight pins do not contain these option names.",
     "reading_note": "BLVM's row is the node admission path at c789e8c. blvm-consensus is_standard_tx at 7aeb677 allows one OP_RETURN of at most 83 bytes, and the node pin does not call it. Floresta's mempool accept path checks structure only. Hornet has no relay-policy default. libbitcoin-system's null-data comment says 0 to 80 bytes of data, and the pattern test checks the leading opcode. btcd's minimum relay is satoshis per 1,000 serialized bytes. Roots sets the incremental rate at 100 sat/kvB and the minimum relay at 1,000.",
     "shared": [
       {
@@ -188,6 +188,7 @@
     "option_slugs": [
       "bitcoin-core",
       "knots-legacy",
+      "knots-untangled",
       "bit-block",
       "bitcoin-roots"
     ]
@@ -297,7 +298,7 @@
     "schema_version": 1,
     "as_of": "2026-11-12",
     "population": "reachable nodes, by advertised user agent",
-    "note": "The figures the Why section quotes. Both crawlers round; 'other' is the remainder of 100% and is not published by either source. 'Bitcoin Knots' is one user-agent family: it mixes releases from before and after the split, and Knots Legacy, Bit-Block and Bitcoin Roots are not reported separately.",
+    "note": "The figures the Why section quotes. Both crawlers round; 'other' is the remainder of 100% and is not published by either source. 'Bitcoin Knots' is one user-agent family: it mixes releases from before and after the split, and Knots Legacy, Knots Untangled, Bit-Block and Bitcoin Roots are not reported separately.",
     "sources": [
       {
         "label": "Coin Dance",
@@ -1579,6 +1580,340 @@
       },
       "policy": {
         "commit": "7936c49b6739640eb71e55eb2b5f720179b9c3b4",
+        "cells": {
+          "carrier": "83",
+          "outputs": "One",
+          "bare": "Not permitted",
+          "min_relay": "1,000 sat/kvB",
+          "incremental": "1,000 sat/kvB",
+          "rbf": "Always",
+          "package": "No cluster constant in policy.h",
+          "full_count": "true",
+          "data_weight": "4",
+          "reject_tokens": "false",
+          "reject_parasites": "true",
+          "dust_dynamic": "off",
+          "subdust": "true",
+          "spk_reuse": "allow"
+        }
+      }
+    },
+    {
+      "slug": "knots-untangled",
+      "name": "Knots Untangled",
+      "lede": "Connects to the Bitcoin peer-to-peer network to download and fully validate blocks and transactions, with an optional wallet and graphical interface. It continues Bitcoin Knots without RDTS. The README says no binary release is available.",
+      "lineage": {
+        "label": "Satoshi lineage",
+        "text": "Knots Untangled continues Bitcoin Knots."
+      },
+      "age": "",
+      "age_from": "",
+      "governance": {
+        "label": "Single maintainer",
+        "detail": "One account, both commits since its Knots base.",
+        "basis": "history: ellenkampguus, 2 of 2 commits since 4bb7c0e8. The README does not name a second maintainer.",
+        "history": "Knots Untangled continues Bitcoin Knots v29.3.knots20260507 without RDTS. Two commits since parent 4bb7c0e8 rebrand the client, comment out the RDTS warning in validation.cpp, and make the startup consent check dead. Both commits are one git name under two email addresses. CMake sets the client version to 1.0.0 and marks it a release. The repository has no tag, and the README says no binary is available. The contributing file is Core's template."
+      },
+      "assurance": {
+        "score": 4,
+        "max": 12,
+        "percent": 33,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "test_vectors",
+            "status": "yes",
+            "points": 2,
+            "text": "Core's JSON vectors, carried in the tree",
+            "source": "https://github.com/ellenkampguus/knots-untangled/tree/e3bd4cf2825cad625d3f698c4124434fb36aacba/src/test/data"
+          },
+          {
+            "id": "property_tests",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "fuzzing",
+            "status": "yes",
+            "points": 2,
+            "text": "Core's fuzz harnesses, carried in the tree",
+            "source": "https://github.com/ellenkampguus/knots-untangled/tree/e3bd4cf2825cad625d3f698c4124434fb36aacba/src/test/fuzz"
+          },
+          {
+            "id": "formal_verification",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "differential",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          }
+        ]
+      },
+      "verification": {
+        "repo": "ellenkampguus/knots-untangled",
+        "commit": "e3bd4cf2825"
+      },
+      "release": {
+        "text": "2 of 7 met",
+        "met": 2,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "not_met",
+            "evidence_url": "https://github.com/ellenkampguus/knots-untangled/releases"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "met",
+            "evidence_url": "https://github.com/ellenkampguus/knots-untangled/blob/e3bd4cf2825cad625d3f698c4124434fb36aacba/README.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "not_met",
+            "evidence_url": "https://github.com/ellenkampguus/knots-untangled/releases"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "not_met",
+            "evidence_url": "https://github.com/ellenkampguus/knots-untangled/releases"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "met",
+            "evidence_url": "https://github.com/ellenkampguus/knots-untangled/blob/e3bd4cf2825cad625d3f698c4124434fb36aacba/SECURITY.md"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "not_met",
+            "evidence_url": "https://github.com/ellenkampguus/knots-untangled/releases"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "not_met",
+            "evidence_url": "https://github.com/ellenkampguus/knots-untangled/releases"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "tag",
+            "tag": "tracks-knots-non-rdts",
+            "evidence_url": "https://github.com/ellenkampguus/knots-untangled/blob/e3bd4cf2825cad625d3f698c4124434fb36aacba/README.md"
+          }
+        ]
+      },
+      "stack": {
+        "repo": "ellenkampguus/knots-untangled",
+        "commit": "e3bd4cf2825cad625d3f698c4124434fb36aacba",
+        "license": "MIT",
+        "languages": "C++, Python, C",
+        "direct_deps": 8,
+        "deps_names": "Boost, libevent, and SQLite, plus five libraries compiled from this tree whose upstream is not this project: crc32c, ctaes, leveldb, secp256k1, and UniValue. minisketch is in the tree and this pin's CMake build does not link it. Counted 2026-12-05 from the link line at this pin.",
+        "vendored": "6 vendored paths, 83,474 lines",
+        "sources": {
+          "license": "https://github.com/ellenkampguus/knots-untangled/blob/e3bd4cf2825cad625d3f698c4124434fb36aacba/COPYING",
+          "languages": "https://github.com/ellenkampguus/knots-untangled/tree/e3bd4cf2825cad625d3f698c4124434fb36aacba/",
+          "dependencies": "https://github.com/ellenkampguus/knots-untangled/blob/e3bd4cf2825cad625d3f698c4124434fb36aacba/src/CMakeLists.txt",
+          "vendored": "https://github.com/ellenkampguus/knots-untangled/tree/e3bd4cf2825cad625d3f698c4124434fb36aacba/src"
+        }
+      },
+      "size": {
+        "commit": "e3bd4cf2825cad625d3f698c4124434fb36aacba",
+        "instrument": "Rebuilt counter, no rules cut",
+        "shallow": true,
+        "values": {
+          "implementation_code": {
+            "value": 163075,
+            "text": "163,075",
+            "status": "measured"
+          },
+          "program_code": {
+            "value": 163075,
+            "text": "163,075",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": null,
+            "text": "not measured",
+            "status": "not-measured",
+            "note": "The file list behind Bitcoin Core's 6.3% rules share is not stored beside that cell, so the cut was not replayed on this pin."
+          },
+          "mixed_share": {
+            "value": null,
+            "text": "not measured",
+            "status": "not-measured"
+          },
+          "test_per_implementation": {
+            "value": 0.79,
+            "text": "0.79",
+            "status": "measured"
+          },
+          "vendored_code": {
+            "value": 83474,
+            "text": "83,474",
+            "status": "measured"
+          },
+          "locale_code": {
+            "value": 330453,
+            "text": "330,453",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 36.4,
+            "text": "36.4%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 63,
+            "text": "63",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "e3bd4cf2825cad625d3f698c4124434fb36aacba",
+        "measured_at": "2026-11-12",
+        "fuzz_targets": {
+          "value": 218,
+          "text": "218",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. knots-untangled: 218 FUZZ_TARGET("
+        },
+        "test_insource": {
+          "value": 41763,
+          "text": "41,763",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 68633,
+          "text": "68,633",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 41763,
+          "text": "41,763",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 68633,
+          "text": "68,633",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 17814,
+          "text": "17,814",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 128210,
+          "text": "128,210",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 9,
+          "text": "9",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 2,
+          "text": "2",
+          "status": "measured",
+          "note": "Two email addresses on the two commits since parent 4bb7c0e8. The private mailmap was not applied, so the two addresses stay separate. Authors already in that parent are not counted. Recount window 2025-11-25 through 2026-11-25, read 2026-12-05."
+        },
+        "releases_12m": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "The repository has no tags. Read 2026-12-05."
+        },
+        "ci_workflows": {
+          "value": 1,
+          "text": "1",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 23,
+          "text": "23",
+          "status": "measured",
+          "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list."
+        },
+        "repo_set": "authors: the two commits since 4bb7c0e8. tests, fuzz, vectors, and CI: this tree at e3bd4cf.",
+        "plugin_system": {
+          "value": "no",
+          "text": "no",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "Same Core IPC/multiprocess layout (doc/multiprocess.md, src/ipc/). No loadable plugin API found at e3bd4cf.",
+        "release_lines_12m": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "0 release series. The repository has no tags. CMake sets the client version to 1.0.0 and marks it a release; that is not a tag."
+        },
+        "shipped_12m": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "0 shipped releases. The repository has no tags."
+        },
+        "release_year": {
+          "value": 0,
+          "text": "0%",
+          "status": "measured",
+          "note": "Series fit 0 from 0 series. Shipment fill 0/13. Year 0%."
+        }
+      },
+      "policy": {
+        "commit": "e3bd4cf2825cad625d3f698c4124434fb36aacba",
         "cells": {
           "carrier": "83",
           "outputs": "One",

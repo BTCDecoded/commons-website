@@ -160,7 +160,7 @@ const govModel = data.governance_model || { labels: [] };
 const govBySlug = {}; govModel.labels.forEach(function (g) { govBySlug[g.slug] = g; });
 const vCols = verification.columns || [];
 const statusClass = { "yes": "st-yes", "partial": "st-partial", "not found": "st-nf", "n/a": "st-na" };
-const glanceOrder = [internal].concat(["bitcoin-core", "knots-legacy", "bit-block", "bitcoin-roots", "bitcoin-rs", "satd", "libbitcoin", "hornet", "floresta", "rbitcoin", "btcd"].filter(function (s) { return s !== internal; }));
+const glanceOrder = [internal].concat(["bitcoin-core", "knots-legacy", "knots-untangled", "bit-block", "bitcoin-roots", "bitcoin-rs", "satd", "libbitcoin", "hornet", "floresta", "rbitcoin", "btcd"].filter(function (s) { return s !== internal; }));
 const vBySlug = {}; (verification.rows || []).forEach(function (r) { vBySlug[r.slug] = r; });
 // Stability column: the checklist count, hatched while not measured.
 function stabCell(slug) {
@@ -238,10 +238,10 @@ glanceOrder.forEach(function (slug) {
 });
 slots["policy-head"] = policyHead(policy.shared);
 slots.policy = policyBody(glanceOrder, policy.shared);
-slots["policy-caption"] = esc("Unset relay defaults at each pin, read " + policy.as_of + ". A cell is that default. It is not a score. The page's measured date stays " + data.measured_at + ".");
+slots["policy-caption"] = esc("Unset relay defaults at each pin. The rows other than Knots Untangled were read " + policy.as_of + ". Knots Untangled was read 2026-12-05. A cell is that default. It is not a score. The page's measured date stays " + data.measured_at + ".");
 slots["policy-knots-head"] = policyHead(policy.options);
 slots["policy-knots"] = policyBody(policy.option_slugs, policy.options);
-slots["policy-knots-caption"] = esc("Options read on the Core-layout trees, " + policy.as_of + ". The other eight pins do not contain these option names.");
+slots["policy-knots-caption"] = esc("Options read on the Core-layout trees. The rows other than Knots Untangled were read " + policy.as_of + ". Knots Untangled was read 2026-12-05. The other eight pins do not contain these option names.");
 slots["policy-note"] = esc("BLVM's row is the node admission path at c789e8c. blvm-consensus is_standard_tx at 7aeb677 allows one OP_RETURN of at most 83 bytes, and the node pin does not call it. Floresta's mempool accept path checks structure only. Hornet has no relay-policy default. libbitcoin-system's null-data comment says 0 to 80 bytes of data, and the pattern test checks the leading opcode. btcd's minimum relay is satoshis per 1,000 serialized bytes. Roots sets the incremental rate at 100 sat/kvB and the minimum relay at 1,000.");
 slots["verify-note"] = esc(verification.note);
 slots["verify-key"] = vCols.map(function (col) {
@@ -278,10 +278,11 @@ slots["rule-test"] = esc(scan.rule_test || "");
 slots.jurisdiction = esc(scan.jurisdiction || "");
 
 // Institution board: as before, one row per tree plus its record.
-const landingOrder = ["bitcoin-core", "knots-legacy", "bit-block", "bitcoin-roots", "bitcoin-rs", "satd", "blvm", "libbitcoin", "hornet", "floresta", "rbitcoin", "btcd"];
+const landingOrder = ["bitcoin-core", "knots-legacy", "knots-untangled", "bit-block", "bitcoin-roots", "bitcoin-rs", "satd", "blvm", "libbitcoin", "hornet", "floresta", "rbitcoin", "btcd"];
 const board = {
     "bitcoin-core": { operating: "Informal oligarchy", rule: "Norm. No written sanction.", href: "https://secsovereign.github.io/articles/bitcoin-has-governance/", link: "The long article" },
     "knots-legacy": { operating: "One maintainer", rule: "Core's contributing template, renamed." },
+    "knots-untangled": { operating: "One maintainer", rule: "Core's contributing template." },
     "bit-block": { operating: "One maintainer", rule: "Core's contributing template, renamed." },
     "bitcoin-roots": { operating: "Foundation, one signing key", rule: "Written: every new commit is signed with one key." },
     "bitcoin-rs": { operating: "One account", rule: "Not read as a consequence." },
@@ -457,6 +458,7 @@ const PENDING = {};
 const POINTS = { "yes": 2, "partial": 1, "not found": 0 };
 const FORKS = {
     "knots-legacy": "Knots Legacy continues Bitcoin Knots",
+    "knots-untangled": "Knots Untangled continues Bitcoin Knots",
     "bit-block": "Bit-Block is a fork of Bitcoin Knots",
     "bitcoin-roots": "Bitcoin Roots is a patch series on Bitcoin Core"
 };
@@ -780,7 +782,7 @@ function writeEcosystemJson(model) {
             policy: { commit: pol.commit, cells: pol.cells }
         };
     });
-    if (implementations.length !== 12) throw new Error("ecosystem.json: expected 12 implementations, got " + implementations.length);
+    if (implementations.length !== glanceOrder.length) throw new Error("ecosystem.json: expected " + glanceOrder.length + " implementations, got " + implementations.length);
     const doc = {
         schema_version: 1,
         name: "Bitcoin Commons ecosystem reading",
@@ -806,8 +808,8 @@ function writeEcosystemJson(model) {
         }),
         policy: {
             as_of: policy.as_of,
-            caption: "Unset relay defaults at each pin, read " + policy.as_of + ". A cell is that default. It is not a score. The page's measured date stays " + data.measured_at + ".",
-            options_caption: "Options read on the Core-layout trees, " + policy.as_of + ". The other eight pins do not contain these option names.",
+            caption: "Unset relay defaults at each pin. The rows other than Knots Untangled were read " + policy.as_of + ". Knots Untangled was read 2026-12-05. A cell is that default. It is not a score. The page's measured date stays " + data.measured_at + ".",
+            options_caption: "Options read on the Core-layout trees. The rows other than Knots Untangled were read " + policy.as_of + ". Knots Untangled was read 2026-12-05. The other eight pins do not contain these option names.",
             reading_note: "BLVM's row is the node admission path at c789e8c. blvm-consensus is_standard_tx at 7aeb677 allows one OP_RETURN of at most 83 bytes, and the node pin does not call it. Floresta's mempool accept path checks structure only. Hornet has no relay-policy default. libbitcoin-system's null-data comment says 0 to 80 bytes of data, and the pattern test checks the leading opcode. btcd's minimum relay is satoshis per 1,000 serialized bytes. Roots sets the incremental rate at 100 sat/kvB and the minimum relay at 1,000.",
             shared: policy.shared,
             options: policy.options,

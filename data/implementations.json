@@ -20,6 +20,11 @@
       "basis": "governance.history for knots-legacy."
     },
     {
+      "slug": "knots-untangled",
+      "text": "Connects to the Bitcoin peer-to-peer network to download and fully validate blocks and transactions, with an optional wallet and graphical interface. It continues Bitcoin Knots without RDTS. The README says no binary release is available.",
+      "basis": "README at e3bd4cf."
+    },
+    {
       "slug": "bit-block",
       "text": "A fork of Bitcoin Knots v29.1.knots20250903 by the Knots Legacy maintainer. Its docs say the changes are local relay and mining policy, not consensus.",
       "basis": "governance.history for bit-block."
@@ -65,7 +70,7 @@
       "basis": "README at dd169fe."
     }
   ],
-  "class": "Bitcoin full-node source trees already compared on this machine, plus Bitcoin Core as the secsov baseline and Knots Legacy, Bit-Block, and Bitcoin Roots because those checkouts use Core's src layout. GridPool is outside this class. The 2026-10-01 Commons Pool note is a reward-network request.",
+  "class": "Bitcoin full-node source trees already compared on this machine, plus Bitcoin Core as the secsov baseline and Knots Legacy, Knots Untangled, Bit-Block, and Bitcoin Roots because those checkouts use Core's src layout. GridPool is outside this class. The 2026-10-01 Commons Pool note is a reward-network request.",
   "tree_methods": [
     {
       "id": "implementation_code",
@@ -372,6 +377,68 @@
         "files_holding_half": {
           "value": 56,
           "text": "56",
+          "status": "measured"
+        }
+      }
+    },
+    {
+      "slug": "knots-untangled",
+      "name": "Knots Untangled",
+      "side": "external",
+      "profile": "bitcoin-core",
+      "instrument": "Rebuilt counter, no rules cut",
+      "commit": "e3bd4cf2825cad625d3f698c4124434fb36aacba",
+      "shallow": true,
+      "values": {
+        "implementation_code": {
+          "value": 163075,
+          "text": "163,075",
+          "status": "measured"
+        },
+        "program_code": {
+          "value": 163075,
+          "text": "163,075",
+          "status": "measured"
+        },
+        "tooling_code": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "rules_share": {
+          "value": null,
+          "text": "not measured",
+          "status": "not-measured",
+          "note": "The file list behind Bitcoin Core's 6.3% rules share is not stored beside that cell, so the cut was not replayed on this pin."
+        },
+        "mixed_share": {
+          "value": null,
+          "text": "not measured",
+          "status": "not-measured"
+        },
+        "test_per_implementation": {
+          "value": 0.79,
+          "text": "0.79",
+          "status": "measured"
+        },
+        "vendored_code": {
+          "value": 83474,
+          "text": "83,474",
+          "status": "measured"
+        },
+        "locale_code": {
+          "value": 330453,
+          "text": "330,453",
+          "status": "measured"
+        },
+        "share_lines_ge_1000": {
+          "value": 36.4,
+          "text": "36.4%",
+          "status": "measured"
+        },
+        "files_holding_half": {
+          "value": 63,
+          "text": "63",
           "status": "measured"
         }
       }
@@ -1780,6 +1847,14 @@
         "span": ""
       },
       {
+        "slug": "knots-untangled",
+        "name": "Knots Untangled",
+        "share": 100,
+        "who": "ellenkampguus, 2 of 2 commits since parent 4bb7c0e8",
+        "instrument": "commits",
+        "span": ""
+      },
+      {
         "slug": "bit-block",
         "name": "Bit-Block",
         "share": 82.9,
@@ -1838,6 +1913,12 @@
         "name": "Knots Legacy",
         "text": "Knots Legacy continues Bitcoin Knots v29.3.knots20260507. Per its docs, it makes no consensus changes of its own. Since that tag, all 39 commits are by DimiH2025. The README says one person maintains it and invites co-maintainers. The contributing file is Core's template, renamed.",
         "basis": "GitHub compare v29.3.knots20260507...954823cfe8 on DimiH2025/KnotsLegacy, and the README at that commit, read 2026-11-12."
+      },
+      {
+        "slug": "knots-untangled",
+        "name": "Knots Untangled",
+        "text": "Knots Untangled continues Bitcoin Knots v29.3.knots20260507 without RDTS. Two commits since parent 4bb7c0e8 rebrand the client, comment out the RDTS warning in validation.cpp, and make the startup consent check dead. Both commits are one git name under two email addresses. CMake sets the client version to 1.0.0 and marks it a release. The repository has no tag, and the README says no binary is available. The contributing file is Core's template.",
+        "basis": "GitHub compare 4bb7c0e8...e3bd4cf on ellenkampguus/knots-untangled, and the README at e3bd4cf, read 2026-12-05."
       },
       {
         "slug": "bit-block",
@@ -2096,6 +2177,12 @@
         "label": "Single maintainer",
         "detail": "One account, all 39 commits since its Knots base.",
         "basis": "history: DimiH2025 39 of 39 since v29.3.knots20260507. README: maintained by one person."
+      },
+      {
+        "slug": "knots-untangled",
+        "label": "Single maintainer",
+        "detail": "One account, both commits since its Knots base.",
+        "basis": "history: ellenkampguus, 2 of 2 commits since 4bb7c0e8. The README does not name a second maintainer."
       },
       {
         "slug": "bit-block",

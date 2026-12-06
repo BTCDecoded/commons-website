@@ -559,6 +559,290 @@
       ]
     },
     {
+      "slug": "knots-untangled",
+      "headline": "bitcoind links the node and the wallet. Both link bitcoin_common. libbitcoinkernel links leveldb and is not linked by bitcoind.",
+      "caption": "Arrows point from a CMake target to a target it links, read from target_link_libraries. Box names drop a bitcoin_ prefix. A vendored box is a path the line counter already treats as vendored. An arrow a longer path already covers is left off the drawing. The table lists every link. libbitcoinkernel is in the tree and is not linked by bitcoind. This CMake does not link minisketch. Boost is outside the tree, so it is not a box. A light blue shaded dotted outline is a library whose sources differ from parent 4bb7c0e8. Those are the node, because init.cpp and validation.cpp differ, and libbitcoinkernel, because validation.cpp differs. clientversion.cpp also differs and is not a box.",
+      "source": "https://github.com/ellenkampguus/knots-untangled/blob/e3bd4cf2825cad625d3f698c4124434fb36aacba/src/CMakeLists.txt",
+      "source_label": "src/CMakeLists.txt at e3bd4cf",
+      "nodes": {
+        "bitcoind": {
+          "label": "bitcoind",
+          "sub": "",
+          "cls": ""
+        },
+        "bitcoin_node": {
+          "label": "node",
+          "sub": "",
+          "cls": ""
+        },
+        "bitcoin_wallet": {
+          "label": "wallet",
+          "sub": "",
+          "cls": ""
+        },
+        "bitcoin_common": {
+          "label": "common",
+          "sub": "",
+          "cls": ""
+        },
+        "bitcoin_consensus": {
+          "label": "consensus",
+          "sub": "",
+          "cls": ""
+        },
+        "bitcoin_util": {
+          "label": "util",
+          "sub": "",
+          "cls": ""
+        },
+        "bitcoin_crypto": {
+          "label": "crypto",
+          "sub": "",
+          "cls": ""
+        },
+        "bitcoin_clientversion": {
+          "label": "clientversion",
+          "sub": "",
+          "cls": ""
+        },
+        "bitcoinkernel": {
+          "label": "kernel",
+          "sub": "not linked by bitcoind",
+          "cls": "muted"
+        },
+        "leveldb": {
+          "label": "leveldb",
+          "sub": "vendored",
+          "cls": ""
+        },
+        "univalue": {
+          "label": "univalue",
+          "sub": "vendored",
+          "cls": ""
+        },
+        "secp256k1": {
+          "label": "secp256k1",
+          "sub": "vendored",
+          "cls": ""
+        },
+        "crc32c": {
+          "label": "crc32c",
+          "sub": "vendored",
+          "cls": ""
+        }
+      },
+      "bands": [
+        {
+          "label": "",
+          "rows": [
+            [
+              "bitcoind"
+            ]
+          ]
+        },
+        {
+          "label": "",
+          "rows": [
+            [
+              "bitcoin_node",
+              "bitcoin_wallet"
+            ]
+          ]
+        },
+        {
+          "label": "",
+          "rows": [
+            [
+              "bitcoin_common",
+              "bitcoinkernel"
+            ]
+          ]
+        },
+        {
+          "label": "",
+          "rows": [
+            [
+              "bitcoin_consensus",
+              "bitcoin_util",
+              "leveldb"
+            ]
+          ]
+        },
+        {
+          "label": "",
+          "rows": [
+            [
+              "bitcoin_clientversion",
+              "bitcoin_crypto",
+              "crc32c",
+              "secp256k1",
+              "univalue"
+            ]
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from": "bitcoin_common",
+          "to": "bitcoin_consensus"
+        },
+        {
+          "from": "bitcoin_common",
+          "to": "bitcoin_util"
+        },
+        {
+          "from": "bitcoin_common",
+          "to": "univalue"
+        },
+        {
+          "from": "bitcoin_consensus",
+          "to": "bitcoin_crypto"
+        },
+        {
+          "from": "bitcoin_consensus",
+          "to": "secp256k1"
+        },
+        {
+          "from": "bitcoin_node",
+          "to": "bitcoin_common"
+        },
+        {
+          "from": "bitcoin_node",
+          "to": "leveldb"
+        },
+        {
+          "from": "bitcoin_util",
+          "to": "bitcoin_clientversion"
+        },
+        {
+          "from": "bitcoin_util",
+          "to": "bitcoin_crypto"
+        },
+        {
+          "from": "bitcoin_wallet",
+          "to": "bitcoin_common"
+        },
+        {
+          "from": "bitcoind",
+          "to": "bitcoin_node"
+        },
+        {
+          "from": "bitcoind",
+          "to": "bitcoin_wallet"
+        },
+        {
+          "from": "bitcoinkernel",
+          "to": "bitcoin_clientversion"
+        },
+        {
+          "from": "bitcoinkernel",
+          "to": "bitcoin_crypto"
+        },
+        {
+          "from": "bitcoinkernel",
+          "to": "leveldb"
+        },
+        {
+          "from": "bitcoinkernel",
+          "to": "secp256k1"
+        },
+        {
+          "from": "leveldb",
+          "to": "crc32c"
+        }
+      ],
+      "links": [
+        [
+          "bitcoin_common",
+          "bitcoin_consensus"
+        ],
+        [
+          "bitcoin_common",
+          "bitcoin_util"
+        ],
+        [
+          "bitcoin_common",
+          "secp256k1"
+        ],
+        [
+          "bitcoin_common",
+          "univalue"
+        ],
+        [
+          "bitcoin_consensus",
+          "bitcoin_crypto"
+        ],
+        [
+          "bitcoin_consensus",
+          "secp256k1"
+        ],
+        [
+          "bitcoin_node",
+          "bitcoin_common"
+        ],
+        [
+          "bitcoin_node",
+          "bitcoin_util"
+        ],
+        [
+          "bitcoin_node",
+          "leveldb"
+        ],
+        [
+          "bitcoin_node",
+          "univalue"
+        ],
+        [
+          "bitcoin_util",
+          "bitcoin_clientversion"
+        ],
+        [
+          "bitcoin_util",
+          "bitcoin_crypto"
+        ],
+        [
+          "bitcoin_wallet",
+          "bitcoin_common"
+        ],
+        [
+          "bitcoin_wallet",
+          "univalue"
+        ],
+        [
+          "bitcoind",
+          "bitcoin_node"
+        ],
+        [
+          "bitcoind",
+          "bitcoin_wallet"
+        ],
+        [
+          "bitcoinkernel",
+          "bitcoin_clientversion"
+        ],
+        [
+          "bitcoinkernel",
+          "bitcoin_crypto"
+        ],
+        [
+          "bitcoinkernel",
+          "leveldb"
+        ],
+        [
+          "bitcoinkernel",
+          "secp256k1"
+        ],
+        [
+          "leveldb",
+          "crc32c"
+        ]
+      ],
+      "changed": [
+        "bitcoin_node",
+        "bitcoinkernel"
+      ]
+    },
+    {
       "slug": "bit-block",
       "headline": "bitcoind links the node and the wallet. Both link bitcoin_common. libbitcoinkernel links leveldb and is not linked by bitcoind.",
       "caption": "Arrows point from a CMake target to a target it links, read from target_link_libraries. Box names drop a bitcoin_ prefix. A vendored box is a path the line counter already treats as vendored. An arrow a longer path already covers is left off the drawing. The table lists every link. libbitcoinkernel is in the tree and is not linked by bitcoind. This CMake does not link minisketch. Boost is outside the tree, so it is not a box. A light blue shaded dotted outline is a library whose sources differ from Bitcoin Knots v29.1.knots20250903.",

@@ -55,6 +55,10 @@ VENDOR_PREFIXES = {
         "src/secp256k1/", "src/leveldb/", "src/minisketch/", "src/univalue/",
         "src/crc32c/", "src/crypto/ctaes/", "src/ipc/libmultiprocess/",
     ),
+    "knots-untangled": (
+        "src/secp256k1/", "src/leveldb/", "src/minisketch/", "src/univalue/",
+        "src/crc32c/", "src/crypto/ctaes/", "src/ipc/libmultiprocess/",
+    ),
     # Hornet's extern/ holds test-only git submodules (googletest, benchmark).
     # They are excluded from first-party counts; the published vendored cell is
     # 0 when those directories are empty gitlinks, as they are at the pin.
@@ -975,6 +979,7 @@ TREES = {
     "floresta": ("/workspace/scratch/eco-p4/src/floresta", "cdbcf5a13cba2b0aab505977ba413f707bc06290"),
     "rbitcoin": ("/workspace/scratch/eco-p4/src/rbitcoin", "ca7bf804ed44d7efdca3da219ead6e644d35fd9e"),
     "btcd": ("/workspace/scratch/eco-p4/src/btcd", "dd169fe0c32a56087d28b92fff3b8cf4fb43477a"),
+    "knots-untangled": ("/tmp/knots-untangled", "e3bd4cf2825cad625d3f698c4124434fb36aacba"),
 }
 
 LANDING_GIT = {
@@ -1012,6 +1017,7 @@ NAMES = {
     "floresta": "Floresta",
     "rbitcoin": "rbitcoin",
     "btcd": "btcd",
+    "knots-untangled": "Knots Untangled",
 }
 
 # Fuzz count for the verification cell: node+protocol+consensus+muhash+sdk
@@ -1180,6 +1186,13 @@ PLUGINS = {
         "independent": None,
         "independent_status": "not-found",
         "source": "Same Core IPC/multiprocess layout (doc/multiprocess.md, src/ipc/). No loadable plugin API found.",
+    },
+    "knots-untangled": {
+        "system": "no",
+        "own": 0,
+        "independent": None,
+        "independent_status": "not-found",
+        "source": "Same Core IPC/multiprocess layout (doc/multiprocess.md, src/ipc/). No loadable plugin API found at e3bd4cf.",
     },
     "bitcoin-rs": {
         "system": "no",
@@ -2158,7 +2171,7 @@ def measure_one_stability(slug: str) -> dict:
         tag_val = "n/a"
         body = readme or ""
         # Forks only: classify from the README at the pin.
-        if re.search(r"(?i)non[-\s]?rdts", body) and re.search(r"(?i)\bknots\b", body):
+        if re.search(r"(?i)(?:non[-\s]?rdts|without\s+rdts)", body) and re.search(r"(?i)\bknots\b", body):
             tag_val = "tracks-knots-non-rdts"
         elif re.search(r"(?i)based directly on (?:the exact )?bitcoin core", body) or re.search(
             r"(?i)based on bitcoin core", body
@@ -2202,7 +2215,7 @@ def load_reserved_rows(existing_path: Path) -> dict:
 
 def build_stability_doc(out_path: Path | None = None) -> dict:
     slugs = ["blvm"] + [
-        "bitcoin-core", "knots-legacy", "bit-block", "bitcoin-roots",
+        "bitcoin-core", "knots-legacy", "knots-untangled", "bit-block", "bitcoin-roots",
         "bitcoin-rs", "satd", "libbitcoin", "hornet", "floresta", "rbitcoin", "btcd",
     ]
     rows = {}
@@ -2435,7 +2448,7 @@ def main():
     rows.append(blvm_row)
 
     for slug in [
-        "bitcoin-core", "knots-legacy", "bit-block", "bitcoin-roots",
+        "bitcoin-core", "knots-legacy", "knots-untangled", "bit-block", "bitcoin-roots",
         "bitcoin-rs", "satd", "libbitcoin", "hornet", "floresta", "rbitcoin", "btcd",
     ]:
         r = row_depth(slug)
