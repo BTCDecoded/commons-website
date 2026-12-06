@@ -61,7 +61,7 @@ export function releaseBody(id) {
 export function releaseMark(id) {
     return "<svg class=\"eco-relmark\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" aria-hidden=\"true\">" + releaseBody(id) + "</svg>";
 }
-// The emblem is the highest assurance check marked yes. Partial is not a yes.
+// The emblem is the highest assurance check marked yes. A partial check is named when nothing is yes.
 // n/a is not a check. The percent is a different reading.
 var ASSURANCE_RANKS = [
     { id: "spec", check: "formal_spec", label: "Formal spec", why: "The formal spec is marked yes." },
@@ -78,7 +78,13 @@ export function assuranceRank(assurance) {
     for (var i = 0; i < ASSURANCE_RANKS.length; i++) {
         if (yes[ASSURANCE_RANKS[i].check]) return ASSURANCE_RANKS[i];
     }
-    return ASSURANCE_NONE;
+    var partials = (assurance.cells || []).filter(function (c) { return c.status === "partial"; });
+    if (!partials.length) return ASSURANCE_NONE;
+    return {
+        id: "none",
+        label: "Partial",
+        why: partials.map(function (c) { return (c.name || c.short || c.id) + ": partial."; }).join(" ")
+    };
 }
 function starPoints(cx, cy, r) {
     var pts = [], i, a, rr;
