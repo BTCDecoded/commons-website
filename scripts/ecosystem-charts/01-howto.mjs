@@ -65,8 +65,9 @@ export default {
             (function () {
                 var seen = {};
                 ctx.model.rows.forEach(function (r) { var rank = assuranceRank(r.assurance); seen[rank.id] = rank; });
+                var keyLabel = { spec: "Formal spec", proof: "Formal proofs", property: "Property tests", diff: "Differential", fuzz: "Fuzzing", vectors: "Test vectors", none: "Unmarked" };
                 return ["spec", "proof", "property", "diff", "fuzz", "vectors", "none"].filter(function (id) { return seen[id]; }).map(function (id) {
-                    return "<li><span class=\"eco-key-g\">" + assuranceEmblem(id, 16) + "</span><span class=\"eco-key-l\">" + esc(seen[id].label) + "</span></li>";
+                    return "<li><span class=\"eco-key-g\">" + assuranceEmblem(id, 16) + "</span><span class=\"eco-key-l\">" + esc(keyLabel[id] || seen[id].label) + "</span></li>";
                 }).join("");
             })() +
             "<li><span class=\"eco-key-g eco-rel eco-rel-none\">" + releaseMark("none") + "</span><span class=\"eco-key-l\">no release</span></li>" +
