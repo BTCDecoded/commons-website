@@ -219,6 +219,36 @@
       }
     },
     {
+      "slug": "knots-untangled",
+      "name": "Knots Untangled",
+      "repo": "ellenkampguus/knots-untangled",
+      "commit": "e3bd4cf2825",
+      "cells": {
+        "formal_spec": {
+          "status": "not found"
+        },
+        "test_vectors": {
+          "status": "yes",
+          "text": "Core's JSON vectors, carried in the tree",
+          "source": "https://github.com/ellenkampguus/knots-untangled/tree/e3bd4cf2825cad625d3f698c4124434fb36aacba/src/test/data"
+        },
+        "property_tests": {
+          "status": "not found"
+        },
+        "fuzzing": {
+          "status": "yes",
+          "text": "Core's fuzz harnesses, carried in the tree",
+          "source": "https://github.com/ellenkampguus/knots-untangled/tree/e3bd4cf2825cad625d3f698c4124434fb36aacba/src/test/fuzz"
+        },
+        "formal_verification": {
+          "status": "not found"
+        },
+        "differential": {
+          "status": "not found"
+        }
+      }
+    },
+    {
       "slug": "bit-block",
       "name": "Bit-Block",
       "repo": "DimiH2025/Bit-Block (tag V3.1)",

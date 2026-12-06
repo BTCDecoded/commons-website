@@ -9,12 +9,13 @@ import { lineage, median, releaseStage, assuranceRank } from "../charts.mjs";
 
 const EDGES = [
     { from: "knots", to: "knots-legacy", slug: "knots-legacy", quote: "Knots Legacy continues Bitcoin Knots v29.3.knots20260507" },
+    { from: "knots", to: "knots-untangled", slug: "knots-untangled", quote: "Knots Untangled continues Bitcoin Knots v29.3.knots20260507" },
     { from: "knots", to: "bit-block", slug: "bit-block", quote: "Bit-Block is a fork of Bitcoin Knots v29.1.knots20250903" },
     { from: "bitcoin-core", to: "bitcoin-roots", slug: "bitcoin-roots", quote: "Bitcoin Roots is a patch series on Bitcoin Core v32.1" },
     { from: "knots", to: "bitcoin-roots", slug: "bitcoin-roots", quote: "carries selected policy features from the Knots 29.3.knots20260507 code line", dashed: true }
 ];
 // Core's source layout is stated in data/implementations.json `class`.
-const LAYOUT_QUOTE = "Knots Legacy, Bit-Block, and Bitcoin Roots because those checkouts use Core's src layout";
+const LAYOUT_QUOTE = "Knots Legacy, Knots Untangled, Bit-Block, and Bitcoin Roots because those checkouts use Core's src layout";
 
 export function lineageSpec(ctx) {
         const hist = {};
@@ -28,7 +29,7 @@ export function lineageSpec(ctx) {
         const knotsUp = upstream.filter(function (u) { return u.slug === "knots"; })[0];
         const internal = ctx.data.internal_slug;
         const rows = ctx.stack.rows;
-        const derived = { "bitcoin-core": 1, "knots-legacy": 1, "bit-block": 1, "bitcoin-roots": 1 };
+        const derived = { "bitcoin-core": 1, "knots-legacy": 1, "knots-untangled": 1, "bit-block": 1, "bitcoin-roots": 1 };
         const nodes = { knots: { label: "Bitcoin Knots", cls: "muted" } };
         const modelBy = {};
         ctx.model.rows.forEach(function (r) { modelBy[r.slug] = r; });
@@ -40,7 +41,7 @@ export function lineageSpec(ctx) {
         const reachBy = {};
         reach.rows.forEach(function (r) { reachBy[r.id] = r; });
         if (typeof reachBy.core.share !== "number" || typeof reachBy.knots.share !== "number" || !reachBy.other) throw new Error("lineage: node-share is missing Core, the Knots family, or the remainder");
-        const notSplit = { "knots-legacy": 1, "bit-block": 1, "bitcoin-roots": 1 };
+        const notSplit = { "knots-legacy": 1, "knots-untangled": 1, "bit-block": 1, "bitcoin-roots": 1 };
         rows.forEach(function (r) {
             if (!modelBy[r.slug]) throw new Error("lineage: stack row has no implementation: " + r.slug);
             if (!ctx.selectionMinis || !ctx.selectionMinis[r.slug]) throw new Error("lineage: no selection charts for " + r.slug);
@@ -52,7 +53,7 @@ export function lineageSpec(ctx) {
         nodes.knots.share = reachBy.knots.share;
         nodes.knots.shareText = reachBy.knots.text;
         nodes.knots.shareTip = reachBy.knots.text + " of reachable nodes advertise the Knots family";
-        nodes.knots.shareNote = nodes.knots.shareTip + ". The count is not split across Knots Legacy, Bit-Block, or Bitcoin Roots";
+        nodes.knots.shareNote = nodes.knots.shareTip + ". The count is not split across Knots Legacy, Knots Untangled, Bit-Block, or Bitcoin Roots";
         Object.keys(nodes).forEach(function (id) {
             if (nodes[id].shareText) return;
             nodes[id].shareTip = notSplit[id] ? "not reported separately from the Knots family" : "reachable nodes not measured";
@@ -64,7 +65,7 @@ export function lineageSpec(ctx) {
             return nodes[a].label < nodes[b].label ? -1 : 1;
         });
         const groups = [
-            { id: "core", cls: "core", label: "Satoshi lineage", nodeW: 148, grid: [["bitcoin-core", "bitcoin-roots"], ["knots", "knots-legacy"], [null, "bit-block"]] },
+            { id: "core", cls: "core", label: "Satoshi lineage", nodeW: 148, grid: [["bitcoin-core", "bitcoin-roots"], ["knots", "knots-legacy"], ["knots-untangled", "bit-block"]] },
             { id: "own", label: "Own codebase", nodeW: 156, perRow: 3, grid: [ownSlugs] }
         ];
         const derivedNames = rows.filter(function (r) { return derived[r.slug] && r.slug !== "bitcoin-core"; }).map(function (r) { return r.name; });
@@ -86,7 +87,7 @@ export function lineageSpec(ctx) {
                 const above = own.filter(function (r) { return r.assurance.pct > med; }).length;
                 return separate.length + " of " + rows.length + " implementations are separate codebases. The median assurance score is " + medText + "%. " + above + " of " + own.length + " own codebases score above the median.";
             })(),
-            caption: "The top-left icon is the assurance rank, smaller than on the card. Each implementation box carries small charts for assurance, health, and comparisons. Primary language, and the age when a start is stated, are badges under the name. The corner mark is how far the release checklist has gone: no release, tagged, released, or released fully. Released fully means all seven checks. Tagged means a non-pre tag exists and the docs still say pre-release, or the version is not 1.0 or an LTS. Bitcoin Knots is not a row and has no release mark. The number beside a governance mark is a maintainer count this page already states. Knots Legacy, Bit-Block, and Bitcoin Roots have no stated start of their own. The remainder, " + reachBy.other.text + ", is not a named implementation. The dashed arrow is Bitcoin Roots carrying Knots features onto Core. Bitcoin Knots is not a row on this page" + (knotsUp ? "; its arrow from Core cites the Knots README." : "."),
+            caption: "The top-left icon is the assurance rank, smaller than on the card. Each implementation box carries small charts for assurance, health, and comparisons. Primary language, and the age when a start is stated, are badges under the name. The corner mark is how far the release checklist has gone: no release, tagged, released, or released fully. Released fully means all seven checks. Tagged means a non-pre tag exists and the docs still say pre-release, or the version is not 1.0 or an LTS. Bitcoin Knots is not a row and has no release mark. The number beside a governance mark is a maintainer count this page already states. Knots Legacy, Knots Untangled, Bit-Block, and Bitcoin Roots have no stated start of their own. The remainder, " + reachBy.other.text + ", is not a named implementation. The dashed arrow is Bitcoin Roots carrying Knots features onto Core. Bitcoin Knots is not a row on this page" + (knotsUp ? "; its arrow from Core cites the Knots README." : "."),
             measures: "Where each implementation's code comes from; it matters because clients that share code share its bugs.",
             takeaway: "",
             title: "Lineage of the " + rows.length + " implementations",

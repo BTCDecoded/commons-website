@@ -216,6 +216,52 @@
         }
       }
     },
+    "knots-untangled": {
+      "name": "Knots Untangled",
+      "criteria": {
+        "has_stable_release": {
+          "status": "not_met",
+          "evidence_url": "https://github.com/ellenkampguus/knots-untangled/releases",
+          "retrieved": "2026-11-12"
+        },
+        "stable_release_in_12m": {
+          "status": "not_met",
+          "evidence_url": "https://github.com/ellenkampguus/knots-untangled/releases",
+          "retrieved": "2026-11-12"
+        },
+        "docs_not_pre_release": {
+          "status": "met",
+          "evidence_url": "https://github.com/ellenkampguus/knots-untangled/blob/e3bd4cf2825cad625d3f698c4124434fb36aacba/README.md",
+          "retrieved": "2026-11-12"
+        },
+        "version_or_lts_policy": {
+          "status": "not_met",
+          "evidence_url": "https://github.com/ellenkampguus/knots-untangled/releases",
+          "retrieved": "2026-11-12"
+        },
+        "vulnerability_disclosure": {
+          "status": "met",
+          "evidence_url": "https://github.com/ellenkampguus/knots-untangled/blob/e3bd4cf2825cad625d3f698c4124434fb36aacba/SECURITY.md",
+          "retrieved": "2026-11-12"
+        },
+        "release_notes": {
+          "status": "not_met",
+          "evidence_url": "https://github.com/ellenkampguus/knots-untangled/releases",
+          "retrieved": "2026-11-12"
+        },
+        "signed_or_reproducible": {
+          "status": "not_met",
+          "evidence_url": "https://github.com/ellenkampguus/knots-untangled/releases",
+          "retrieved": "2026-11-12"
+        },
+        "upstream_track": {
+          "status": "tag",
+          "tag": "tracks-knots-non-rdts",
+          "evidence_url": "https://github.com/ellenkampguus/knots-untangled/blob/e3bd4cf2825cad625d3f698c4124434fb36aacba/README.md",
+          "retrieved": "2026-11-12"
+        }
+      }
+    },
     "bit-block": {
       "name": "Bit-Block",
       "criteria": {
@@ -613,12 +659,6 @@
           "reason": "independent tree"
         }
       }
-    },
-    "bitcoin-untangled": {
-      "name": "Bitcoin Untangled",
-      "on_page": false,
-      "note": "Row reserved. Bitcoin Untangled has no lineage, governance or verification row on this page yet, so it has no card; its stability cells show here once measured.",
-      "criteria": {}
     }
   },
   "source": {
