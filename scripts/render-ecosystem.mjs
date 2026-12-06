@@ -671,4 +671,171 @@ if (missing.length) throw new Error("slots missing from ecosystem.html: " + miss
     if (bad.length) throw new Error("table cells: " + bad.slice(0, 10).join("; ") + (bad.length > 10 ? "; and " + (bad.length - 10) + " more" : ""));
 })();
 fs.writeFileSync(pagePath, html);
+writeEcosystemJson(chartCtx.model);
 console.log("ecosystem.html rendered from data measured " + data.measured_at);
+
+// One public file of the readings this page shows. Generated here so it
+// cannot drift from the HTML. A later cell date stays on that cell.
+function writeEcosystemJson(model) {
+    function bySlug(list) {
+        const map = {};
+        (list || []).forEach(function (row) {
+            if (!row || !row.slug) throw new Error("ecosystem.json: a row has no slug");
+            if (map[row.slug]) throw new Error("ecosystem.json: duplicate " + row.slug);
+            map[row.slug] = row;
+        });
+        return map;
+    }
+    function omit(obj, keys) {
+        const out = {};
+        Object.keys(obj).forEach(function (k) {
+            if (keys.indexOf(k) < 0) out[k] = obj[k];
+        });
+        return out;
+    }
+    const modelBy = bySlug(model.rows);
+    const treeBy = bySlug(data.trees);
+    const metricBy = bySlug(metrics.rows);
+    const stackBy = bySlug(stack.rows);
+    const verifyBy = bySlug(verification.rows);
+    const histBy = {};
+    (data.governance.history || []).forEach(function (h) { histBy[h.slug] = h.text || ""; });
+    const evidence = JSON.parse(fs.readFileSync(path.join(root, "data/verification-evidence.json"), "utf8"));
+    const nodeShare = JSON.parse(fs.readFileSync(path.join(root, "data/node-share.json"), "utf8"));
+    const implementations = glanceOrder.map(function (slug) {
+        const row = modelBy[slug];
+        const tree = treeBy[slug];
+        const counts = metricBy[slug];
+        const stk = stackBy[slug];
+        const ver = verifyBy[slug];
+        const pol = policyBySlug[slug];
+        if (!row || !tree || !counts || !stk || !ver || !pol) throw new Error("ecosystem.json: missing source row for " + slug);
+        const gov = {
+            label: row.reading.label,
+            detail: row.reading.detail,
+            basis: row.reading.basis,
+            history: histBy[slug] || ""
+        };
+        if (row.reading.writtenPair) gov.written_signatures = row.reading.writtenPair;
+        if (row.reading.writtenWait) gov.written_wait = row.reading.writtenWait;
+        if (row.reading.quorum) gov.quorum = row.reading.quorum;
+        const assuranceCells = row.assurance.cells.map(function (c) {
+            const raw = ver.cells[c.id];
+            if (!raw) throw new Error("ecosystem.json: missing verification cell " + slug + "/" + c.id);
+            const cell = { id: c.id, status: c.status, points: c.points, text: c.text || "" };
+            if (raw.source) cell.source = raw.source;
+            if (Array.isArray(raw.sources) && raw.sources.length) cell.sources = raw.sources;
+            return cell;
+        });
+        const release = row.stability;
+        return {
+            slug: slug,
+            name: row.name,
+            lede: row.lede,
+            lineage: { label: row.lineage.label, text: row.lineage.text },
+            age: row.picker.age || "",
+            age_from: row.picker.from || "",
+            governance: gov,
+            assurance: {
+                score: row.assurance.score,
+                max: row.assurance.max,
+                percent: row.assurance.pct,
+                cells: assuranceCells
+            },
+            verification: { repo: ver.repo, commit: ver.commit },
+            release: {
+                text: release.text,
+                met: release.met,
+                of: release.total,
+                not_measured: release.notMeasured,
+                checks: release.cells.map(function (c) {
+                    return { id: c.id, label: c.label, status: c.status, evidence_url: c.evidence_url };
+                }),
+                tags: release.tags.map(function (c) {
+                    return { id: c.id, label: c.label, status: c.status, tag: c.tag, evidence_url: c.evidence_url };
+                })
+            },
+            stack: {
+                repo: stk.repo,
+                commit: stk.commit,
+                license: stk.license,
+                languages: stk.languages,
+                direct_deps: stk.direct_deps,
+                deps_names: stk.deps_names,
+                vendored: stk.vendored,
+                sources: {
+                    license: stk.license_source,
+                    languages: stk.languages_source,
+                    dependencies: stk.deps_source,
+                    vendored: stk.vendored_source
+                }
+            },
+            size: {
+                commit: tree.commit,
+                instrument: tree.instrument,
+                shallow: !!tree.shallow,
+                values: tree.values
+            },
+            counts: omit(counts, ["slug", "name"]),
+            policy: { commit: pol.commit, cells: pol.cells }
+        };
+    });
+    if (implementations.length !== 12) throw new Error("ecosystem.json: expected 12 implementations, got " + implementations.length);
+    const doc = {
+        schema_version: 1,
+        name: "Bitcoin Commons ecosystem reading",
+        page: "https://thebitcoincommons.org/ecosystem.html",
+        file: "https://thebitcoincommons.org/ecosystem.json",
+        measured_at: data.measured_at,
+        note: "A date on a cell that is later than measured_at is a later reading of that cell. measured_at stays the date of this size cut. Form totals are judgments of forms, not measurements of these implementations. An assurance cell is a status. A relay cell is an unset default, not a score.",
+        internal_slug: data.internal_slug,
+        assurance_rule: "yes is 2, partial is 1, and not found is 0. n/a is left out of the score and the maximum.",
+        verification: {
+            as_of: verification.as_of,
+            note: verification.note,
+            statuses: verification.statuses,
+            columns: verification.columns,
+            points: { "yes": 2, "partial": 1, "not found": 0, "n/a": null }
+        },
+        release_rule: stability.score_rule,
+        release_checks: (stability.definition || []).filter(function (c) { return c.type !== "tag"; }).map(function (c) {
+            return { id: c.id, label: c.label, why: c.why };
+        }),
+        release_tags: (stability.definition || []).filter(function (c) { return c.type === "tag"; }).map(function (c) {
+            return { id: c.id, label: c.label, why: c.why };
+        }),
+        policy: {
+            as_of: policy.as_of,
+            caption: "Unset relay defaults at each pin, read " + policy.as_of + ". A cell is that default. It is not a score. The page's measured date stays " + data.measured_at + ".",
+            options_caption: "Options read on the Core-layout trees, " + policy.as_of + ". The other eight pins do not contain these option names.",
+            reading_note: "BLVM's row is the node admission path at c789e8c. blvm-consensus is_standard_tx at 7aeb677 allows one OP_RETURN of at most 83 bytes, and the node pin does not call it. Floresta's mempool accept path checks structure only. Hornet has no relay-policy default. libbitcoin-system's null-data comment says 0 to 80 bytes of data, and the pattern test checks the leading opcode. btcd's minimum relay is satoshis per 1,000 serialized bytes. Roots sets the incremental rate at 100 sat/kvB and the minimum relay at 1,000.",
+            shared: policy.shared,
+            options: policy.options,
+            option_slugs: policy.option_slugs
+        },
+        methods: {
+            tree_methods: data.tree_methods,
+            metrics: metrics.methods,
+            stack: stack.method,
+            verification: verification.note,
+            stability: stability.note
+        },
+        written_rule: data.written_rule,
+        node_share: nodeShare,
+        forms: forms,
+        formal_verification: evidence,
+        sources: [
+            "data/implementations.json",
+            "data/verification.json",
+            "data/metrics.json",
+            "data/stack.json",
+            "data/stability.json",
+            "data/policy-defaults.json",
+            "data/forms.json",
+            "data/node-share.json",
+            "data/verification-evidence.json"
+        ],
+        implementations: implementations
+    };
+    fs.writeFileSync(path.join(root, "ecosystem.json"), JSON.stringify(doc, null, 2) + "\n");
+}

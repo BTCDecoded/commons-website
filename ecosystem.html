@@ -76,6 +76,8 @@
         .eco-head { max-width: 42rem; }
         .eco-lead { color: var(--text); font-size: 1.15rem; line-height: 1.45; margin: 0.35rem 0 0; }
         #eco-status { margin: 0.75rem 0 0; font-size: 1rem; color: #c4c4cc; }
+        #eco-export { margin: 0.35rem 0 0; font-size: 1rem; color: #c4c4cc; }
+        #eco-export a { color: var(--orange); }
         .eco-jump {
             display: flex;
             flex-wrap: wrap;
@@ -730,7 +732,7 @@
         @media (min-width: 769px) { .eco .eco-scroll-hint { display: none; } }
         @media (max-width: 768px) {
             #content p, #content li, #content dd, #content dt, #content td, #content th, #content caption,
-            #content summary, #content small, #content .eco-fold-hint, #content .eco-tools-label, #content #eco-status,
+            #content summary, #content small, #content .eco-fold-hint, #content .eco-tools-label, #content #eco-status, #content #eco-export,
             #content .eco-chip, #content .eco-jump a, #content .eco-meta { font-size: 1rem; line-height: 1.5; }
             #content h2 { font-size: 1.2rem; }
             #content .eco-lead { font-size: 1.1rem; }
@@ -1427,6 +1429,7 @@
             <h1>Ecosystem</h1>
             <p class="eco-lead" id="eco-lead"><!--slot:lead-->A dated record of Bitcoin node implementations: who can change each one, how far it has shown it follows Bitcoin's rules, and whether its code is its own. Bitcoin Core is the reference. A row is not a member of Bitcoin Commons.<!--/slot:lead--></p>
             <p id="eco-status"><!--slot:status-->Measured 2026-11-12.<!--/slot:status--></p>
+            <p id="eco-export"><a href="ecosystem.json">ecosystem.json</a> is this reading in one file.</p>
         </header>
         <nav class="eco-jump" aria-label="On this page">
             <a href="#overview" aria-current="true">At a glance</a>
