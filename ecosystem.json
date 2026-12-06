@@ -1,0 +1,4626 @@
+{
+  "schema_version": 1,
+  "name": "Bitcoin Commons ecosystem reading",
+  "page": "https://thebitcoincommons.org/ecosystem.html",
+  "file": "https://thebitcoincommons.org/ecosystem.json",
+  "measured_at": "2026-11-12",
+  "note": "A date on a cell that is later than measured_at is a later reading of that cell. measured_at stays the date of this size cut. Form totals are judgments of forms, not measurements of these implementations. An assurance cell is a status. A relay cell is an unset default, not a score.",
+  "internal_slug": "blvm",
+  "assurance_rule": "yes is 2, partial is 1, and not found is 0. n/a is left out of the score and the maximum.",
+  "verification": {
+    "as_of": "2026-11-12",
+    "note": "Statuses come from each project's public repository as of 2026-11-12. “Not found” means no public source turned up; it does not mean the project lacks it.",
+    "statuses": {
+      "yes": "Found in the repository",
+      "partial": "Found for part of the scope",
+      "not found": "No public source found",
+      "n/a": "Does not apply"
+    },
+    "columns": [
+      {
+        "id": "formal_spec",
+        "name": "Formal spec",
+        "short": "Formal spec",
+        "what": "A written, formal consensus specification separate from the code."
+      },
+      {
+        "id": "test_vectors",
+        "name": "Test vectors",
+        "short": "Vectors",
+        "what": "Conformance against the shared Core vectors. yes means the script corpus and the transaction valid and invalid corpora. partial means only one of those corpora."
+      },
+      {
+        "id": "property_tests",
+        "name": "Property tests",
+        "short": "Property",
+        "what": "Property-based tests of the consensus rules. yes means the properties cover that surface. partial means the properties cover a slice of it."
+      },
+      {
+        "id": "fuzzing",
+        "name": "Fuzzing",
+        "short": "Fuzzing",
+        "what": "Fuzz targets in the tree. yes means a target exercises script, transaction, or block validation. partial means the targets stay in decode, wire, or an adjacent check."
+      },
+      {
+        "id": "formal_verification",
+        "name": "Formal verification",
+        "short": "Formal proofs",
+        "what": "Machine-checked proofs or model checking of code."
+      },
+      {
+        "id": "differential",
+        "name": "Differential vs Core",
+        "short": "Diff vs Core",
+        "what": "A comparison of this implementation's own consensus verdicts with Bitcoin Core. yes means both layers of the canonical chain: every input's script, and every block's accept or reject. partial means a comparison on a generated or sampled set."
+      }
+    ],
+    "points": {
+      "yes": 2,
+      "partial": 1,
+      "not found": 0,
+      "n/a": null
+    }
+  },
+  "release_rule": "Score = met / total criteria, with not measured counted in the total so it never inflates a score. Shown as N of 7 met, K not measured. Tracks an upstream line is descriptive and not scored.",
+  "release_checks": [
+    {
+      "id": "has_stable_release",
+      "label": "tagged non-pre release",
+      "why": "A project that has never cut a non-prerelease tagged release has no stable artifact for operators to pin."
+    },
+    {
+      "id": "docs_not_pre_release",
+      "label": "docs not pre-release",
+      "why": "The project’s own operator-facing docs are the right place to read a maturity claim, not our grade and not Untangled’s Status field."
+    },
+    {
+      "id": "stable_release_in_12m",
+      "label": "stable release in 12m",
+      "why": "A past stable tag is not the same as a release still being cut. Operators need a current channel."
+    },
+    {
+      "id": "version_or_lts_policy",
+      "label": "version ≥1.0 or LTS",
+      "why": "SemVer treats 0.y.z as initial development, not a stable public API."
+    },
+    {
+      "id": "vulnerability_disclosure",
+      "label": "vuln disclosure",
+      "why": "A stable node needs a published way to report a consensus or security bug privately."
+    },
+    {
+      "id": "release_notes",
+      "label": "release notes",
+      "why": "Operators need a human-readable summary of what changed, not a tag and not a git log."
+    },
+    {
+      "id": "signed_or_reproducible",
+      "label": "signed or reproducible",
+      "why": "A release that cannot be verified is not a trustworthy stable channel, even if the tag exists."
+    }
+  ],
+  "release_tags": [
+    {
+      "id": "upstream_track",
+      "label": "tracks an upstream line",
+      "why": "For forks only: which line the fork follows. Descriptive, not scored."
+    }
+  ],
+  "policy": {
+    "as_of": "2026-11-28",
+    "caption": "Unset relay defaults at each pin, read 2026-11-28. A cell is that default. It is not a score. The page's measured date stays 2026-11-12.",
+    "options_caption": "Options read on the Core-layout trees, 2026-11-28. The other eight pins do not contain these option names.",
+    "reading_note": "BLVM's row is the node admission path at c789e8c. blvm-consensus is_standard_tx at 7aeb677 allows one OP_RETURN of at most 83 bytes, and the node pin does not call it. Floresta's mempool accept path checks structure only. Hornet has no relay-policy default. libbitcoin-system's null-data comment says 0 to 80 bytes of data, and the pattern test checks the leading opcode. btcd's minimum relay is satoshis per 1,000 serialized bytes. Roots sets the incremental rate at 100 sat/kvB and the minimum relay at 1,000.",
+    "shared": [
+      {
+        "id": "carrier",
+        "name": "Carrier",
+        "what": "Unset data-carrier size at the pin."
+      },
+      {
+        "id": "outputs",
+        "name": "OP_RETURN outputs",
+        "what": "How many OP_RETURN outputs the unset policy admits."
+      },
+      {
+        "id": "bare",
+        "name": "Bare multisig",
+        "what": "Whether a bare multisig output is standard when the option is unset."
+      },
+      {
+        "id": "min_relay",
+        "name": "Min relay",
+        "what": "Unset minimum relay fee, in the unit that tree states."
+      },
+      {
+        "id": "incremental",
+        "name": "Incremental relay",
+        "what": "Extra fee rate a replacement must pay, when the tree sets one."
+      },
+      {
+        "id": "rbf",
+        "name": "RBF",
+        "what": "What happens to a conflicting transaction when no RBF option is set."
+      },
+      {
+        "id": "package",
+        "name": "Package limit",
+        "what": "Unset cluster limit, or the ancestor and descendant limits when the tree has those instead."
+      }
+    ],
+    "options": [
+      {
+        "id": "full_count",
+        "name": "Full count",
+        "what": "Whether the carrier budget counts data beyond one OP_RETURN output."
+      },
+      {
+        "id": "data_weight",
+        "name": "Data weight",
+        "what": "Weight units charged per data byte. 4 is the witness scale factor."
+      },
+      {
+        "id": "reject_tokens",
+        "name": "Reject tokens",
+        "what": "Unset -rejecttokens. When on, an OP_13 second byte or the tree's OLGA witness pattern."
+      },
+      {
+        "id": "reject_parasites",
+        "name": "Reject parasites",
+        "what": "Unset -rejectparasites. When on, nLockTime 21."
+      },
+      {
+        "id": "dust_dynamic",
+        "name": "Dust dynamic",
+        "what": "Unset -dustdynamic. off means the option exists and the default string is off."
+      },
+      {
+        "id": "subdust",
+        "name": "Sub-dust penalty",
+        "what": "Unset -subdustfeepenalty."
+      },
+      {
+        "id": "spk_reuse",
+        "name": "Script reuse",
+        "what": "Unset -spkreuse. allow means reuse is allowed."
+      }
+    ],
+    "option_slugs": [
+      "bitcoin-core",
+      "knots-legacy",
+      "bit-block",
+      "bitcoin-roots"
+    ]
+  },
+  "methods": {
+    "tree_methods": [
+      {
+        "id": "implementation_code",
+        "name": "Implementation code",
+        "unit": "lines",
+        "compare": "same-counter",
+        "why": "Size of the program the rules sit in. tokei code lines, one bucket per file."
+      },
+      {
+        "id": "program_code",
+        "name": "Program code",
+        "unit": "lines",
+        "compare": "same-counter",
+        "why": "Implementation code minus tooling."
+      },
+      {
+        "id": "tooling_code",
+        "name": "Tooling",
+        "unit": "lines",
+        "compare": "same-counter",
+        "why": "Files the role map marks as tooling. Spec lock lives here on BLVM."
+      },
+      {
+        "id": "rules_share",
+        "name": "Rules share",
+        "unit": "percent of implementation",
+        "compare": "same-profile",
+        "why": "Share of implementation on the rules side of that tree's cut. The Core file cut, the crate-role cut, and the repository-role cut are separate instruments."
+      },
+      {
+        "id": "mixed_share",
+        "name": "Left mixed",
+        "unit": "percent of implementation",
+        "compare": "same-profile",
+        "why": "Share left in a crate or library the cut did not split."
+      },
+      {
+        "id": "test_per_implementation",
+        "name": "Tests per implementation line",
+        "unit": "ratio",
+        "compare": "same-counter",
+        "why": "Test-bucket code lines divided by implementation code lines."
+      },
+      {
+        "id": "vendored_code",
+        "name": "Vendored code",
+        "unit": "lines",
+        "compare": "same-counter",
+        "why": "Bundled libraries. Outside first-party code."
+      },
+      {
+        "id": "locale_code",
+        "name": "Locale",
+        "unit": "lines",
+        "compare": "same-counter",
+        "why": "Translation files. Outside first-party code."
+      },
+      {
+        "id": "share_lines_ge_1000",
+        "name": "Lines in files of 1,000 or more",
+        "unit": "percent of program code",
+        "compare": "same-counter",
+        "why": "How much of the program sits in large files. Tooling is outside this share. Spec lock is tooling on BLVM."
+      },
+      {
+        "id": "files_holding_half",
+        "name": "Files holding half the program",
+        "unit": "files",
+        "compare": "same-counter",
+        "why": "Smallest set of program files whose code lines reach half the program code. Tooling is outside this count."
+      }
+    ],
+    "metrics": {
+      "test_split": "tokei 14 code lines in programming languages only. A file under tests/, test/, e2e/, qa/, or functional/, or named *_test/_tests/test_*, counts as tests. Rust lines inside a #[cfg(test)] or #[cfg(all(..., test))] item count as tests. Partition: fuzz paths (fuzz/, fuzz_targets/, src/test/fuzz/); property (path or name contains property/proptest/quickcheck/hypothesis/orange_paper_property); in-source tests (files next to program sources, including in-file #[cfg(test)] and C++ src/test); test-folder tests (remaining files under tests/, test/, e2e/, qa/, or functional/). This is a folder split, not a unit-vs-integration classification. Benches under bench(es)/ are grouped with in-source tests. Vendored and locale paths are excluded. test_insource / test_folder are the canonical fields; test_unit / test_integration are aliases of those values.",
+      "fuzz_targets": "Declared fuzz targets at the pin, not a count of files in a fuzz directory. C++: invocations of FUZZ_TARGET( and wrappers such as FUZZ_TARGET_DESERIALIZE(, skipping #define lines and lines that continue a macro body (the previous line ends with a backslash). Go: func FuzzXxx(f *testing.F). Rust: cargo-fuzz [[bin]] entries when a fuzz Cargo.toml is present, otherwise fuzz_target! uses (the two Rust counts match on every tree measured here).",
+      "vector_files": "Files whose path or name looks like a test vector (vector, tx_valid, tx_invalid, script_tests, sighash, bipN) with suffix .json, .csv, or .hex.",
+      "spec_files": "Documentation or model files whose name looks like a spec (spec, THE_ORANGE_PAPER, orange paper, bipN) with suffix .md, .rst, .txt, .lean, or .tex. LICENSE and contributing files are excluded.",
+      "authors_12m": "Human commit authors from 2025-11-25 through 2026-11-25, the recount dated 2026-11-25. Other rows use the landing repository's default branch. The private mailmap was not applied. Bots and agents are excluded: any name or email containing [bot], merge-script, github-actions, dependabot, Cursor Agent, Claude, Grok Bot Engineer, Devin AI, OpenAI, and other obvious agent identities (rbitcoin-grok, Tau Agent, and similar), plus authors whose email host is localhost, local, or omp. BLVM counts every blvm and blvm-* repository on its default branch. Identical email addresses are one author. A CI mailbox is not a human author. The private mailmap was not on the machine, so a second address for the same login was left separate. The card and the star use the recount dated 2026-11-25: author dates 2025-11-25 through 2026-11-25, identical email addresses, the same bot filter. The private mailmap was not applied on that recount. On Bitcoin Roots, a commit already in bitcoin/bitcoin, or a commit that repeats a Core commit's subject and author email, is not counted.",
+      "releases_12m": "Git tags whose creatordate falls in 2025-11-12 to 2026-11-12. Annotated tags use the tagger date; lightweight tags use the tagged commit date.",
+      "ci_workflows": "Number of .github/workflows/*.{yml,yaml} files at the pin.",
+      "ci_jobs": "GitHub Actions jobs at the pin, expanding a static matrix of lists (an include-only matrix is just the include rows, not one implicit job plus those rows; minus exclude/). A fromJSON(needs.job.outputs.x) matrix is expanded when the default non-PR value is written in the same workflow (suite=all, schedule/push flavors and arches, default mutant PARTS) or when the producer reads this tree's fuzz/Cargo.toml [[bin]] list. Unquoted run: scalars that break PyYAML are quoted and retried. If a matrix still cannot be expanded or a file still fails to parse, the cell is partial and the value is a lower bound.",
+      "plugin_system": "yes / no / partial from the pinned tree's docs. own-team optional modules and independently maintained modules; not found when no source.",
+      "blvm_size": "Default node first-party crates plus blvm-sdk (blvm-storage-fence lives in the node tree; blvm-sdk-macros lives in the sdk tree). blvm-spec-lock non-test lines are tooling. Tests include spec-lock tests. Same tokei 14 and #[cfg(test)] rules as test_split.",
+      "release_lines_12m": "A release series is a version series whose first tag that is not a release candidate falls in 2025-11-12 to 2026-11-12. At version 1 and above, the series is the major number: 31 and 32 are series, and 31.1 is the same series as 31.0. Before 1.0, the series is 0.y: 0.1.92 is the same series as 0.1.1. A release candidate, a name containing /, a name that does not start with v or V, and a name ending in -final are not a series. Dates are the GitHub tagger date for an annotated tag and the commit date for a lightweight tag, read 2026-11-14.",
+      "shipped_12m": "Shipped releases in 2025-11-12 to 2026-11-12. A shipped release starts with v or V and contains a version. A release candidate, a name containing /, and a name ending in -final are not shipped. Dates are the GitHub tagger date for an annotated tag and the commit date for a lightweight tag, read 2026-11-14. This is not the tagged-release count: that count uses creatordate and keeps release candidates.",
+      "release_year": "Percent of a maintained release year. Series fit is 0 when there is no release series, 1 when there are 1 or 2, and 2 divided by the series count when there are more. Shipment fill is the shipped-release count divided by 13, and it stops at 1. 13 is Bitcoin Core's shipped-release count in this window, the tree whose lifecycle states a major every 6 to 7 months. The year is the series fit times the shipment fill, rounded to the nearest percent. A count past 13 does not raise it."
+    },
+    "stack": "Read at each pinned commit. License: the repository's license file; no proprietary or non-OSI license file turned up in any tree. Languages: those with 5% or more of code lines (tokei 14; .h headers count with C and C++). Direct dependencies: libraries of a default node build, excluding build tools, test and dev dependencies, off-by-default extras, and the project's own code. A library with its own upstream counts when that build compiles or links it, including when its sources sit inside the repository. No transitive counts. C++: libraries the default bitcoind links, minus Qt and native build tools. Rust: third-party crates reached from the release binary through its own workspace crates (cargo tree). The count uses that binary's feature set. BLVM's published release is `--no-default-features --features minimal`. The other Rust trees are counted on default features. Go: go.mod require lines not marked indirect. Every row was counted on a separate checkout at its pinned commit. Vendored: library subtrees or vendor/ directories in the tree, with their code lines rounded.",
+    "verification": "Statuses come from each project's public repository as of 2026-11-12. “Not found” means no public source turned up; it does not mean the project lacks it.",
+    "stability": "Seven mechanically checkable requisites for a stable release line, scored by scripts/measure-ecosystem-metrics.py from the GitHub API and the repo at the same pins as the other ecosystem metrics. The checklist definition is from Research's stability brief (2026-11-12). Score is met out of 7; not-measured stays in the denominator and is never read as not met. Citations: Semantic Versioning 2.0.0 and the OpenSSF Best Practices criteria for version tags, vulnerability reporting, release notes, and signed or reproducible releases. Bitcoin Untangled's Status field is not the source of the grade. BLVM's release checks use the node binaries published from BTCDecoded/blvm, read 2026-11-27. The blvm-node crate tags are automated crates.io cuts and are not that release. v0.1.81 is the newest non-prerelease. v0.1.80 is the newest one inside the 12-month window."
+  },
+  "written_rule": {
+    "layer": "layer_1_constitutional",
+    "signatures_required": 6,
+    "signatures_total": 7,
+    "review_period_days": 180,
+    "consensus_review_period_days": 365,
+    "source": "governance/config/repository-layers.yml",
+    "text": "6 of 7 signatures, 180-day review, 365-day consensus review"
+  },
+  "node_share": {
+    "schema_version": 1,
+    "as_of": "2026-11-12",
+    "population": "reachable nodes, by advertised user agent",
+    "note": "The figures the Why section quotes. Both crawlers round; 'other' is the remainder of 100% and is not published by either source. 'Bitcoin Knots' is one user-agent family: it mixes releases from before and after the split, and Knots Legacy, Bit-Block and Bitcoin Roots are not reported separately.",
+    "sources": [
+      {
+        "label": "Coin Dance",
+        "href": "https://coin.dance/nodes"
+      },
+      {
+        "label": "Bitnodes via 21btc",
+        "href": "https://21btc.cc/nodes"
+      }
+    ],
+    "rows": [
+      {
+        "id": "core",
+        "label": "Bitcoin Core",
+        "share": 90,
+        "text": "about 90%"
+      },
+      {
+        "id": "knots",
+        "label": "Bitcoin Knots family",
+        "share": 9.5,
+        "text": "about 9.5%"
+      },
+      {
+        "id": "other",
+        "label": "Other",
+        "share": 0.5,
+        "text": "about 0.5%",
+        "derived": "100 - 90 - 9.5"
+      }
+    ]
+  },
+  "forms": {
+    "schema_version": 1,
+    "as_of": "2026-11-12",
+    "total_points": 30,
+    "note": "The article's nine forms, in the article's order. Each score is a judgment of a form, not a measurement of an implementation. A higher total does not rank the implementations. n/a: the article does not score a form it reads as unable to apply to Bitcoin.",
+    "source": {
+      "label": "Bitcoin Has Governance",
+      "href": "https://secsovereign.github.io/articles/bitcoin-has-governance/",
+      "generated": "spec-viz-project/src/data/generated/specViz.data.json"
+    },
+    "rows": [
+      {
+        "id": "direct-democracy",
+        "name": "Direct democracy",
+        "total": null,
+        "confidence": null,
+        "na_reason": "Not scored: the article reads this form as unable to apply to Bitcoin",
+        "reading": "Cannot apply. Participants are pseudonymous, and identities are free to create, so votes cannot be counted."
+      },
+      {
+        "id": "token-weighted-voting",
+        "name": "Token-weighted voting",
+        "total": null,
+        "confidence": null,
+        "na_reason": "Not scored: the article reads this form as unable to apply to Bitcoin",
+        "reading": "Cannot apply. Bitcoin has no governance token."
+      },
+      {
+        "id": "single-maintainer",
+        "name": "Single maintainer",
+        "total": 15,
+        "confidence": "low",
+        "reading": "Can apply, at a legitimacy cost. One obvious author and no written rule."
+      },
+      {
+        "id": "foundation-steward",
+        "name": "Foundation steward",
+        "total": 19,
+        "confidence": "low",
+        "reading": "Can apply, with legal exposure. A legal entity is one place a suit or a rule can land."
+      },
+      {
+        "id": "informal-oligarchy",
+        "name": "Informal oligarchy",
+        "total": 15,
+        "confidence": "medium",
+        "reading": "The current repository form in the article. A few people merge, chosen by pull request and a meeting, with no written rule for keys or review."
+      },
+      {
+        "id": "formal-oligarchy",
+        "name": "Formal oligarchy",
+        "total": 18,
+        "confidence": "low",
+        "reading": "The same small set, with published rules for selection, review, and removal."
+      },
+      {
+        "id": "elected-council",
+        "name": "Elected council",
+        "total": 19,
+        "confidence": "medium",
+        "reading": "Can apply, with limits. Bitcoin has no agreed electorate."
+      },
+      {
+        "id": "mixed-constitution",
+        "name": "Mixed constitution",
+        "total": 21,
+        "confidence": "low",
+        "reading": "Separate powers and written thresholds. Untested at Bitcoin's scale. The BLVM layer table is a written version of this shape. This page does not score that projection."
+      },
+      {
+        "id": "ostrom-commons",
+        "name": "Ostrom commons",
+        "total": 22,
+        "confidence": "low",
+        "reading": "Bounded membership, monitoring, and a cheap way to dispute. The cases behind the principles were small and local."
+      }
+    ]
+  },
+  "formal_verification": {
+    "schema_version": 1,
+    "generated_at": "2026-11-13",
+    "sources": {
+      "spec_lock": {
+        "commit": "244470ccee9f864164cd8d63cd3a3113b1171413",
+        "readme": "README.md",
+        "mutation": "docs/MUTATION_COVERAGE.md",
+        "sentences": "docs/sentence-inventory.tsv",
+        "attributes": "SPEC_LOCK_COVERAGE.md"
+      },
+      "consensus": {
+        "commit": "0a17b131d65dcb80620a87720a66f2f12b9de985",
+        "verification": "docs/VERIFICATION.md"
+      }
+    },
+    "levels": [
+      {
+        "id": "body_proof",
+        "label": "Proved from the function body",
+        "count": 13,
+        "denominator": null,
+        "counts_as_proof": true,
+        "note": "The check passes on the code as written, and two edits of the body make it fail. Not added to the lists below."
+      },
+      {
+        "id": "tool_mutation_list",
+        "label": "Tool mutation list",
+        "count": 34,
+        "denominator": 34,
+        "counts_as_proof": true,
+        "note": "docs/MUTATION_COVERAGE.md. A different list from the body-proof pass. Every row on that list is locked."
+      },
+      {
+        "id": "written_mutation_list",
+        "label": "Older written mutation list",
+        "count": 93,
+        "denominator": 224,
+        "counts_as_proof": false,
+        "note": "blvm-consensus docs/VERIFICATION.md. That file says this is not the current body-proof pass."
+      },
+      {
+        "id": "spec_locked_attributes",
+        "label": "spec_locked attributes",
+        "count": 281,
+        "denominator": null,
+        "counts_as_proof": false,
+        "note": "The spec-lock prover and Z3 check each annotated function's contract."
+      }
+    ],
+    "sentences": {
+      "total": 275,
+      "both": 1,
+      "lean": 15,
+      "disputed": 1,
+      "unsupported": 258,
+      "notYet": 259,
+      "reasons": {
+        "parse_failed": 119,
+        "model_unwritten": 137,
+        "emitter_shape_missing": 1,
+        "out_of_scope": 1,
+        "spec_disputed": 1
+      }
+    },
+    "body_proof_functions": [
+      "sigop_count_push_opcode",
+      "is_pay_to_script_hash",
+      "validate_supply_limit",
+      "is_witness_empty",
+      "is_witness_version_opcode",
+      "validate_taproot_script",
+      "validate_segwit_witness_structure",
+      "tx_has_nonempty_input_witness",
+      "script_bool_bytes",
+      "is_version_zero_witness_program",
+      "validate_taproot_script_path_with_leaf_version",
+      "locktime_types_match",
+      "tx_requires_witness_script_flags"
+    ],
+    "text": "spec_locked attributes: 281. The spec-lock prover and Z3 check that surface. Body proofs: 13 functions. The spec-lock prover and Z3 pass on the written body, and two edits of the body make the check fail. Tool mutation list: 34 of 34, a different list. Older written mutation list: 93 of 224, not this pass. Of 275 Orange Paper sentences, 1 is proved in Rust and Lean, 15 in Lean only, 259 not yet. 119 of those rows are prose the inventory cannot turn into a check, and 137 have no Lean model yet. 1 row is spec_disputed (theorem 6.2.3 real series) and is not a Lean proof. The Lean inventory is a separate list. These lists stay separate.",
+    "passing_contract_check": {
+      "counts_as_proof": false,
+      "measured": false,
+      "note": "No verify JSON (report_format 2) was supplied. The attribute count is not that measurement."
+    }
+  },
+  "sources": [
+    "data/implementations.json",
+    "data/verification.json",
+    "data/metrics.json",
+    "data/stack.json",
+    "data/stability.json",
+    "data/policy-defaults.json",
+    "data/forms.json",
+    "data/node-share.json",
+    "data/verification-evidence.json"
+  ],
+  "implementations": [
+    {
+      "slug": "blvm",
+      "name": "BLVM",
+      "lede": "A Bitcoin node whose consensus decisions are made in blvm-consensus. Bitcoin Commons is the specification and the governance model, and BLVM is one implementation of that spec.",
+      "lineage": {
+        "label": "Own codebase",
+        "text": "No derivation from Core or Knots is stated in the data."
+      },
+      "age": "12 months",
+      "age_from": "blvm-node from 2025-10-19",
+      "governance": {
+        "label": "Commons governance",
+        "detail": "Written rule.",
+        "basis": "written_rule: 6 of 7 signatures on the spec layer. landing: one author, 825 of 854 blvm-node commits.",
+        "history": "One author wrote 825 of 854 commits in blvm-node, all 141 commits in the blvm checkout, 231 of 296 in blvm-consensus, 165 of 167 in the governance repository, and 34 of 55 in blvm-spec. The layer table is the written rule.",
+        "written_signatures": "6 of 7",
+        "written_wait": "180 days, 365-day consensus review",
+        "quorum": "Two of three governance nodes in a written set must each conclude that an action conforms before that action stands. Anyone may run a node and publish a conclusion. Only the written set binds. Changing that set is a Tier 5 governance-rule change. The two written Tier 5 pairs both remain."
+      },
+      "assurance": {
+        "score": 11,
+        "max": 12,
+        "percent": 92,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "yes",
+            "points": 2,
+            "text": "The Orange Paper, with a Lean model of part of it",
+            "source": "https://github.com/BTCDecoded/blvm-spec/blob/afc5b491282ce2da12e5c177745711bcd5c118a0/THE_ORANGE_PAPER.md"
+          },
+          {
+            "id": "test_vectors",
+            "status": "yes",
+            "points": 2,
+            "text": "Every committed row of script_tests, tx_valid, and tx_invalid is executed or skipped for a named reason: 1,263 script rows, 122 valid transaction rows, and 84 invalid transaction rows run. BIP340 runs 19 rows, SipHash-2-4 runs 146 rows, and 10 basic block filters run. SipHash-1-3 is skipped.",
+            "source": "https://github.com/BTCDecoded/blvm-consensus/tree/db81faac6d6550057840ac38de0855ede78259f7/tests/core_test_vectors"
+          },
+          {
+            "id": "property_tests",
+            "status": "yes",
+            "points": 2,
+            "text": "proptest suites, including Orange Paper properties",
+            "source": "https://github.com/BTCDecoded/blvm-consensus/blob/db81faac6d6550057840ac38de0855ede78259f7/tests/orange_paper_property_tests.rs"
+          },
+          {
+            "id": "fuzzing",
+            "status": "yes",
+            "points": 2,
+            "text": "156 declared cargo-fuzz targets (fuzz_target! / [[bin]]) across blvm-consensus, blvm-protocol, blvm-node, blvm-muhash, and blvm-sdk",
+            "source": "https://github.com/BTCDecoded/blvm-consensus/tree/db81faac6d6550057840ac38de0855ede78259f7/fuzz/fuzz_targets",
+            "sources": [
+              {
+                "label": "blvm-consensus",
+                "url": "https://github.com/BTCDecoded/blvm-consensus/tree/db81faac6d6550057840ac38de0855ede78259f7/fuzz/fuzz_targets"
+              },
+              {
+                "label": "blvm-protocol",
+                "url": "https://github.com/BTCDecoded/blvm-protocol/tree/0bc9307a2235831fff52548621301b6084a9e809/fuzz/fuzz_targets"
+              },
+              {
+                "label": "blvm-node",
+                "url": "https://github.com/BTCDecoded/blvm-node/tree/36bb40c7e9a3f805274fa7e1bda30d0a6c082560/fuzz/fuzz_targets"
+              },
+              {
+                "label": "blvm-muhash",
+                "url": "https://github.com/BTCDecoded/blvm-muhash/tree/b0031beba641737b6768d141ef26adc1edc0609f/fuzz/fuzz_targets"
+              },
+              {
+                "label": "blvm-sdk",
+                "url": "https://github.com/BTCDecoded/blvm-sdk/tree/fcb1afdc5e28a2893717dd4b2c9548d83b35ec62/fuzz/fuzz_targets"
+              }
+            ]
+          },
+          {
+            "id": "formal_verification",
+            "status": "partial",
+            "points": 1,
+            "text": "spec_locked attributes: 281. The spec-lock prover and Z3 check that surface. Body proofs: 13 functions. The spec-lock prover and Z3 pass on the written body, and two edits of the body make the check fail. Tool mutation list: 34 of 34, a different list. Older written mutation list: 93 of 224, not this pass. Of 275 Orange Paper sentences, 1 is proved in Rust and Lean, 15 in Lean only, 259 not yet. 119 of those rows are prose the inventory cannot turn into a check, and 137 have no Lean model yet. 1 row is spec_disputed (theorem 6.2.3 real series) and is not a Lean proof. The Lean inventory is a separate list. These lists stay separate",
+            "source": "https://github.com/BTCDecoded/blvm-spec-lock/blob/244470ccee9f864164cd8d63cd3a3113b1171413/README.md"
+          },
+          {
+            "id": "differential",
+            "status": "yes",
+            "points": 2,
+            "text": "Phase 1 runs BLVM's script verifier on every non-coinbase input of the canonical chain. Phase 2 compares each block's accept or reject with libbitcoinkernel, with scripts skipped on both sides. Both phases have been run. Mempool, peer, and wallet checks are outside this comparison.",
+            "source": "https://github.com/BTCDecoded/blvm-bench/blob/3d5cd92371d497bb3ae7807a5f07cd4ca8c9b762/README_DIFFERENTIAL_TESTING.md"
+          }
+        ]
+      },
+      "verification": {
+        "repo": "BTCDecoded repositories",
+        "commit": "blvm-spec afc5b49, blvm-spec-lock bddfae4, blvm-consensus db81faa, blvm-bench 3d5cd92"
+      },
+      "release": {
+        "text": "5 of 7 met",
+        "met": 5,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "met",
+            "evidence_url": "https://github.com/BTCDecoded/blvm/releases/tag/v0.1.81"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "not_met",
+            "evidence_url": "https://github.com/BTCDecoded/blvm-node/blob/36bb40c7e9a3f805274fa7e1bda30d0a6c082560/SECURITY.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "met",
+            "evidence_url": "https://github.com/BTCDecoded/blvm/releases/tag/v0.1.80"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "not_met",
+            "evidence_url": "https://github.com/BTCDecoded/blvm/releases/tag/v0.1.81"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "met",
+            "evidence_url": "https://github.com/BTCDecoded/blvm-node/blob/36bb40c7e9a3f805274fa7e1bda30d0a6c082560/SECURITY.md"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "met",
+            "evidence_url": "https://github.com/BTCDecoded/blvm/releases/tag/v0.1.81"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "met",
+            "evidence_url": "https://github.com/BTCDecoded/blvm/releases/tag/v0.1.81"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "n/a",
+            "tag": "n/a (independent tree)",
+            "evidence_url": null
+          }
+        ]
+      },
+      "stack": {
+        "repo": "BTCDecoded/blvm-node",
+        "commit": "36bb40c7e9a3f805274fa7e1bda30d0a6c082560",
+        "license": "MIT",
+        "languages": "Rust",
+        "direct_deps": 54,
+        "deps_names": "Third-party crates reached from the blvm binary through its own crates on the minimal release (--no-default-features --features minimal). Counted 2026-11-13 from blvm 3a3ea87, blvm-node 0096b5c, blvm-consensus 0a17b13, blvm-protocol 17f9af3, blvm-primitives fa1cd69, blvm-secp256k1 56c9288, and blvm-muhash a627928. Off this feature: quinn-proto, rustls, ed25519, pkcs8, h2, crossbeam-epoch, aes-gcm, hkdf, dirs, and reqwest. The CLI posts JSON-RPC with hyper. h2 still arrives through hyper, and crossbeam-epoch through rayon. This is not the pinned node commit, and those commits are the local trees",
+        "vendored": "None found",
+        "sources": {
+          "license": "https://github.com/BTCDecoded/blvm-node/blob/36bb40c7e9a3f805274fa7e1bda30d0a6c082560/LICENSE",
+          "languages": "https://github.com/BTCDecoded/blvm-node/tree/36bb40c7e9a3f805274fa7e1bda30d0a6c082560/",
+          "dependencies": null,
+          "vendored": null
+        }
+      },
+      "size": {
+        "commit": "c789e8c66e050ad2f855a9abbb40af82a99dc1f0",
+        "instrument": "Repository cut: governance and blvm-commons",
+        "shallow": false,
+        "values": {
+          "implementation_code": {
+            "value": 308757,
+            "text": "308,757",
+            "status": "measured"
+          },
+          "program_code": {
+            "value": 230327,
+            "text": "230,327",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 78430,
+            "text": "78,430",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": 8.7,
+            "text": "8.7%",
+            "status": "measured",
+            "note": "Rules side is governance d647d3e099b1 (39 code lines) and blvm-commons 94ced503f451 (29,522 code lines). Same counter as the size row: tokei code lines in programming languages, tests out. The governance repository's written schedule is YAML and is outside that counter (3,188 YAML lines). The share is 29,561 / (308,757 + 29,561). The two repositories are not inside the 308,757 implementation cell. Left mixed is 0.0% because every counted line is on one side of the cut."
+          },
+          "mixed_share": {
+            "value": 0,
+            "text": "0.0%",
+            "status": "measured",
+            "note": "The counted crates are the other side of the cut. governance and blvm-commons are the rules side. Nothing was left unsplit."
+          },
+          "test_per_implementation": {
+            "value": 0.95,
+            "text": "0.95",
+            "status": "measured"
+          },
+          "vendored_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "locale_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 53,
+            "text": "53.0%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 45,
+            "text": "45",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "c789e8c66e050ad2f855a9abbb40af82a99dc1f0",
+        "crates": [
+          {
+            "name": "blvm-node",
+            "version": "0.1.92",
+            "commit": "c789e8c66e050ad2f855a9abbb40af82a99dc1f0",
+            "role": "program"
+          },
+          {
+            "name": "blvm-protocol",
+            "version": "0.1.48",
+            "commit": "17f9af3a217f14674c1e59fbc7ebd7856a9e8f6b",
+            "role": "program"
+          },
+          {
+            "name": "blvm-consensus",
+            "version": "0.1.82",
+            "commit": "f4e06a68a947153585a449711dafa608dc43dcc4",
+            "role": "program"
+          },
+          {
+            "name": "blvm-primitives",
+            "version": "0.1.34",
+            "commit": "f512a93266ecb8132c0797e5d47097f331535219",
+            "role": "program"
+          },
+          {
+            "name": "blvm-secp256k1",
+            "version": "0.1.17",
+            "commit": "56c9288a85e83eef654b5da2c68ce3dd3a6be2c4",
+            "role": "program"
+          },
+          {
+            "name": "blvm-muhash",
+            "version": "0.1.11",
+            "commit": "b0031beba641737b6768d141ef26adc1edc0609f",
+            "role": "program"
+          },
+          {
+            "name": "blvm-sdk",
+            "version": "0.1.23",
+            "commit": "fcb1afdc5e28a2893717dd4b2c9548d83b35ec62",
+            "role": "program"
+          },
+          {
+            "name": "blvm-spec-lock",
+            "version": "0.1.54",
+            "commit": "bddfae4ac8063f78bf654d7a2245c810d89f98d1",
+            "role": "tooling"
+          }
+        ],
+        "measured_at": "2026-11-13",
+        "fuzz_targets": {
+          "value": 156,
+          "text": "156",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. blvm-node: 9 cargo-fuzz [[bin]]; blvm-protocol: 80 cargo-fuzz [[bin]]; blvm-consensus: 63 cargo-fuzz [[bin]]; blvm-muhash: 2 cargo-fuzz [[bin]]; blvm-sdk: 2 cargo-fuzz [[bin]] (same crate set as the verification cell)"
+        },
+        "test_insource": {
+          "value": 86825,
+          "text": "86,825",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)]); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 194718,
+          "text": "194,718",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)]); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 86825,
+          "text": "86,825",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)]); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 194718,
+          "text": "194,718",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)]); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 7185,
+          "text": "7,185",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 5384,
+          "text": "5,384",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 294112,
+          "text": "294,112",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 12,
+          "text": "12",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 6,
+          "text": "6",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 11,
+          "text": "11",
+          "status": "measured",
+          "note": "Counted 2026-11-25 on the default branch of the same 34 blvm and blvm-* repositories. Author dates 2025-11-25 through 2026-11-25. Identical email addresses are one author. The bot filter applies. The CI mailbox is not counted. The private mailmap was not applied, so a login that also uses a different address stays two authors. This is not the blvm-node landing share."
+        },
+        "releases_12m": {
+          "value": 85,
+          "text": "85",
+          "status": "measured",
+          "note": "git tags in the window by creatordate, excluding names that contain / (Go module subpath tags) (blvm-node tags)"
+        },
+        "ci_workflows": {
+          "value": 2,
+          "text": "2",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 13,
+          "text": "13",
+          "status": "measured",
+          "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list."
+        },
+        "repo_set": "authors/releases/CI: landing share (blvm-node). test/fuzz/vectors: composite crate set",
+        "plugin_system": {
+          "value": "yes",
+          "text": "yes",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 7,
+          "text": "7",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "docs/MODULE_SYSTEM.md and modules/README.md at blvm-node 36bb40c7e9a3f805274fa7e1bda30d0a6c082560. Official registry https://raw.githubusercontent.com/BTCDecoded/blvm/main/registry/modules.json at blvm dd014d6, read 2026-11-14 (seven BTCDecoded modules). Independently maintained modules: not found.",
+        "plugin_names": [
+          "blvm-miniscript",
+          "blvm-marketplace",
+          "blvm-governance",
+          "blvm-zmq",
+          "blvm-index",
+          "blvm-payment",
+          "blvm-selective-sync"
+        ],
+        "release_lines_12m": {
+          "value": 1,
+          "text": "1",
+          "status": "measured",
+          "note": "1 release series: 0.1, first tag v0.1.1 on 2026-05-06. Later 0.1 patches are the same series."
+        },
+        "shipped_12m": {
+          "value": 88,
+          "text": "88",
+          "status": "measured",
+          "note": "88 shipped releases in the window, on the same tag rules as the release series."
+        },
+        "release_year": {
+          "value": 100,
+          "text": "100%",
+          "status": "measured",
+          "note": "Series fit 1 from 1 series. Shipment fill 13/13. Year 100%."
+        }
+      },
+      "policy": {
+        "commit": "c789e8c66e050ad2f855a9abbb40af82a99dc1f0",
+        "cells": {
+          "carrier": "100,000 bytes per script",
+          "outputs": "No output count",
+          "bare": "Standard up to 3 keys",
+          "min_relay": "100 sat per 1,000 vbytes",
+          "incremental": "100 sat/kvB",
+          "rbf": "Standard. No signal required",
+          "package": "Ancestor 25 and descendant 25",
+          "full_count": "not in this tree",
+          "data_weight": "not in this tree",
+          "reject_tokens": "not in this tree",
+          "reject_parasites": "not in this tree",
+          "dust_dynamic": "not in this tree",
+          "subdust": "not in this tree",
+          "spk_reuse": "not in this tree"
+        }
+      }
+    },
+    {
+      "slug": "bitcoin-core",
+      "name": "Bitcoin Core",
+      "lede": "Connects to the Bitcoin peer-to-peer network to download and fully validate blocks and transactions. A wallet and a graphical interface can be built with it. This page treats that tree as the reference implementation.",
+      "lineage": {
+        "label": "Bitcoin Core",
+        "text": "The reference implementation."
+      },
+      "age": "17 years",
+      "age_from": "oldest visible 2009-08-30",
+      "governance": {
+        "label": "Maintainer group with merge rights",
+        "detail": "Three people merged 82.2% since 2022.",
+        "basis": "Contributing guide: repository maintainers merge. process_methods top3_merge_share_2022: 82.2%.",
+        "history": "Since 2022 one person, fanquake, merged 50.2% of pull requests, and three people merged 82.2%. The window is 5,747 merged pull requests. The contributing guide says anyone may offer review, tests, and patches, and that repository maintainers are responsible for merging pull requests."
+      },
+      "assurance": {
+        "score": 4,
+        "max": 10,
+        "percent": 40,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "test_vectors",
+            "status": "yes",
+            "points": 2,
+            "text": "Source of the shared JSON vectors",
+            "source": "https://github.com/bitcoin/bitcoin/tree/9183edd25e60aa410bc3e4728989a1d75c309a09/src/test/data"
+          },
+          {
+            "id": "property_tests",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "fuzzing",
+            "status": "yes",
+            "points": 2,
+            "text": "Fuzz harnesses and fuzz CI jobs",
+            "source": "https://github.com/bitcoin/bitcoin/tree/9183edd25e60aa410bc3e4728989a1d75c309a09/src/test/fuzz"
+          },
+          {
+            "id": "formal_verification",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "differential",
+            "status": "n/a",
+            "points": null,
+            "text": "The reference the others are tested against"
+          }
+        ]
+      },
+      "verification": {
+        "repo": "bitcoin/bitcoin",
+        "commit": "9183edd25e"
+      },
+      "release": {
+        "text": "7 of 7 met",
+        "met": 7,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "met",
+            "evidence_url": "https://github.com/bitcoin/bitcoin/releases/tag/v32.1"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "met",
+            "evidence_url": "https://github.com/bitcoin/bitcoin/blob/f0de87f040621468b956f01f526a43a010310501/README.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "met",
+            "evidence_url": "https://github.com/bitcoin/bitcoin/releases/tag/v32.1"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "met",
+            "evidence_url": "https://github.com/bitcoin/bitcoin/releases/tag/v32.1"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "met",
+            "evidence_url": "https://github.com/bitcoin/bitcoin/blob/f0de87f040621468b956f01f526a43a010310501/SECURITY.md"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "met",
+            "evidence_url": "https://github.com/bitcoin/bitcoin/releases/tag/v32.1"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "met",
+            "evidence_url": "https://bitcoincore.org/bin/bitcoin-core-32.1/SHA256SUMS.asc"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "n/a",
+            "tag": "n/a (independent tree)",
+            "evidence_url": null
+          }
+        ]
+      },
+      "stack": {
+        "repo": "bitcoin/bitcoin",
+        "commit": "f0de87f040621468b956f01f526a43a010310501",
+        "license": "MIT",
+        "languages": "C++, Python, C",
+        "direct_deps": 8,
+        "deps_names": "Boost and SQLite, plus six libraries compiled from this tree whose upstream is not Bitcoin Core: crc32c, ctaes, leveldb, minisketch, secp256k1, and UniValue. Cap'n Proto links only into the multiprocess binaries, not the default bitcoind. Counted 2026-11-27 from the link line at this pin.",
+        "vendored": "6 subtrees, about 111,000 lines",
+        "sources": {
+          "license": "https://github.com/bitcoin/bitcoin/blob/f0de87f040621468b956f01f526a43a010310501/COPYING",
+          "languages": "https://github.com/bitcoin/bitcoin/tree/f0de87f040621468b956f01f526a43a010310501/",
+          "dependencies": "https://github.com/bitcoin/bitcoin/blob/f0de87f040621468b956f01f526a43a010310501/src/CMakeLists.txt",
+          "vendored": "https://github.com/bitcoin/bitcoin/tree/f0de87f040621468b956f01f526a43a010310501/src"
+        }
+      },
+      "size": {
+        "commit": "f0de87f040621468b956f01f526a43a010310501",
+        "instrument": "Core file cut",
+        "shallow": false,
+        "values": {
+          "implementation_code": {
+            "value": 151004,
+            "text": "151,004",
+            "status": "measured"
+          },
+          "program_code": {
+            "value": 151004,
+            "text": "151,004",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": 6.3,
+            "text": "6.3%",
+            "status": "measured"
+          },
+          "mixed_share": {
+            "value": 0,
+            "text": "0.0%",
+            "status": "measured"
+          },
+          "test_per_implementation": {
+            "value": 0.93,
+            "text": "0.93",
+            "status": "measured"
+          },
+          "vendored_code": {
+            "value": 112703,
+            "text": "112,703",
+            "status": "measured"
+          },
+          "locale_code": {
+            "value": 286741,
+            "text": "286,741",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 38.9,
+            "text": "38.9%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 54,
+            "text": "54",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "f0de87f040621468b956f01f526a43a010310501",
+        "measured_at": "2026-11-12",
+        "fuzz_targets": {
+          "value": 238,
+          "text": "238",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. bitcoin-core: 238 FUZZ_TARGET("
+        },
+        "test_insource": {
+          "value": 48500,
+          "text": "48,500",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 70107,
+          "text": "70,107",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 48500,
+          "text": "48,500",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 70107,
+          "text": "70,107",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 22063,
+          "text": "22,063",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 140670,
+          "text": "140,670",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 10,
+          "text": "10",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 179,
+          "text": "179",
+          "status": "measured",
+          "note": "Counted 2026-11-25 on bitcoin/bitcoin master, author dates 2025-11-25 through 2026-11-25. Identical email addresses are one author. The private mailmap was not applied. The 2026-11-12 cell was 144 with that mailmap, so this 179 is not a growth figure. A full checkout of this repository still shows oldest visible 2009-08-30."
+        },
+        "releases_12m": {
+          "value": 34,
+          "text": "34",
+          "status": "measured",
+          "note": "git tags in the window by creatordate, excluding names that contain / (Go module subpath tags)"
+        },
+        "ci_workflows": {
+          "value": 1,
+          "text": "1",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 37,
+          "text": "37",
+          "status": "measured",
+          "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list."
+        },
+        "repo_set": "landing share repo (single tree)",
+        "plugin_system": {
+          "value": "no",
+          "text": "no",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "No loadable plugin API found. doc/multiprocess.md describes IPC for supplemental bitcoin-node and bitcoin-gui binaries, not third-party modules.",
+        "release_lines_12m": {
+          "value": 2,
+          "text": "2",
+          "status": "measured",
+          "note": "2 release series: 31, first tag v31.0 on 2026-04-15; 32, first tag v32.0 on 2026-10-21. Maintenance tags and vN-final markers are not release series."
+        },
+        "shipped_12m": {
+          "value": 13,
+          "text": "13",
+          "status": "measured",
+          "note": "13 shipped releases in the window, on the same tag rules as the release series."
+        },
+        "release_year": {
+          "value": 100,
+          "text": "100%",
+          "status": "measured",
+          "note": "Series fit 1 from 2 series. Shipment fill 13/13. Year 100%."
+        }
+      },
+      "policy": {
+        "commit": "f0de87f040621468b956f01f526a43a010310501",
+        "cells": {
+          "carrier": "100,000 vbytes",
+          "outputs": "More than one, while the budget remains",
+          "bare": "Permitted",
+          "min_relay": "100 sat/kvB",
+          "incremental": "100 sat/kvB",
+          "rbf": "Replaces without a signal",
+          "package": "Cluster 64, 101 kvB",
+          "full_count": "No such option",
+          "data_weight": "No such option",
+          "reject_tokens": "No such option",
+          "reject_parasites": "No such option",
+          "dust_dynamic": "No such option",
+          "subdust": "No such option",
+          "spk_reuse": "No such option"
+        }
+      }
+    },
+    {
+      "slug": "knots-legacy",
+      "name": "Knots Legacy",
+      "lede": "Continues Bitcoin Knots v29.3.knots20260507. Its docs say it makes no consensus changes of its own.",
+      "lineage": {
+        "label": "Satoshi lineage",
+        "text": "Knots Legacy continues Bitcoin Knots."
+      },
+      "age": "",
+      "age_from": "",
+      "governance": {
+        "label": "Single maintainer",
+        "detail": "One account, all 39 commits since its Knots base.",
+        "basis": "history: DimiH2025 39 of 39 since v29.3.knots20260507. README: maintained by one person.",
+        "history": "Knots Legacy continues Bitcoin Knots v29.3.knots20260507. Per its docs, it makes no consensus changes of its own. Since that tag, all 39 commits are by DimiH2025. The README says one person maintains it and invites co-maintainers. The contributing file is Core's template, renamed."
+      },
+      "assurance": {
+        "score": 4,
+        "max": 12,
+        "percent": 33,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "test_vectors",
+            "status": "yes",
+            "points": 2,
+            "text": "Core's JSON vectors, carried in the tree",
+            "source": "https://github.com/DimiH2025/KnotsLegacy/tree/7936c49b6739640eb71e55eb2b5f720179b9c3b4/src/test/data"
+          },
+          {
+            "id": "property_tests",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "fuzzing",
+            "status": "yes",
+            "points": 2,
+            "text": "Core's fuzz harnesses, carried in the tree",
+            "source": "https://github.com/DimiH2025/KnotsLegacy/tree/7936c49b6739640eb71e55eb2b5f720179b9c3b4/src/test/fuzz"
+          },
+          {
+            "id": "formal_verification",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "differential",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          }
+        ]
+      },
+      "verification": {
+        "repo": "DimiH2025/KnotsLegacy (tag V29.3.0.20260920)",
+        "commit": "7936c49b67"
+      },
+      "release": {
+        "text": "6 of 7 met",
+        "met": 6,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "met",
+            "evidence_url": "https://github.com/DimiH2025/KnotsLegacy/releases/tag/V29.3.0.20260920"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "met",
+            "evidence_url": "https://github.com/DimiH2025/KnotsLegacy/blob/7936c49b6739640eb71e55eb2b5f720179b9c3b4/README.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "met",
+            "evidence_url": "https://github.com/DimiH2025/KnotsLegacy/releases/tag/V29.3.0.20260920"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "met",
+            "evidence_url": "https://github.com/DimiH2025/KnotsLegacy/releases/tag/V29.3.0.20260920"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "met",
+            "evidence_url": "https://github.com/DimiH2025/KnotsLegacy/blob/7936c49b6739640eb71e55eb2b5f720179b9c3b4/SECURITY.md"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "met",
+            "evidence_url": "https://github.com/DimiH2025/KnotsLegacy/releases/tag/V29.3.0.20260920"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "not_met",
+            "evidence_url": "https://github.com/DimiH2025/KnotsLegacy/releases/tag/V29.3.0.20260920"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "tag",
+            "tag": "tracks-knots-non-rdts",
+            "evidence_url": "https://github.com/DimiH2025/KnotsLegacy/blob/7936c49b6739640eb71e55eb2b5f720179b9c3b4/README.md"
+          }
+        ]
+      },
+      "stack": {
+        "repo": "DimiH2025/KnotsLegacy",
+        "commit": "7936c49b6739640eb71e55eb2b5f720179b9c3b4",
+        "license": "MIT",
+        "languages": "C++, Python, C",
+        "direct_deps": 8,
+        "deps_names": "Boost, libevent, and SQLite, plus five libraries compiled from this tree whose upstream is not this project: crc32c, ctaes, leveldb, secp256k1, and UniValue. minisketch is in the tree and this pin's CMake build does not link it. Counted 2026-11-27 from the link line at this pin.",
+        "vendored": "5 subtrees, about 82,000 lines",
+        "sources": {
+          "license": "https://github.com/DimiH2025/KnotsLegacy/blob/7936c49b6739640eb71e55eb2b5f720179b9c3b4/COPYING",
+          "languages": "https://github.com/DimiH2025/KnotsLegacy/tree/7936c49b6739640eb71e55eb2b5f720179b9c3b4/",
+          "dependencies": "https://github.com/DimiH2025/KnotsLegacy/blob/7936c49b6739640eb71e55eb2b5f720179b9c3b4/src/CMakeLists.txt",
+          "vendored": "https://github.com/DimiH2025/KnotsLegacy/tree/7936c49b6739640eb71e55eb2b5f720179b9c3b4/src"
+        }
+      },
+      "size": {
+        "commit": "7936c49b6739640eb71e55eb2b5f720179b9c3b4",
+        "instrument": "Rebuilt counter, no rules cut",
+        "shallow": true,
+        "values": {
+          "implementation_code": {
+            "value": 153823,
+            "text": "153,823",
+            "status": "measured"
+          },
+          "program_code": {
+            "value": 153823,
+            "text": "153,823",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": null,
+            "text": "not measured",
+            "status": "not-measured",
+            "note": "The file list behind Bitcoin Core's 6.3% rules share is not stored beside that cell, so the cut was not replayed on this pin."
+          },
+          "mixed_share": {
+            "value": null,
+            "text": "not measured",
+            "status": "not-measured"
+          },
+          "test_per_implementation": {
+            "value": 0.83,
+            "text": "0.83",
+            "status": "measured"
+          },
+          "vendored_code": {
+            "value": 82005,
+            "text": "82,005",
+            "status": "measured"
+          },
+          "locale_code": {
+            "value": 330453,
+            "text": "330,453",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 38.6,
+            "text": "38.6%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 56,
+            "text": "56",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "7936c49b6739640eb71e55eb2b5f720179b9c3b4",
+        "measured_at": "2026-11-12",
+        "fuzz_targets": {
+          "value": 218,
+          "text": "218",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. knots-legacy: 218 FUZZ_TARGET("
+        },
+        "test_insource": {
+          "value": 41763,
+          "text": "41,763",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 68633,
+          "text": "68,633",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 41763,
+          "text": "41,763",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 68633,
+          "text": "68,633",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 17814,
+          "text": "17,814",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 128210,
+          "text": "128,210",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 9,
+          "text": "9",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 2,
+          "text": "2",
+          "status": "measured",
+          "note": "Counted 2026-11-25 on DimiH2025/KnotsLegacy branch legacy, tip 2026-11-24. Reachable history on that branch starts 2025-10-10 and holds 51 commits. The 2026-11-12 cell was 45 on a checkout whose oldest commit was 2009-08-30."
+        },
+        "releases_12m": {
+          "value": 1,
+          "text": "1",
+          "status": "measured",
+          "note": "git tags in the window by creatordate, excluding names that contain / (Go module subpath tags)"
+        },
+        "ci_workflows": {
+          "value": 4,
+          "text": "4",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 27,
+          "text": "27",
+          "status": "measured",
+          "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list."
+        },
+        "repo_set": "landing share repo (single tree)",
+        "plugin_system": {
+          "value": "no",
+          "text": "no",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "Same Core IPC/multiprocess layout (doc/multiprocess.md, src/ipc/). No loadable plugin API found.",
+        "release_lines_12m": {
+          "value": 1,
+          "text": "1",
+          "status": "measured",
+          "note": "1 release series: 29, first tag V29.3.0.20260920 on 2026-09-20."
+        },
+        "shipped_12m": {
+          "value": 1,
+          "text": "1",
+          "status": "measured",
+          "note": "1 shipped releases in the window, on the same tag rules as the release series."
+        },
+        "release_year": {
+          "value": 8,
+          "text": "8%",
+          "status": "measured",
+          "note": "Series fit 1 from 1 series. Shipment fill 1/13. Year 8%."
+        }
+      },
+      "policy": {
+        "commit": "7936c49b6739640eb71e55eb2b5f720179b9c3b4",
+        "cells": {
+          "carrier": "83",
+          "outputs": "One",
+          "bare": "Not permitted",
+          "min_relay": "1,000 sat/kvB",
+          "incremental": "1,000 sat/kvB",
+          "rbf": "Always",
+          "package": "No cluster constant in policy.h",
+          "full_count": "true",
+          "data_weight": "4",
+          "reject_tokens": "false",
+          "reject_parasites": "true",
+          "dust_dynamic": "off",
+          "subdust": "true",
+          "spk_reuse": "allow"
+        }
+      }
+    },
+    {
+      "slug": "bit-block",
+      "name": "Bit-Block",
+      "lede": "A fork of Bitcoin Knots v29.1.knots20250903 by the Knots Legacy maintainer. Its docs say the changes are local relay and mining policy, not consensus.",
+      "lineage": {
+        "label": "Satoshi lineage",
+        "text": "Bit-Block is a fork of Bitcoin Knots."
+      },
+      "age": "",
+      "age_from": "",
+      "governance": {
+        "label": "Single maintainer",
+        "detail": "One account, 121 of 146 commits.",
+        "basis": "history: DimiH2025 121 of 146; the other 25 carry the git name dimitrihellemon.",
+        "history": "Bit-Block is a fork of Bitcoin Knots v29.1.knots20250903 by the Knots Legacy maintainer. Per its docs, its changes are local relay and mining policy, not consensus. Its repository holds 146 commits: 121 by DimiH2025 and 25 under the git name dimitrihellemon. The contributing file is Core's template, renamed."
+      },
+      "assurance": {
+        "score": 4,
+        "max": 12,
+        "percent": 33,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "test_vectors",
+            "status": "yes",
+            "points": 2,
+            "text": "Core's JSON vectors, carried in the tree",
+            "source": "https://github.com/DimiH2025/Bit-Block/tree/c52f1161349e6a76463156fea39bce191951b915/src/test/data"
+          },
+          {
+            "id": "property_tests",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "fuzzing",
+            "status": "yes",
+            "points": 2,
+            "text": "Core's fuzz harnesses, carried in the tree",
+            "source": "https://github.com/DimiH2025/Bit-Block/tree/c52f1161349e6a76463156fea39bce191951b915/src/test/fuzz"
+          },
+          {
+            "id": "formal_verification",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "differential",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          }
+        ]
+      },
+      "verification": {
+        "repo": "DimiH2025/Bit-Block (tag V3.1)",
+        "commit": "c52f116134"
+      },
+      "release": {
+        "text": "6 of 7 met",
+        "met": 6,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "met",
+            "evidence_url": "https://github.com/DimiH2025/Bit-Block/releases/tag/V3.1"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "met",
+            "evidence_url": "https://github.com/DimiH2025/Bit-Block/blob/c52f1161349e6a76463156fea39bce191951b915/README.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "met",
+            "evidence_url": "https://github.com/DimiH2025/Bit-Block/releases/tag/V3.1"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "met",
+            "evidence_url": "https://github.com/DimiH2025/Bit-Block/releases/tag/V3.1"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "met",
+            "evidence_url": "https://github.com/DimiH2025/Bit-Block/blob/c52f1161349e6a76463156fea39bce191951b915/SECURITY.md"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "met",
+            "evidence_url": "https://github.com/DimiH2025/Bit-Block/releases/tag/V3.1"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "not_met",
+            "evidence_url": "https://github.com/DimiH2025/Bit-Block/releases/tag/V3.1"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "n/a",
+            "tag": "n/a (README at the pin does not state a base line)",
+            "evidence_url": null
+          }
+        ]
+      },
+      "stack": {
+        "repo": "DimiH2025/Bit-Block",
+        "commit": "c52f1161349e6a76463156fea39bce191951b915",
+        "license": "MIT",
+        "languages": "C++, Python, C",
+        "direct_deps": 8,
+        "deps_names": "Boost, libevent, and SQLite, plus five libraries compiled from this tree whose upstream is not this project: crc32c, ctaes, leveldb, secp256k1, and UniValue. minisketch is in the tree and this pin's CMake build does not link it. Counted 2026-11-27 from the link line at this pin.",
+        "vendored": "5 subtrees, about 85,000 lines",
+        "sources": {
+          "license": "https://github.com/DimiH2025/Bit-Block/blob/c52f1161349e6a76463156fea39bce191951b915/COPYING",
+          "languages": "https://github.com/DimiH2025/Bit-Block/tree/c52f1161349e6a76463156fea39bce191951b915/",
+          "dependencies": "https://github.com/DimiH2025/Bit-Block/blob/c52f1161349e6a76463156fea39bce191951b915/src/CMakeLists.txt",
+          "vendored": "https://github.com/DimiH2025/Bit-Block/tree/c52f1161349e6a76463156fea39bce191951b915/src"
+        }
+      },
+      "size": {
+        "commit": "c52f1161349e6a76463156fea39bce191951b915",
+        "instrument": "Rebuilt counter, no rules cut",
+        "shallow": true,
+        "values": {
+          "implementation_code": {
+            "value": 156636,
+            "text": "156,636",
+            "status": "measured"
+          },
+          "program_code": {
+            "value": 156636,
+            "text": "156,636",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": null,
+            "text": "not measured",
+            "status": "not-measured",
+            "note": "The file list behind Bitcoin Core's 6.3% rules share is not stored beside that cell, so the cut was not replayed on this pin."
+          },
+          "mixed_share": {
+            "value": null,
+            "text": "not measured",
+            "status": "not-measured"
+          },
+          "test_per_implementation": {
+            "value": 0.81,
+            "text": "0.81",
+            "status": "measured"
+          },
+          "vendored_code": {
+            "value": 85142,
+            "text": "85,142",
+            "status": "measured"
+          },
+          "locale_code": {
+            "value": 330453,
+            "text": "330,453",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 39.6,
+            "text": "39.6%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 56,
+            "text": "56",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "c52f1161349e6a76463156fea39bce191951b915",
+        "measured_at": "2026-11-12",
+        "fuzz_targets": {
+          "value": 217,
+          "text": "217",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. bit-block: 217 FUZZ_TARGET("
+        },
+        "test_insource": {
+          "value": 41184,
+          "text": "41,184",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 67215,
+          "text": "67,215",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 41184,
+          "text": "41,184",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 67215,
+          "text": "67,215",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 17793,
+          "text": "17,793",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 126192,
+          "text": "126,192",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 9,
+          "text": "9",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 2,
+          "text": "2",
+          "status": "measured",
+          "note": "Counted 2026-11-25 on DimiH2025/Bit-Block main, tip 2026-11-19. Author dates 2025-11-25 through 2026-11-25. Identical email addresses are one author."
+        },
+        "releases_12m": {
+          "value": 2,
+          "text": "2",
+          "status": "measured",
+          "note": "git tags in the window by creatordate, excluding names that contain / (Go module subpath tags)"
+        },
+        "ci_workflows": {
+          "value": 3,
+          "text": "3",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 4,
+          "text": "4",
+          "status": "measured",
+          "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list."
+        },
+        "repo_set": "landing share repo (single tree)",
+        "plugin_system": {
+          "value": "no",
+          "text": "no",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "Same Core IPC/multiprocess layout (doc/multiprocess.md, src/ipc/). No loadable plugin API found.",
+        "release_lines_12m": {
+          "value": 1,
+          "text": "1",
+          "status": "measured",
+          "note": "1 release series: 3, first tag V3.0 on 2026-09-20. V3.1 is the same series."
+        },
+        "shipped_12m": {
+          "value": 2,
+          "text": "2",
+          "status": "measured",
+          "note": "2 shipped releases in the window, on the same tag rules as the release series."
+        },
+        "release_year": {
+          "value": 15,
+          "text": "15%",
+          "status": "measured",
+          "note": "Series fit 1 from 1 series. Shipment fill 2/13. Year 15%."
+        }
+      },
+      "policy": {
+        "commit": "c52f1161349e6a76463156fea39bce191951b915",
+        "cells": {
+          "carrier": "42",
+          "outputs": "One",
+          "bare": "Not permitted",
+          "min_relay": "1,000 sat/kvB",
+          "incremental": "1,000 sat/kvB",
+          "rbf": "Always",
+          "package": "No cluster constant in policy.h",
+          "full_count": "true",
+          "data_weight": "4",
+          "reject_tokens": "true",
+          "reject_parasites": "true",
+          "dust_dynamic": "off",
+          "subdust": "No constant in policy.h",
+          "spk_reuse": "allow"
+        }
+      }
+    },
+    {
+      "slug": "bitcoin-roots",
+      "name": "Bitcoin Roots",
+      "lede": "A patch series on Bitcoin Core v32.1 that carries selected policy features from the Knots 29.3.knots20260507 line. The README names the Plan B Foundation as maintainer.",
+      "lineage": {
+        "label": "Satoshi lineage",
+        "text": "Bitcoin Roots is a patch series on Bitcoin Core."
+      },
+      "age": "",
+      "age_from": "",
+      "governance": {
+        "label": "Foundation, one signing key",
+        "detail": "Plan B Foundation. Every new commit is signed with one key.",
+        "basis": "README maintenance section and contrib/roots/README.md signing rule at 12a50ee10a.",
+        "history": "Bitcoin Roots is a patch series on Bitcoin Core v32.1 that carries selected policy features from the Knots 29.3.knots20260507 code line. Of 4,293 commits since Core v32.1, 3,315 were committed by luke-jr and 506 by fanquake, carried from Knots and Core. jaromil committed 248. The README names the Plan B Foundation as maintainer, under three named people, and the maintainer workflow requires every new commit to be signed with one key."
+      },
+      "assurance": {
+        "score": 4,
+        "max": 12,
+        "percent": 33,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "test_vectors",
+            "status": "yes",
+            "points": 2,
+            "text": "Core's JSON vectors, carried in the tree",
+            "source": "https://github.com/LuganoPlanB/bitcoin-roots/tree/f0393f2688656ba544b40fe508db909152201c18/src/test/data"
+          },
+          {
+            "id": "property_tests",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "fuzzing",
+            "status": "yes",
+            "points": 2,
+            "text": "Core's fuzz harnesses, carried in the tree",
+            "source": "https://github.com/LuganoPlanB/bitcoin-roots/tree/f0393f2688656ba544b40fe508db909152201c18/src/test/fuzz"
+          },
+          {
+            "id": "formal_verification",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "differential",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          }
+        ]
+      },
+      "verification": {
+        "repo": "LuganoPlanB/bitcoin-roots (release v32.1-roots.1, untagged)",
+        "commit": "f0393f2688"
+      },
+      "release": {
+        "text": "6 of 7 met",
+        "met": 6,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "met",
+            "evidence_url": "https://github.com/LuganoPlanB/bitcoin-roots/releases/tag/v31.1-roots.6"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "not_met",
+            "evidence_url": "https://github.com/LuganoPlanB/bitcoin-roots/blob/f0393f2688656ba544b40fe508db909152201c18/README.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "met",
+            "evidence_url": "https://github.com/LuganoPlanB/bitcoin-roots/releases/tag/v31.1-roots.6"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "met",
+            "evidence_url": "https://github.com/LuganoPlanB/bitcoin-roots/releases/tag/v31.1-roots.6"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "met",
+            "evidence_url": "https://github.com/LuganoPlanB/bitcoin-roots/blob/f0393f2688656ba544b40fe508db909152201c18/SECURITY.md"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "met",
+            "evidence_url": "https://github.com/LuganoPlanB/bitcoin-roots/releases/tag/v31.1-roots.6"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "met",
+            "evidence_url": "https://github.com/LuganoPlanB/bitcoin-roots/releases/tag/v31.1-roots.6"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "tag",
+            "tag": "tracks-core",
+            "evidence_url": "https://github.com/LuganoPlanB/bitcoin-roots/blob/f0393f2688656ba544b40fe508db909152201c18/README.md"
+          }
+        ]
+      },
+      "stack": {
+        "repo": "LuganoPlanB/bitcoin-roots",
+        "commit": "f0393f2688656ba544b40fe508db909152201c18",
+        "license": "MIT",
+        "languages": "C++, Python, C",
+        "direct_deps": 8,
+        "deps_names": "Boost and SQLite, plus six libraries compiled from this tree whose upstream is not Bitcoin Core: crc32c, ctaes, leveldb, minisketch, secp256k1, and UniValue. Cap'n Proto links only into the multiprocess binaries, not the default bitcoind. Counted 2026-11-27 from the link line at this pin.",
+        "vendored": "6 subtrees, about 111,000 lines",
+        "sources": {
+          "license": "https://github.com/LuganoPlanB/bitcoin-roots/blob/f0393f2688656ba544b40fe508db909152201c18/COPYING",
+          "languages": "https://github.com/LuganoPlanB/bitcoin-roots/tree/f0393f2688656ba544b40fe508db909152201c18/",
+          "dependencies": "https://github.com/LuganoPlanB/bitcoin-roots/blob/f0393f2688656ba544b40fe508db909152201c18/src/CMakeLists.txt",
+          "vendored": "https://github.com/LuganoPlanB/bitcoin-roots/tree/f0393f2688656ba544b40fe508db909152201c18/src"
+        }
+      },
+      "size": {
+        "commit": "f0393f2688656ba544b40fe508db909152201c18",
+        "instrument": "Rebuilt counter, no rules cut",
+        "shallow": true,
+        "values": {
+          "implementation_code": {
+            "value": 155040,
+            "text": "155,040",
+            "status": "measured"
+          },
+          "program_code": {
+            "value": 155040,
+            "text": "155,040",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": null,
+            "text": "not measured",
+            "status": "not-measured",
+            "note": "The file list behind Bitcoin Core's 6.3% rules share is not stored beside that cell, so the cut was not replayed on this pin."
+          },
+          "mixed_share": {
+            "value": null,
+            "text": "not measured",
+            "status": "not-measured"
+          },
+          "test_per_implementation": {
+            "value": 1,
+            "text": "1.00",
+            "status": "measured"
+          },
+          "vendored_code": {
+            "value": 111244,
+            "text": "111,244",
+            "status": "measured"
+          },
+          "locale_code": {
+            "value": 286741,
+            "text": "286,741",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 39.9,
+            "text": "39.9%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 55,
+            "text": "55",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "f0393f2688656ba544b40fe508db909152201c18",
+        "measured_at": "2026-11-12",
+        "fuzz_targets": {
+          "value": 242,
+          "text": "242",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. bitcoin-roots: 242 FUZZ_TARGET("
+        },
+        "test_insource": {
+          "value": 51210,
+          "text": "51,210",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 80972,
+          "text": "80,972",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 51210,
+          "text": "51,210",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 80972,
+          "text": "80,972",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 22278,
+          "text": "22,278",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 154460,
+          "text": "154,460",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 10,
+          "text": "10",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 17,
+          "text": "17",
+          "status": "measured",
+          "note": "Counted 2026-11-25 on LuganoPlanB/bitcoin-roots main, tip 2026-11-25. Author dates 2025-11-25 through 2026-11-25. A commit already in bitcoin/bitcoin, or a commit that repeats a Core commit's subject and author email, is Core's and is not counted. The remaining commits have 17 human authors. Identical email addresses are one author. The private mailmap was not applied. The branch carries the upstream commit stream, which is why counting every author in that history gave 155."
+        },
+        "releases_12m": {
+          "value": 14,
+          "text": "14",
+          "status": "measured",
+          "note": "git tags in the window by creatordate, excluding names that contain / (Go module subpath tags)"
+        },
+        "ci_workflows": {
+          "value": 4,
+          "text": "4",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 35,
+          "text": "35",
+          "status": "measured",
+          "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list. nightly.yml/linux-assurance: nightly.yml: default suite=all linux matrix; nightly.yml/sanitizers: nightly.yml: default suite=all sanitizer matrix"
+        },
+        "repo_set": "landing share repo (single tree)",
+        "plugin_system": {
+          "value": "no",
+          "text": "no",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "Same Core IPC/multiprocess layout (doc/multiprocess.md, src/ipc/). No loadable plugin API found.",
+        "release_lines_12m": {
+          "value": 3,
+          "text": "3",
+          "status": "measured",
+          "note": "3 release series: 29, first tag v29.3.knots20260507 on 2026-09-08; 30, first tag v30.3-roots.1 on 2026-10-08; 31, first tag v31.1-roots.1 on 2026-10-13."
+        },
+        "shipped_12m": {
+          "value": 13,
+          "text": "13",
+          "status": "measured",
+          "note": "13 shipped releases in the window, on the same tag rules as the release series."
+        },
+        "release_year": {
+          "value": 67,
+          "text": "67%",
+          "status": "measured",
+          "note": "Series fit 0.67 from 3 series. Shipment fill 13/13. Year 67%."
+        }
+      },
+      "policy": {
+        "commit": "f0393f2688656ba544b40fe508db909152201c18",
+        "cells": {
+          "carrier": "83 vbytes",
+          "outputs": "One",
+          "bare": "Not permitted",
+          "min_relay": "1,000 sat/kvB",
+          "incremental": "100 sat/kvB",
+          "rbf": "Always",
+          "package": "Cluster 64, 101 kvB",
+          "full_count": "true",
+          "data_weight": "4",
+          "reject_tokens": "false",
+          "reject_parasites": "true",
+          "dust_dynamic": "off",
+          "subdust": "true",
+          "spk_reuse": "allow"
+        }
+      }
+    },
+    {
+      "slug": "bitcoin-rs",
+      "name": "bitcoin-rs",
+      "lede": "An independent Bitcoin full node and an embeddable Rust workspace. It owns chainstate, storage, sync, the mempool, mining templates, and the servers.",
+      "lineage": {
+        "label": "Own codebase",
+        "text": "No derivation from Core or Knots is stated in the data."
+      },
+      "age": "5 months",
+      "age_from": "repository begins 2026-05-19",
+      "governance": {
+        "label": "Single maintainer",
+        "detail": "One account, 75.3% of commits on dev.",
+        "basis": "landing: one account, 5,714 of 7,592 commits on dev.",
+        "history": "The dev branch measured here runs from 2026-05-19 to 2026-11-06 and holds 7,592 commits. One GitHub account authored 5,714 of them and is the committer on 4,693. 926 commits name a pull request. A contributing file is in the tree."
+      },
+      "assurance": {
+        "score": 7,
+        "max": 12,
+        "percent": 58,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "test_vectors",
+            "status": "yes",
+            "points": 2,
+            "text": "Core script, tx and sighash JSON, plus BIP143 and BIP341 vectors",
+            "source": "https://github.com/gosuda/bitcoin-rs/tree/60b33f6be7c55eb27e6892cdb7770687a8e40276/crates/consensus/tests/vectors"
+          },
+          {
+            "id": "property_tests",
+            "status": "partial",
+            "points": 1,
+            "text": "The consensus crate's property tests are script-byte round trips and two Taproot key-path spends. The other proptest files are mempool, storage, wire, and mining.",
+            "source": "https://github.com/gosuda/bitcoin-rs/blob/60b33f6be7c55eb27e6892cdb7770687a8e40276/crates/consensus/tests/script_proptest.rs"
+          },
+          {
+            "id": "fuzzing",
+            "status": "yes",
+            "points": 2,
+            "text": "Targets include script evaluation, transaction validation, and block validation, plus decode and peer targets.",
+            "source": "https://github.com/gosuda/bitcoin-rs/tree/60b33f6be7c55eb27e6892cdb7770687a8e40276/fuzz"
+          },
+          {
+            "id": "formal_verification",
+            "status": "partial",
+            "points": 1,
+            "text": "Kani proofs on primitives including script and sighash; TLA+ models of components. CI runners do not run Kani",
+            "source": "https://github.com/gosuda/bitcoin-rs/blob/60b33f6be7c55eb27e6892cdb7770687a8e40276/docs/contracts/formal-verification.md"
+          },
+          {
+            "id": "differential",
+            "status": "partial",
+            "points": 1,
+            "text": "Vector, boundary, and block parity tests against libbitcoinkernel. Not a pass over the canonical chain.",
+            "source": "https://github.com/gosuda/bitcoin-rs/blob/60b33f6be7c55eb27e6892cdb7770687a8e40276/crates/consensus/tests/kernel_block_parity.rs"
+          }
+        ]
+      },
+      "verification": {
+        "repo": "gosuda/bitcoin-rs (dev)",
+        "commit": "60b33f6be7"
+      },
+      "release": {
+        "text": "0 of 7 met",
+        "met": 0,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "not_met",
+            "evidence_url": "https://github.com/gosuda/bitcoin-rs/releases"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "not_met",
+            "evidence_url": "https://github.com/gosuda/bitcoin-rs/blob/9b8e91ae1aadfaad08e7fccbfa895bcbf41c6620/README.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "not_met",
+            "evidence_url": "https://github.com/gosuda/bitcoin-rs/releases"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "not_met",
+            "evidence_url": "https://github.com/gosuda/bitcoin-rs/releases"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "not_met",
+            "evidence_url": "https://github.com/gosuda/bitcoin-rs/security/policy"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "not_met",
+            "evidence_url": "https://github.com/gosuda/bitcoin-rs/releases"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "not_met",
+            "evidence_url": "https://github.com/gosuda/bitcoin-rs/releases"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "n/a",
+            "tag": "n/a (independent tree)",
+            "evidence_url": null
+          }
+        ]
+      },
+      "stack": {
+        "repo": "gosuda/bitcoin-rs",
+        "commit": "9b8e91ae1aadfaad08e7fccbfa895bcbf41c6620",
+        "license": "Apache-2.0",
+        "languages": "Rust",
+        "direct_deps": 46,
+        "deps_names": "Third-party crates of the bitcoin-rs binary and its workspace crates",
+        "vendored": "None found",
+        "sources": {
+          "license": "https://github.com/gosuda/bitcoin-rs/blob/9b8e91ae1aadfaad08e7fccbfa895bcbf41c6620/LICENSE",
+          "languages": "https://github.com/gosuda/bitcoin-rs/tree/9b8e91ae1aadfaad08e7fccbfa895bcbf41c6620/",
+          "dependencies": "https://github.com/gosuda/bitcoin-rs/blob/9b8e91ae1aadfaad08e7fccbfa895bcbf41c6620/Cargo.lock",
+          "vendored": null
+        }
+      },
+      "size": {
+        "commit": "9b8e91ae1aadfaad08e7fccbfa895bcbf41c6620",
+        "instrument": "crate-role cut",
+        "shallow": false,
+        "values": {
+          "implementation_code": {
+            "value": 229374,
+            "text": "229,374",
+            "status": "measured"
+          },
+          "program_code": {
+            "value": 229374,
+            "text": "229,374",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": 5.5,
+            "text": "5.5%",
+            "status": "measured"
+          },
+          "mixed_share": {
+            "value": 0,
+            "text": "0.0%",
+            "status": "measured"
+          },
+          "test_per_implementation": {
+            "value": 0.69,
+            "text": "0.69",
+            "status": "measured"
+          },
+          "vendored_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "locale_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 42.2,
+            "text": "42.2%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 79,
+            "text": "79",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "9b8e91ae1aadfaad08e7fccbfa895bcbf41c6620",
+        "measured_at": "2026-11-12",
+        "fuzz_targets": {
+          "value": 23,
+          "text": "23",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. bitcoin-rs: 23 cargo-fuzz [[bin]]"
+        },
+        "test_insource": {
+          "value": 43050,
+          "text": "43,050",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 111620,
+          "text": "111,620",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 43050,
+          "text": "43,050",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 111620,
+          "text": "111,620",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 3813,
+          "text": "3,813",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 279,
+          "text": "279",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 158762,
+          "text": "158,762",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 16,
+          "text": "16",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 2,
+          "text": "2",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 17,
+          "text": "17",
+          "status": "measured",
+          "note": "Counted 2026-11-25 on gosuda/bitcoin-rs, tip 2026-11-26. The repository begins 2026-05-19. Author dates 2025-11-25 through 2026-11-25. Identical email addresses are one author. The bot filter applies. The private mailmap was not applied."
+        },
+        "releases_12m": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "git tags in the window by creatordate, excluding names that contain / (Go module subpath tags)"
+        },
+        "ci_workflows": {
+          "value": 12,
+          "text": "12",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 54,
+          "text": "54",
+          "status": "measured",
+          "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list. main.yml: parsed after quoting unquoted run: scalars; daily-fuzz.yml/fuzz: target:daily-fuzz.yml: matrix from fuzz/Cargo.toml [[bin]] (23)"
+        },
+        "repo_set": "landing share repo (single tree)",
+        "plugin_system": {
+          "value": "no",
+          "text": "no",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "No plugin or loadable module system found in the tree's docs at 9b8e91ae.",
+        "release_lines_12m": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "No tags in the window."
+        },
+        "shipped_12m": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "0 shipped releases in the window, on the same tag rules as the release series."
+        },
+        "release_year": {
+          "value": 0,
+          "text": "0%",
+          "status": "measured",
+          "note": "Series fit 0 from 0 series. Shipment fill 0/13. Year 0%."
+        }
+      },
+      "policy": {
+        "commit": "9b8e91ae1aadfaad08e7fccbfa895bcbf41c6620",
+        "cells": {
+          "carrier": "83, summed",
+          "outputs": "No one-output cap",
+          "bare": "Permitted",
+          "min_relay": "1,000 sat/kvB",
+          "incremental": "1,000 sat/kvB",
+          "rbf": "Full RBF",
+          "package": "Cluster 64, 101,000 vbytes",
+          "full_count": "not in this tree",
+          "data_weight": "not in this tree",
+          "reject_tokens": "not in this tree",
+          "reject_parasites": "not in this tree",
+          "dust_dynamic": "not in this tree",
+          "subdust": "not in this tree",
+          "spk_reuse": "not in this tree"
+        }
+      }
+    },
+    {
+      "slug": "satd",
+      "name": "satd",
+      "lede": "A Bitcoin full node in Rust, written to be compatible with Bitcoin Core. Its Rust consensus engine decides by default, and libbitcoinkernel shadow-checks scripts.",
+      "lineage": {
+        "label": "Own codebase",
+        "text": "No derivation from Core or Knots is stated in the data."
+      },
+      "age": "7 months",
+      "age_from": "repository from 2026-03-17",
+      "governance": {
+        "label": "Single maintainer",
+        "detail": "One account, 97.2% of commits.",
+        "basis": "landing: bkeroack, 1,228 of 1,263.",
+        "history": "GitHub records the repository from 2026-03-17. It attributes 1,228 of 1,263 contributor commits to one person, bkeroack. The other 35 are Dependabot."
+      },
+      "assurance": {
+        "score": 5,
+        "max": 12,
+        "percent": 42,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "test_vectors",
+            "status": "yes",
+            "points": 2,
+            "text": "Core script, tx and sighash JSON, BIP341 vectors and a script-assets subset",
+            "source": "https://github.com/epochbtc/satd/tree/d2dc5cf78c086db7d8de555050ae52539cd82d5a/consensus/test-data"
+          },
+          {
+            "id": "property_tests",
+            "status": "partial",
+            "points": 1,
+            "text": "proptest in the node and policy crates; none found in the consensus crate",
+            "source": "https://github.com/epochbtc/satd/blob/d2dc5cf78c086db7d8de555050ae52539cd82d5a/satd-policy/Cargo.toml"
+          },
+          {
+            "id": "fuzzing",
+            "status": "partial",
+            "points": 1,
+            "text": "Seven targets: one block differential, two verify targets, and parsers for NAP and PSBT. No script or transaction validation target.",
+            "source": "https://github.com/epochbtc/satd/tree/d2dc5cf78c086db7d8de555050ae52539cd82d5a/fuzz"
+          },
+          {
+            "id": "formal_verification",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "differential",
+            "status": "partial",
+            "points": 1,
+            "text": "Script shadow checks against libbitcoinkernel and a block differential fuzz workflow. Not a pass over the canonical chain.",
+            "source": "https://github.com/epochbtc/satd/blob/d2dc5cf78c086db7d8de555050ae52539cd82d5a/.github/workflows/core_block_differential_fuzz.yml"
+          }
+        ]
+      },
+      "verification": {
+        "repo": "epochbtc/satd",
+        "commit": "d2dc5cf78c"
+      },
+      "release": {
+        "text": "6 of 7 met",
+        "met": 6,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "met",
+            "evidence_url": "https://github.com/epochbtc/satd/releases/tag/v0.7.1"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "met",
+            "evidence_url": "https://github.com/epochbtc/satd/blob/f0ea0e5dfa8446d9cb63fef0a22eaf5f976216ce/README.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "met",
+            "evidence_url": "https://github.com/epochbtc/satd/releases/tag/v0.7.1"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "not_met",
+            "evidence_url": "https://github.com/epochbtc/satd/releases/tag/v0.7.1"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "met",
+            "evidence_url": "https://github.com/epochbtc/satd/blob/f0ea0e5dfa8446d9cb63fef0a22eaf5f976216ce/SECURITY.md"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "met",
+            "evidence_url": "https://github.com/epochbtc/satd/releases/tag/v0.7.1"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "met",
+            "evidence_url": "https://github.com/epochbtc/satd/releases/tag/v0.7.1"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "n/a",
+            "tag": "n/a (independent tree)",
+            "evidence_url": null
+          }
+        ]
+      },
+      "stack": {
+        "repo": "epochbtc/satd",
+        "commit": "f0ea0e5dfa8446d9cb63fef0a22eaf5f976216ce",
+        "license": "MIT",
+        "languages": "Rust, Go",
+        "direct_deps": 65,
+        "deps_names": "Third-party crates of the satd binary and its workspace crates",
+        "vendored": "None found",
+        "sources": {
+          "license": "https://github.com/epochbtc/satd/blob/f0ea0e5dfa8446d9cb63fef0a22eaf5f976216ce/LICENSE",
+          "languages": "https://github.com/epochbtc/satd/tree/f0ea0e5dfa8446d9cb63fef0a22eaf5f976216ce/",
+          "dependencies": "https://github.com/epochbtc/satd/blob/f0ea0e5dfa8446d9cb63fef0a22eaf5f976216ce/Cargo.lock",
+          "vendored": null
+        }
+      },
+      "size": {
+        "commit": "f0ea0e5dfa8446d9cb63fef0a22eaf5f976216ce",
+        "instrument": "crate-role cut",
+        "shallow": true,
+        "values": {
+          "implementation_code": {
+            "value": 191292,
+            "text": "191,292",
+            "status": "measured"
+          },
+          "program_code": {
+            "value": 191292,
+            "text": "191,292",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": 11.9,
+            "text": "11.9%",
+            "status": "measured"
+          },
+          "mixed_share": {
+            "value": 51.8,
+            "text": "51.8%",
+            "status": "measured"
+          },
+          "test_per_implementation": {
+            "value": 0.9,
+            "text": "0.90",
+            "status": "measured"
+          },
+          "vendored_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "locale_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 47.6,
+            "text": "47.6%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 28,
+            "text": "28",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "f0ea0e5dfa8446d9cb63fef0a22eaf5f976216ce",
+        "measured_at": "2026-11-12",
+        "fuzz_targets": {
+          "value": 7,
+          "text": "7",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. satd: 7 cargo-fuzz [[bin]]"
+        },
+        "test_insource": {
+          "value": 114716,
+          "text": "114,716",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 56124,
+          "text": "56,124",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 114716,
+          "text": "114,716",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 56124,
+          "text": "56,124",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 626,
+          "text": "626",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 171466,
+          "text": "171,466",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 13,
+          "text": "13",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 2,
+          "text": "2",
+          "status": "measured",
+          "note": "Counted 2026-11-25 on epochbtc/satd, tip 2026-11-25. The repository begins 2026-03-16. Author dates 2025-11-25 through 2026-11-25. Identical email addresses are one author. The bot filter applies."
+        },
+        "releases_12m": {
+          "value": 20,
+          "text": "20",
+          "status": "measured",
+          "note": "git tags in the window by creatordate, excluding names that contain / (Go module subpath tags)"
+        },
+        "ci_workflows": {
+          "value": 18,
+          "text": "18",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 82,
+          "text": "82",
+          "status": "measured",
+          "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list. appliance.yml/image: flavor:appliance.yml: default flavors ['core', 'desktop']; arch:appliance.yml: default arches ['amd64', 'arm64']; mutants.yml/mutate: part:mutants.yml: default 4 mutant parts from PARTS"
+        },
+        "repo_set": "landing share repo (single tree)",
+        "plugin_system": {
+          "value": "no",
+          "text": "no",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "No plugin or loadable module system found. In-tree MCP crate and webhooks are APIs, not loadable modules.",
+        "release_lines_12m": {
+          "value": 7,
+          "text": "7",
+          "status": "measured",
+          "note": "7 release series: 0.1 through 0.7. First tags v0.1.0 on 2026-05-08, v0.2.0 on 2026-05-27, v0.3.0 on 2026-06-10, v0.4.0 on 2026-07-06, v0.5.0 on 2026-08-25, v0.6.0 on 2026-10-05, v0.7.0 on 2026-10-30."
+        },
+        "shipped_12m": {
+          "value": 16,
+          "text": "16",
+          "status": "measured",
+          "note": "16 shipped releases in the window, on the same tag rules as the release series."
+        },
+        "release_year": {
+          "value": 29,
+          "text": "29%",
+          "status": "measured",
+          "note": "Series fit 0.29 from 7 series. Shipment fill 13/13. Year 29%."
+        }
+      },
+      "policy": {
+        "commit": "f0ea0e5dfa8446d9cb63fef0a22eaf5f976216ce",
+        "cells": {
+          "carrier": "100,000",
+          "outputs": "One",
+          "bare": "Permitted",
+          "min_relay": "100 sat/kvB",
+          "incremental": "100 sat/kvB",
+          "rbf": "Full RBF",
+          "package": "Cluster 64",
+          "full_count": "not in this tree",
+          "data_weight": "not in this tree",
+          "reject_tokens": "not in this tree",
+          "reject_parasites": "not in this tree",
+          "dust_dynamic": "not in this tree",
+          "subdust": "not in this tree",
+          "spk_reuse": "not in this tree"
+        }
+      }
+    },
+    {
+      "slug": "libbitcoin",
+      "name": "libbitcoin",
+      "lede": "A set of cross-platform C++ libraries for building Bitcoin applications. This row is libbitcoin-system, the foundational library the others depend on.",
+      "lineage": {
+        "label": "Own codebase",
+        "text": "No derivation from Core or Knots is stated in the data."
+      },
+      "age": "13 years",
+      "age_from": "The repository dates from 2013-05-15.",
+      "governance": {
+        "label": "Single maintainer",
+        "detail": "One maintainer, 77.7% of commits.",
+        "basis": "landing: Eric Voskuil, 8,145 of 10,489.",
+        "history": "GitHub attributes 8,145 of 10,489 commits on libbitcoin-system to one maintainer, Eric Voskuil, across 66 people. The repository dates from 2013-05-15. A code owners file is in the tree."
+      },
+      "assurance": {
+        "score": 1,
+        "max": 12,
+        "percent": 8,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "test_vectors",
+            "status": "partial",
+            "points": 1,
+            "text": "In-tree script test lists by BIP; Core's JSON files not found",
+            "source": "https://github.com/libbitcoin/libbitcoin-system/blob/b243223933c6cdb38eb59e32d6110f60743aa9c8/test/chain/script.hpp"
+          },
+          {
+            "id": "property_tests",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "fuzzing",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "formal_verification",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "differential",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          }
+        ]
+      },
+      "verification": {
+        "repo": "libbitcoin/libbitcoin-system",
+        "commit": "b243223933"
+      },
+      "release": {
+        "text": "4 of 7 met",
+        "met": 4,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "met",
+            "evidence_url": "https://github.com/libbitcoin/libbitcoin-system/releases/tag/v4.0.10491"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "met",
+            "evidence_url": "https://github.com/libbitcoin/libbitcoin-system/blob/9f9cce3086074840951cedf1d381f08112275bfd/README.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "met",
+            "evidence_url": "https://github.com/libbitcoin/libbitcoin-system/releases/tag/v4.0.10491"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "met",
+            "evidence_url": "https://github.com/libbitcoin/libbitcoin-system/releases/tag/v4.0.10491"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "not_met",
+            "evidence_url": "https://github.com/libbitcoin/libbitcoin-system/security/policy"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "not_met",
+            "evidence_url": "https://github.com/libbitcoin/libbitcoin-system/releases/tag/v4.0.10491"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "not_met",
+            "evidence_url": "https://github.com/libbitcoin/libbitcoin-system/releases/tag/v4.0.10491"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "n/a",
+            "tag": "n/a (independent tree)",
+            "evidence_url": null
+          }
+        ]
+      },
+      "stack": {
+        "repo": "libbitcoin/libbitcoin-system",
+        "commit": "9f9cce3086074840951cedf1d381f08112275bfd",
+        "license": "AGPL-3.0-or-later",
+        "languages": "C++",
+        "direct_deps": 0,
+        "deps_names": "None. Its secp256k1 code is its own, in src/crypto/secp256k1",
+        "vendored": "None in the tree (0 lines). src/crypto/secp256k1 is first-party libbitcoin code",
+        "sources": {
+          "license": "https://github.com/libbitcoin/libbitcoin-system/blob/9f9cce3086074840951cedf1d381f08112275bfd/COPYING",
+          "languages": "https://github.com/libbitcoin/libbitcoin-system/tree/9f9cce3086074840951cedf1d381f08112275bfd/",
+          "dependencies": "https://github.com/libbitcoin/libbitcoin-system/tree/9f9cce3086074840951cedf1d381f08112275bfd/src/crypto/secp256k1",
+          "vendored": "https://github.com/libbitcoin/libbitcoin-system/tree/9f9cce3086074840951cedf1d381f08112275bfd/src/crypto/secp256k1"
+        }
+      },
+      "size": {
+        "commit": "9f9cce3086074840951cedf1d381f08112275bfd",
+        "instrument": "repository-role cut",
+        "shallow": true,
+        "values": {
+          "implementation_code": {
+            "value": 314326,
+            "text": "314,326",
+            "status": "measured"
+          },
+          "program_code": {
+            "value": 302339,
+            "text": "302,339",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 11987,
+            "text": "11,987",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": 4.9,
+            "text": "4.9%",
+            "status": "measured"
+          },
+          "mixed_share": {
+            "value": 37.4,
+            "text": "37.4%",
+            "status": "measured"
+          },
+          "test_per_implementation": {
+            "value": 0.35,
+            "text": "0.35",
+            "status": "measured"
+          },
+          "vendored_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured",
+            "note": "No vendor/ or third-party library subtree in the pinned tree. src/crypto/secp256k1 is first-party libbitcoin code (AGPL, libbitcoin copyright), not a bundled copy of libsecp256k1."
+          },
+          "locale_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 16.5,
+            "text": "16.5%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 253,
+            "text": "253",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "9f9cce3086074840951cedf1d381f08112275bfd",
+        "measured_at": "2026-11-12",
+        "fuzz_targets": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. none found"
+        },
+        "test_insource": {
+          "value": 10,
+          "text": "10",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 109815,
+          "text": "109,815",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 10,
+          "text": "10",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 109815,
+          "text": "109,815",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 109825,
+          "text": "109,825",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 12,
+          "text": "12",
+          "status": "measured",
+          "note": "Counted 2026-11-25 on libbitcoin/libbitcoin-system, tip 2026-11-25. Author dates 2025-11-25 through 2026-11-25. Identical email addresses are one author. The private mailmap was not applied."
+        },
+        "releases_12m": {
+          "value": 9,
+          "text": "9",
+          "status": "measured",
+          "note": "git tags in the window by creatordate, excluding names that contain / (Go module subpath tags)"
+        },
+        "ci_workflows": {
+          "value": 2,
+          "text": "2",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 22,
+          "text": "22",
+          "status": "measured",
+          "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list."
+        },
+        "repo_set": "landing share repo (single tree)",
+        "plugin_system": {
+          "value": "no",
+          "text": "no",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "README: a toolkit of separately cloned C++ libraries, not a runtime module system in this libbitcoin-system row.",
+        "release_lines_12m": {
+          "value": 1,
+          "text": "1",
+          "status": "measured",
+          "note": "1 release series: 4, first tag v4.0.10211 on 2026-10-14. Later 4.0 build tags are the same series."
+        },
+        "shipped_12m": {
+          "value": 9,
+          "text": "9",
+          "status": "measured",
+          "note": "9 shipped releases in the window, on the same tag rules as the release series."
+        },
+        "release_year": {
+          "value": 69,
+          "text": "69%",
+          "status": "measured",
+          "note": "Series fit 1 from 1 series. Shipment fill 9/13. Year 69%."
+        }
+      },
+      "policy": {
+        "commit": "9f9cce3086074840951cedf1d381f08112275bfd",
+        "cells": {
+          "carrier": "not in this tree",
+          "outputs": "not in this tree",
+          "bare": "not in this tree",
+          "min_relay": "not in this tree",
+          "incremental": "not in this tree",
+          "rbf": "not in this tree",
+          "package": "not in this tree",
+          "full_count": "not in this tree",
+          "data_weight": "not in this tree",
+          "reject_tokens": "not in this tree",
+          "reject_parasites": "not in this tree",
+          "dust_dynamic": "not in this tree",
+          "subdust": "not in this tree",
+          "spk_reuse": "not in this tree"
+        }
+      }
+    },
+    {
+      "slug": "hornet",
+      "name": "Hornet",
+      "lede": "A minimal executable specification of Bitcoin's consensus rules, in declarative C++ and a domain-specific language. It includes a lightweight node that can perform initial block download.",
+      "lineage": {
+        "label": "Own codebase",
+        "text": "No derivation from Core or Knots is stated in the data."
+      },
+      "age": "18 months",
+      "age_from": "from 2025-05-03 to 2026-04-15",
+      "governance": {
+        "label": "Single maintainer",
+        "detail": "One author, every commit.",
+        "basis": "landing: Toby Sharp, every commit.",
+        "history": "The repository holds 268 commits, from 2025-05-03 to 2026-04-15. All of them are Toby Sharp, under four email addresses. 32 commits name a pull request. The tree has no contributing file and no code owners file."
+      },
+      "assurance": {
+        "score": 1,
+        "max": 12,
+        "percent": 8,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "partial",
+            "points": 1,
+            "text": "Executable declarative spec of block validation rules, in C++ and a DSL",
+            "source": "https://github.com/tobysharp/hornet/blob/151462fa5ceece39c159674886dcfa6cfe9b1234/docs/spec.md"
+          },
+          {
+            "id": "test_vectors",
+            "status": "not found",
+            "points": 0,
+            "text": "The pin has its own consensus tests. They are not Core's script corpus or the transaction valid and invalid corpora.",
+            "source": "https://github.com/tobysharp/hornet/tree/151462fa5ceece39c159674886dcfa6cfe9b1234/tests"
+          },
+          {
+            "id": "property_tests",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "fuzzing",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "formal_verification",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "differential",
+            "status": "not found",
+            "points": 0,
+            "text": "A test downloads mainnet block 481,824 from bitcoind and checks Hornet's merkle root against that block's header. It does not compare accept or reject with Core.",
+            "source": "https://github.com/tobysharp/hornet/blob/151462fa5ceece39c159674886dcfa6cfe9b1234/tests/integration/validation/merkle_root_validation_test.cpp"
+          }
+        ]
+      },
+      "verification": {
+        "repo": "tobysharp/hornet",
+        "commit": "151462fa5c"
+      },
+      "release": {
+        "text": "1 of 7 met",
+        "met": 1,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "not_met",
+            "evidence_url": "https://github.com/tobysharp/hornet/releases"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "met",
+            "evidence_url": "https://github.com/tobysharp/hornet/blob/151462fa5ceece39c159674886dcfa6cfe9b1234/README.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "not_met",
+            "evidence_url": "https://github.com/tobysharp/hornet/releases"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "not_met",
+            "evidence_url": "https://github.com/tobysharp/hornet/releases"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "not_met",
+            "evidence_url": "https://github.com/tobysharp/hornet/security/policy"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "not_met",
+            "evidence_url": "https://github.com/tobysharp/hornet/releases"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "not_met",
+            "evidence_url": "https://github.com/tobysharp/hornet/releases"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "n/a",
+            "tag": "n/a (independent tree)",
+            "evidence_url": null
+          }
+        ]
+      },
+      "stack": {
+        "repo": "tobysharp/hornet",
+        "commit": "151462fa5ceece39c159674886dcfa6cfe9b1234",
+        "license": "MIT",
+        "languages": "C++, Python",
+        "direct_deps": 1,
+        "deps_names": "liburing",
+        "vendored": "None in the tree (0 lines). googletest and benchmark are git submodules for tests",
+        "sources": {
+          "license": "https://github.com/tobysharp/hornet/blob/151462fa5ceece39c159674886dcfa6cfe9b1234/LICENSE",
+          "languages": "https://github.com/tobysharp/hornet/tree/151462fa5ceece39c159674886dcfa6cfe9b1234/",
+          "dependencies": "https://github.com/tobysharp/hornet/blob/151462fa5ceece39c159674886dcfa6cfe9b1234/CMakeLists.txt",
+          "vendored": "https://github.com/tobysharp/hornet/tree/151462fa5ceece39c159674886dcfa6cfe9b1234/extern"
+        }
+      },
+      "size": {
+        "commit": "151462fa5ceece39c159674886dcfa6cfe9b1234",
+        "instrument": "no rules cut",
+        "shallow": false,
+        "values": {
+          "implementation_code": {
+            "value": 14200,
+            "text": "14,200",
+            "status": "measured"
+          },
+          "program_code": {
+            "value": 14200,
+            "text": "14,200",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": null,
+            "text": "no cut",
+            "status": "no-cut"
+          },
+          "mixed_share": {
+            "value": null,
+            "text": "no cut",
+            "status": "no-cut"
+          },
+          "test_per_implementation": {
+            "value": 0.51,
+            "text": "0.51",
+            "status": "measured"
+          },
+          "vendored_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured",
+            "note": "extern/googletest and extern/benchmark are git submodules for tests; both are empty gitlinks in the pinned tree, so no vendored lines are present."
+          },
+          "locale_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 0,
+            "text": "0.0%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 38,
+            "text": "38",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "151462fa5ceece39c159674886dcfa6cfe9b1234",
+        "measured_at": "2026-11-12",
+        "fuzz_targets": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. none found"
+        },
+        "test_insource": {
+          "value": 127,
+          "text": "127",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 7156,
+          "text": "7,156",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 127,
+          "text": "127",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 7156,
+          "text": "7,156",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 7283,
+          "text": "7,283",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 2,
+          "text": "2",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 4,
+          "text": "4",
+          "status": "measured",
+          "note": "Counted 2026-11-25 on tobysharp/hornet, tip 2026-11-15. Oldest visible commit 2025-12-14, inside the 12-month window. Identical email addresses are one author."
+        },
+        "releases_12m": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "git tags in the window by creatordate, excluding names that contain / (Go module subpath tags)"
+        },
+        "ci_workflows": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "no .github/workflows directory"
+        },
+        "repo_set": "landing share repo (single tree)",
+        "plugin_system": {
+          "value": "no",
+          "text": "no",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "No plugin or loadable module system found in the tree's docs at 151462fa.",
+        "release_lines_12m": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "No tags in the window."
+        },
+        "shipped_12m": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "0 shipped releases in the window, on the same tag rules as the release series."
+        },
+        "release_year": {
+          "value": 0,
+          "text": "0%",
+          "status": "measured",
+          "note": "Series fit 0 from 0 series. Shipment fill 0/13. Year 0%."
+        }
+      },
+      "policy": {
+        "commit": "151462fa5ceece39c159674886dcfa6cfe9b1234",
+        "cells": {
+          "carrier": "not in this tree",
+          "outputs": "not in this tree",
+          "bare": "not in this tree",
+          "min_relay": "not in this tree",
+          "incremental": "not in this tree",
+          "rbf": "not in this tree",
+          "package": "not in this tree",
+          "full_count": "not in this tree",
+          "data_weight": "not in this tree",
+          "reject_tokens": "not in this tree",
+          "reject_parasites": "not in this tree",
+          "dust_dynamic": "not in this tree",
+          "subdust": "not in this tree",
+          "spk_reuse": "not in this tree"
+        }
+      }
+    },
+    {
+      "slug": "floresta",
+      "name": "Floresta",
+      "lede": "A lightweight Bitcoin client that runs as a fully validating node or embeds as a library. It implements Utreexo, and it validates with libbitcoinkernel instead of its own script interpreter.",
+      "lineage": {
+        "label": "Own codebase",
+        "text": "No derivation from Core or Knots is stated in the data."
+      },
+      "age": "3 years",
+      "age_from": "The repository dates from 2022-11-22.",
+      "governance": {
+        "label": "Not classified",
+        "detail": "Largest share under half. No rule file read.",
+        "basis": "landing: Davidson-Souza, 712 of 1,523 (46.7%).",
+        "history": "GitHub attributes 712 of 1,523 contributor commits to Davidson-Souza, across 75 people. The repository dates from 2022-11-22."
+      },
+      "assurance": {
+        "score": 3,
+        "max": 10,
+        "percent": 30,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "test_vectors",
+            "status": "yes",
+            "points": 2,
+            "text": "Core script, tx and sighash JSON and BIP341 vectors",
+            "source": "https://github.com/getfloresta/Floresta/tree/cdbcf5a13cba2b0aab505977ba413f707bc06290/crates/floresta-chain/testdata/bitcoin-core/data"
+          },
+          {
+            "id": "property_tests",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "fuzzing",
+            "status": "partial",
+            "points": 1,
+            "text": "Fifteen targets for decode, addresses, and peer messages, plus a merkle root and a utreexo proof. No script, transaction, or block validation target.",
+            "source": "https://github.com/getfloresta/Floresta/tree/cdbcf5a13cba2b0aab505977ba413f707bc06290/fuzz"
+          },
+          {
+            "id": "formal_verification",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "differential",
+            "status": "n/a",
+            "points": null,
+            "text": "Script validation uses libbitcoinkernel, so this row has no separate script verdict to compare with Core.",
+            "source": "https://github.com/getfloresta/Floresta/blob/cdbcf5a13cba2b0aab505977ba413f707bc06290/README.md"
+          }
+        ]
+      },
+      "verification": {
+        "repo": "getfloresta/Floresta",
+        "commit": "cdbcf5a13c"
+      },
+      "release": {
+        "text": "5 of 7 met",
+        "met": 5,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "met",
+            "evidence_url": "https://github.com/getfloresta/Floresta/releases/tag/v0.9.1"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "met",
+            "evidence_url": "https://github.com/getfloresta/Floresta/blob/cdbcf5a13cba2b0aab505977ba413f707bc06290/README.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "met",
+            "evidence_url": "https://github.com/getfloresta/Floresta/releases/tag/v0.9.1"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "not_met",
+            "evidence_url": "https://github.com/getfloresta/Floresta/releases/tag/v0.9.1"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "met",
+            "evidence_url": "https://github.com/getfloresta/Floresta/blob/cdbcf5a13cba2b0aab505977ba413f707bc06290/SECURITY.md"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "met",
+            "evidence_url": "https://github.com/getfloresta/Floresta/releases/tag/v0.9.1"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "not_met",
+            "evidence_url": "https://github.com/getfloresta/Floresta/releases/tag/v0.9.1"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "n/a",
+            "tag": "n/a (independent tree)",
+            "evidence_url": null
+          }
+        ]
+      },
+      "stack": {
+        "repo": "getfloresta/Floresta",
+        "commit": "cdbcf5a13cba2b0aab505977ba413f707bc06290",
+        "license": "MIT OR Apache-2.0",
+        "languages": "Rust, Python",
+        "direct_deps": 38,
+        "deps_names": "Third-party crates of florestad and its workspace crates, including proc-macro2, quote and syn through floresta-proc-macro",
+        "vendored": "None found",
+        "sources": {
+          "license": "https://github.com/getfloresta/Floresta/blob/cdbcf5a13cba2b0aab505977ba413f707bc06290/LICENSE.md",
+          "languages": "https://github.com/getfloresta/Floresta/tree/cdbcf5a13cba2b0aab505977ba413f707bc06290/",
+          "dependencies": "https://github.com/getfloresta/Floresta/blob/cdbcf5a13cba2b0aab505977ba413f707bc06290/Cargo.lock",
+          "vendored": null
+        }
+      },
+      "size": {
+        "commit": "cdbcf5a13cba2b0aab505977ba413f707bc06290",
+        "instrument": "no rules cut",
+        "shallow": false,
+        "values": {
+          "implementation_code": {
+            "value": 24501,
+            "text": "24,501",
+            "status": "measured",
+            "note": "Counted 2026-11-18 with tokei 14.0.0 at the pin already used for the depth row. Test lines are that row's published split. No tooling role, so program equals implementation."
+          },
+          "program_code": {
+            "value": 24501,
+            "text": "24,501",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": null,
+            "text": "no cut",
+            "status": "no-cut",
+            "note": "No published file or crate boundary for this tree. The cell is no cut, not a zero."
+          },
+          "mixed_share": {
+            "value": null,
+            "text": "no cut",
+            "status": "no-cut"
+          },
+          "test_per_implementation": {
+            "value": 0.92,
+            "text": "0.92",
+            "status": "measured",
+            "note": "22,442 test lines divided by 24,501 implementation lines. The test lines are the published depth split."
+          },
+          "vendored_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured",
+            "note": "No vendor directory in the pinned tree."
+          },
+          "locale_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 14.6,
+            "text": "14.6%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 15,
+            "text": "15",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "cdbcf5a13cba2b0aab505977ba413f707bc06290",
+        "measured_at": "2026-11-12",
+        "fuzz_targets": {
+          "value": 15,
+          "text": "15",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. floresta: 15 cargo-fuzz [[bin]]"
+        },
+        "test_insource": {
+          "value": 9436,
+          "text": "9,436",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 12227,
+          "text": "12,227",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 9436,
+          "text": "9,436",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 12227,
+          "text": "12,227",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 779,
+          "text": "779",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 22442,
+          "text": "22,442",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 5,
+          "text": "5",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 48,
+          "text": "48",
+          "status": "measured",
+          "note": "Counted 2026-11-25 on getfloresta/Floresta, tip 2026-11-25. Author dates 2025-11-25 through 2026-11-25. Identical email addresses are one author. The private mailmap was not applied. The 2026-11-12 cell was 44 with that mailmap."
+        },
+        "releases_12m": {
+          "value": 4,
+          "text": "4",
+          "status": "measured",
+          "note": "git tags in the window by creatordate, excluding names that contain / (Go module subpath tags)"
+        },
+        "ci_workflows": {
+          "value": 7,
+          "text": "7",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 15,
+          "text": "15",
+          "status": "measured",
+          "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list."
+        },
+        "repo_set": "landing share repo (single tree)",
+        "plugin_system": {
+          "value": "no",
+          "text": "no",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "Compile-time Cargo features only (zmq-server, metrics, tokio-console; default json-rpc enables compact-filters) in bin/florestad/Cargo.toml. No loadable plugin API found.",
+        "release_lines_12m": {
+          "value": 1,
+          "text": "1",
+          "status": "measured",
+          "note": "1 release series: 0.9, first tag v0.9.0 on 2026-03-31. v0.8.1 continues a series that started before the window. floresta-common-1.0.0 does not start with v and is not a node tag."
+        },
+        "shipped_12m": {
+          "value": 3,
+          "text": "3",
+          "status": "measured",
+          "note": "3 shipped releases in the window, on the same tag rules as the release series."
+        },
+        "release_year": {
+          "value": 23,
+          "text": "23%",
+          "status": "measured",
+          "note": "Series fit 1 from 1 series. Shipment fill 3/13. Year 23%."
+        }
+      },
+      "policy": {
+        "commit": "cdbcf5a13cba2b0aab505977ba413f707bc06290",
+        "cells": {
+          "carrier": "not in this tree",
+          "outputs": "not in this tree",
+          "bare": "not in this tree",
+          "min_relay": "not in this tree",
+          "incremental": "not in this tree",
+          "rbf": "not in this tree",
+          "package": "not in this tree",
+          "full_count": "not in this tree",
+          "data_weight": "not in this tree",
+          "reject_tokens": "not in this tree",
+          "reject_parasites": "not in this tree",
+          "dust_dynamic": "not in this tree",
+          "subdust": "not in this tree",
+          "spk_reuse": "not in this tree"
+        }
+      }
+    },
+    {
+      "slug": "rbitcoin",
+      "name": "rbitcoin",
+      "lede": "A Bitcoin full node in Rust for server-side use, with multi-peer initial block download, relay, optional JSON-RPC, and in-process Electrum and Esplora. Consensus and script are a pure-Rust path, around a relational archive.",
+      "lineage": {
+        "label": "Own codebase",
+        "text": "No derivation from Core or Knots is stated in the data."
+      },
+      "age": "3 months",
+      "age_from": "The repository dates from 2026-08-07.",
+      "governance": {
+        "label": "Single maintainer",
+        "detail": "One person directs the first-party code. That account and its prompting bot are 82.8% of contributor commits.",
+        "basis": "SECURITY.md: first-party code is written under one person's prompting. GitHub contributors, read 2026-11-28: rearden-grok bot 3,420 and reardencode 2,182 of 6,769.",
+        "history": "SECURITY.md says the first-party code was written by AI under the prompting of one person, the reardencode account. GitHub attributes 3,420 contributor commits to the rearden-grok bot and 2,182 to that account, 5,602 of 6,769. The next account has 371. The repository dates from 2026-08-07."
+      },
+      "assurance": {
+        "score": 4,
+        "max": 12,
+        "percent": 33,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "test_vectors",
+            "status": "partial",
+            "points": 1,
+            "text": "Core script_tests JSON; tx and sighash JSON not found",
+            "source": "https://github.com/reardencode/rbitcoin/blob/ca7bf804ed44d7efdca3da219ead6e644d35fd9e/crates/rbitcoin-consensus/tests/fixtures/script_corpus/script_tests.json"
+          },
+          {
+            "id": "property_tests",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "fuzzing",
+            "status": "yes",
+            "points": 2,
+            "text": "Targets include script and block differentials against bitcoind, plus wire and peer targets.",
+            "source": "https://github.com/reardencode/rbitcoin/tree/ca7bf804ed44d7efdca3da219ead6e644d35fd9e/fuzz/fuzz_targets"
+          },
+          {
+            "id": "formal_verification",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "differential",
+            "status": "partial",
+            "points": 1,
+            "text": "Regtest fuzz targets that spawn bitcoind and compare accept or reject, plus a VerifyScript oracle. Not a pass over the canonical chain.",
+            "source": "https://github.com/reardencode/rbitcoin/blob/ca7bf804ed44d7efdca3da219ead6e644d35fd9e/fuzz/fuzz_targets/script_verify_differential.rs"
+          }
+        ]
+      },
+      "verification": {
+        "repo": "reardencode/rbitcoin",
+        "commit": "ca7bf804ed"
+      },
+      "release": {
+        "text": "4 of 7 met",
+        "met": 4,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "met",
+            "evidence_url": "https://github.com/rbitcoin-org/rbitcoin/releases/tag/v0.9.2"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "not_met",
+            "evidence_url": "https://github.com/rbitcoin-org/rbitcoin/blob/ca7bf804ed44d7efdca3da219ead6e644d35fd9e/README.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "met",
+            "evidence_url": "https://github.com/rbitcoin-org/rbitcoin/releases/tag/v0.9.2"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "not_met",
+            "evidence_url": "https://github.com/rbitcoin-org/rbitcoin/releases/tag/v0.9.2"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "met",
+            "evidence_url": "https://github.com/rbitcoin-org/rbitcoin/blob/ca7bf804ed44d7efdca3da219ead6e644d35fd9e/SECURITY.md"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "met",
+            "evidence_url": "https://github.com/rbitcoin-org/rbitcoin/releases/tag/v0.9.2"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "not_met",
+            "evidence_url": "https://github.com/rbitcoin-org/rbitcoin/releases/tag/v0.9.2"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "n/a",
+            "tag": "n/a (independent tree)",
+            "evidence_url": null
+          }
+        ]
+      },
+      "stack": {
+        "repo": "reardencode/rbitcoin",
+        "commit": "ca7bf804ed44d7efdca3da219ead6e644d35fd9e",
+        "license": "MIT OR Apache-2.0",
+        "languages": "Rust",
+        "direct_deps": 24,
+        "deps_names": "Third-party crates of rbitcoin-node and its workspace crates",
+        "vendored": "None in the tree. Bitcoin Core is a git submodule",
+        "sources": {
+          "license": "https://github.com/reardencode/rbitcoin/blob/ca7bf804ed44d7efdca3da219ead6e644d35fd9e/LICENSE-APACHE",
+          "languages": "https://github.com/reardencode/rbitcoin/tree/ca7bf804ed44d7efdca3da219ead6e644d35fd9e/",
+          "dependencies": "https://github.com/reardencode/rbitcoin/blob/ca7bf804ed44d7efdca3da219ead6e644d35fd9e/Cargo.lock",
+          "vendored": "https://github.com/reardencode/rbitcoin/tree/ca7bf804ed44d7efdca3da219ead6e644d35fd9e/third_party"
+        }
+      },
+      "size": {
+        "commit": "ca7bf804ed44d7efdca3da219ead6e644d35fd9e",
+        "instrument": "no rules cut",
+        "shallow": false,
+        "values": {
+          "implementation_code": {
+            "value": 174786,
+            "text": "174,786",
+            "status": "measured",
+            "note": "Counted 2026-11-18 with tokei 14.0.0 at the pin already used for the depth row. Test lines are that row's published split. Bitcoin Core is a git submodule and is not in this count. No tooling role, so program equals implementation."
+          },
+          "program_code": {
+            "value": 174786,
+            "text": "174,786",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": null,
+            "text": "no cut",
+            "status": "no-cut",
+            "note": "No published file or crate boundary for this tree. The cell is no cut, not a zero."
+          },
+          "mixed_share": {
+            "value": null,
+            "text": "no cut",
+            "status": "no-cut"
+          },
+          "test_per_implementation": {
+            "value": 1.19,
+            "text": "1.19",
+            "status": "measured",
+            "note": "207,505 test lines divided by 174,786 implementation lines. The test lines are the published depth split."
+          },
+          "vendored_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured",
+            "note": "third_party/ is the vendor prefix and was empty at the pin. The Bitcoin Core submodule is not in the tree."
+          },
+          "locale_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 52.7,
+            "text": "52.7%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 40,
+            "text": "40",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "ca7bf804ed44d7efdca3da219ead6e644d35fd9e",
+        "measured_at": "2026-11-12",
+        "fuzz_targets": {
+          "value": 21,
+          "text": "21",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. rbitcoin: 21 cargo-fuzz [[bin]]"
+        },
+        "test_insource": {
+          "value": 1829,
+          "text": "1,829",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 196931,
+          "text": "196,931",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 1829,
+          "text": "1,829",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 196931,
+          "text": "196,931",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 8745,
+          "text": "8,745",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 207505,
+          "text": "207,505",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 2,
+          "text": "2",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 1,
+          "text": "1",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 29,
+          "text": "29",
+          "status": "measured",
+          "note": "Counted 2026-11-25 on reardencode/rbitcoin, tip 2026-11-25. The repository begins 2026-07-14. Author dates 2025-11-25 through 2026-11-25. Identical email addresses are one author. The bot filter applies. The private mailmap was not applied."
+        },
+        "releases_12m": {
+          "value": 10,
+          "text": "10",
+          "status": "measured",
+          "note": "git tags in the window by creatordate, excluding names that contain / (Go module subpath tags)"
+        },
+        "ci_workflows": {
+          "value": 12,
+          "text": "12",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 54,
+          "text": "54",
+          "status": "measured",
+          "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list."
+        },
+        "repo_set": "landing share repo (single tree)",
+        "plugin_system": {
+          "value": "no",
+          "text": "no",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "No plugin or loadable module system found in the tree's docs at ca7bf804.",
+        "release_lines_12m": {
+          "value": 5,
+          "text": "5",
+          "status": "measured",
+          "note": "5 release series: 0.5 through 0.9. First tags v0.5.1 on 2026-08-22, v0.6.0 on 2026-09-07, v0.7.0 on 2026-09-18, v0.8.0 on 2026-10-09, v0.9.0 on 2026-11-06."
+        },
+        "shipped_12m": {
+          "value": 10,
+          "text": "10",
+          "status": "measured",
+          "note": "10 shipped releases in the window, on the same tag rules as the release series."
+        },
+        "release_year": {
+          "value": 31,
+          "text": "31%",
+          "status": "measured",
+          "note": "Series fit 0.4 from 5 series. Shipment fill 10/13. Year 31%."
+        }
+      },
+      "policy": {
+        "commit": "ca7bf804ed44d7efdca3da219ead6e644d35fd9e",
+        "cells": {
+          "carrier": "No byte budget",
+          "outputs": "No one-output cap",
+          "bare": "Shape check does not reject it",
+          "min_relay": "100 sat/kvB",
+          "incremental": "100 sat/kvB",
+          "rbf": "Full RBF. No signal required",
+          "package": "Cluster 64, 101,000 vbytes",
+          "full_count": "not in this tree",
+          "data_weight": "not in this tree",
+          "reject_tokens": "not in this tree",
+          "reject_parasites": "not in this tree",
+          "dust_dynamic": "not in this tree",
+          "subdust": "not in this tree",
+          "spk_reuse": "not in this tree"
+        }
+      }
+    },
+    {
+      "slug": "btcd",
+      "name": "btcd",
+      "lede": "An alternative full node written in Go. It downloads, validates, and relays blocks and transactions, and it does not include a wallet.",
+      "lineage": {
+        "label": "Own codebase",
+        "text": "No derivation from Core or Knots is stated in the data."
+      },
+      "age": "13 years",
+      "age_from": "The repository dates from 2013-08-06.",
+      "governance": {
+        "label": "Not classified",
+        "detail": "Largest share under half. No rule file read.",
+        "basis": "landing: davecgh, 1,662 of 4,517 (36.8%).",
+        "history": "GitHub attributes 1,662 of 4,517 contributor commits to davecgh, across 265 people. The repository dates from 2013-08-06."
+      },
+      "assurance": {
+        "score": 4,
+        "max": 12,
+        "percent": 33,
+        "cells": [
+          {
+            "id": "formal_spec",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "test_vectors",
+            "status": "yes",
+            "points": 2,
+            "text": "Core script, tx and sighash JSON",
+            "source": "https://github.com/btcsuite/btcd/tree/dd169fe0c32a56087d28b92fff3b8cf4fb43477a/txscript/data"
+          },
+          {
+            "id": "property_tests",
+            "status": "partial",
+            "points": 1,
+            "text": "testing/quick in two test files (taproot, schnorr)",
+            "source": "https://github.com/btcsuite/btcd/blob/dd169fe0c32a56087d28b92fff3b8cf4fb43477a/txscript/taproot_test.go"
+          },
+          {
+            "id": "fuzzing",
+            "status": "partial",
+            "points": 1,
+            "text": "Go fuzz tests in wire and btcec only",
+            "source": "https://github.com/btcsuite/btcd/blob/dd169fe0c32a56087d28b92fff3b8cf4fb43477a/wire/fuzz_test.go"
+          },
+          {
+            "id": "formal_verification",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          },
+          {
+            "id": "differential",
+            "status": "not found",
+            "points": 0,
+            "text": ""
+          }
+        ]
+      },
+      "verification": {
+        "repo": "btcsuite/btcd",
+        "commit": "dd169fe0c3"
+      },
+      "release": {
+        "text": "5 of 7 met",
+        "met": 5,
+        "of": 7,
+        "not_measured": 0,
+        "checks": [
+          {
+            "id": "has_stable_release",
+            "label": "tagged non-pre release",
+            "status": "met",
+            "evidence_url": "https://github.com/btcsuite/btcd/releases/tag/v0.27.0"
+          },
+          {
+            "id": "docs_not_pre_release",
+            "label": "docs not pre-release",
+            "status": "not_met",
+            "evidence_url": "https://github.com/btcsuite/btcd/blob/dd169fe0c32a56087d28b92fff3b8cf4fb43477a/README.md"
+          },
+          {
+            "id": "stable_release_in_12m",
+            "label": "stable release in 12m",
+            "status": "met",
+            "evidence_url": "https://github.com/btcsuite/btcd/releases/tag/v0.27.0"
+          },
+          {
+            "id": "version_or_lts_policy",
+            "label": "version ≥1.0 or LTS",
+            "status": "not_met",
+            "evidence_url": "https://github.com/btcsuite/btcd/releases/tag/v0.27.0"
+          },
+          {
+            "id": "vulnerability_disclosure",
+            "label": "vuln disclosure",
+            "status": "met",
+            "evidence_url": "https://github.com/btcsuite/btcd/blob/dd169fe0c32a56087d28b92fff3b8cf4fb43477a/SECURITY.md"
+          },
+          {
+            "id": "release_notes",
+            "label": "release notes",
+            "status": "met",
+            "evidence_url": "https://github.com/btcsuite/btcd/releases/tag/v0.27.0"
+          },
+          {
+            "id": "signed_or_reproducible",
+            "label": "signed or reproducible",
+            "status": "met",
+            "evidence_url": "https://github.com/btcsuite/btcd/releases/tag/v0.27.0"
+          }
+        ],
+        "tags": [
+          {
+            "id": "upstream_track",
+            "label": "tracks an upstream line",
+            "status": "n/a",
+            "tag": "n/a (independent tree)",
+            "evidence_url": null
+          }
+        ]
+      },
+      "stack": {
+        "repo": "btcsuite/btcd",
+        "commit": "dd169fe0c32a56087d28b92fff3b8cf4fb43477a",
+        "license": "ISC",
+        "languages": "Go",
+        "direct_deps": 11,
+        "deps_names": "Direct require lines in go.mod, excluding btcd's own modules and the test-only testify and rapid",
+        "vendored": "None found",
+        "sources": {
+          "license": "https://github.com/btcsuite/btcd/blob/dd169fe0c32a56087d28b92fff3b8cf4fb43477a/LICENSE",
+          "languages": "https://github.com/btcsuite/btcd/tree/dd169fe0c32a56087d28b92fff3b8cf4fb43477a/",
+          "dependencies": "https://github.com/btcsuite/btcd/blob/dd169fe0c32a56087d28b92fff3b8cf4fb43477a/go.mod",
+          "vendored": null
+        }
+      },
+      "size": {
+        "commit": "dd169fe0c32a56087d28b92fff3b8cf4fb43477a",
+        "instrument": "no rules cut",
+        "shallow": false,
+        "values": {
+          "implementation_code": {
+            "value": 66331,
+            "text": "66,331",
+            "status": "measured",
+            "note": "Counted 2026-11-18 with tokei 14.0.0 at the pin already used for the depth row. Test lines are that row's published split. No tooling role, so program equals implementation."
+          },
+          "program_code": {
+            "value": 66331,
+            "text": "66,331",
+            "status": "measured"
+          },
+          "tooling_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "rules_share": {
+            "value": null,
+            "text": "no cut",
+            "status": "no-cut",
+            "note": "No published file or crate boundary for this tree. The cell is no cut, not a zero."
+          },
+          "mixed_share": {
+            "value": null,
+            "text": "no cut",
+            "status": "no-cut"
+          },
+          "test_per_implementation": {
+            "value": 1.02,
+            "text": "1.02",
+            "status": "measured",
+            "note": "67,879 test lines divided by 66,331 implementation lines. The test lines are the published depth split."
+          },
+          "vendored_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured",
+            "note": "No vendor directory in the pinned tree."
+          },
+          "locale_code": {
+            "value": 0,
+            "text": "0",
+            "status": "measured"
+          },
+          "share_lines_ge_1000": {
+            "value": 25.4,
+            "text": "25.4%",
+            "status": "measured"
+          },
+          "files_holding_half": {
+            "value": 33,
+            "text": "33",
+            "status": "measured"
+          }
+        }
+      },
+      "counts": {
+        "commit": "dd169fe0c32a56087d28b92fff3b8cf4fb43477a",
+        "measured_at": "2026-11-12",
+        "fuzz_targets": {
+          "value": 3,
+          "text": "3",
+          "status": "measured",
+          "note": "Declared fuzz targets at the pin. btcd: 3 FuzzXxx"
+        },
+        "test_insource": {
+          "value": 67879,
+          "text": "67,879",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_folder": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_unit": {
+          "value": 67879,
+          "text": "67,879",
+          "status": "measured",
+          "note": "Deprecated alias of test_insource. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_integration": {
+          "value": 0,
+          "text": "0",
+          "status": "measured",
+          "note": "Deprecated alias of test_folder. Folder split, not a unit-vs-integration classification: in-source tests are tests next to program sources (including in-file #[cfg(test)] and C++ src/test); test-folder tests are files under tests/, test/, e2e/, qa/, or functional/."
+        },
+        "test_fuzz": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_property": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "test_split_total": {
+          "value": 67879,
+          "text": "67,879",
+          "status": "measured"
+        },
+        "vector_files": {
+          "value": 16,
+          "text": "16",
+          "status": "measured"
+        },
+        "spec_files": {
+          "value": 0,
+          "text": "0",
+          "status": "measured"
+        },
+        "authors_12m": {
+          "value": 24,
+          "text": "24",
+          "status": "measured",
+          "note": "Counted 2026-11-25 on btcsuite/btcd, tip 2026-11-23. Author dates 2025-11-25 through 2026-11-25. Identical email addresses are one author. The private mailmap was not applied. The 2026-11-12 cell was 22 with that mailmap."
+        },
+        "releases_12m": {
+          "value": 5,
+          "text": "5",
+          "status": "measured",
+          "note": "git tags in the window by creatordate, excluding names that contain / (Go module subpath tags)"
+        },
+        "ci_workflows": {
+          "value": 3,
+          "text": "3",
+          "status": "measured"
+        },
+        "ci_jobs": {
+          "value": 8,
+          "text": "8",
+          "status": "measured",
+          "note": "GitHub Actions workflow files at the pin. Jobs expand a static matrix of lists, and a fromJSON matrix when the default non-PR value is in the same file or is the tree's cargo-fuzz [[bin]] list."
+        },
+        "repo_set": "landing share repo (single tree)",
+        "plugin_system": {
+          "value": "partial",
+          "text": "partial",
+          "status": "measured"
+        },
+        "plugin_own": {
+          "value": 2,
+          "text": "2",
+          "status": "measured"
+        },
+        "plugin_independent": {
+          "value": null,
+          "text": "not found",
+          "status": "not-found"
+        },
+        "plugin_source": "database/README.md: designed for different database backends (default ffldb). blockchain/indexers/README.md: two optional in-tree indexers (tx-by-hash, tx-by-address). Not a third-party plugin API. Independently maintained modules: not found.",
+        "plugin_names": [
+          "tx-by-hash indexer",
+          "tx-by-address indexer"
+        ],
+        "release_lines_12m": {
+          "value": 2,
+          "text": "2",
+          "status": "measured",
+          "note": "2 release series: 0.26, first non-candidate tag v0.26.0 on 2026-06-18; 0.27, first tag v0.27.0 on 2026-10-21."
+        },
+        "shipped_12m": {
+          "value": 3,
+          "text": "3",
+          "status": "measured",
+          "note": "3 shipped releases in the window, on the same tag rules as the release series."
+        },
+        "release_year": {
+          "value": 23,
+          "text": "23%",
+          "status": "measured",
+          "note": "Series fit 1 from 2 series. Shipment fill 3/13. Year 23%."
+        }
+      },
+      "policy": {
+        "commit": "dd169fe0c32a56087d28b92fff3b8cf4fb43477a",
+        "cells": {
+          "carrier": "80 bytes of pushed data",
+          "outputs": "One",
+          "bare": "Standard up to 3 keys",
+          "min_relay": "1,000 sat per 1,000 bytes",
+          "incremental": "No separate constant",
+          "rbf": "Opt-in. The existing transaction must signal",
+          "package": "No cluster constant in the policy file",
+          "full_count": "not in this tree",
+          "data_weight": "not in this tree",
+          "reject_tokens": "not in this tree",
+          "reject_parasites": "not in this tree",
+          "dust_dynamic": "not in this tree",
+          "subdust": "not in this tree",
+          "spk_reuse": "not in this tree"
+        }
+      }
+    }
+  ]
+}
