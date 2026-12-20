@@ -840,7 +840,9 @@
                 'ARCHITECTURE.md': 'architecture.html',
                 'architecture.md': 'architecture.html',
                 'THE_ORANGE_PAPER.md': 'orange-paper.html',
-                'the_orange_paper.md': 'orange-paper.html'
+                'the_orange_paper.md': 'orange-paper.html',
+                'TIERS.md': 'tiers.html',
+                'tiers.md': 'tiers.html'
             };
 
             if (toHtml[path]) {

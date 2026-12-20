@@ -20,6 +20,7 @@ const FILES = [
   "PROTOCOL.md",
   "ARCHITECTURE.md",
   "THE_ORANGE_PAPER.md",
+  "TIERS.md",
 ];
 
 function resolveSourceDir() {
