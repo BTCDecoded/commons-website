@@ -371,7 +371,7 @@
 </thead>
 <tbody>
 <tr><td>Clear boundaries</td><td>Ostrom</td><td>Repository layers run from 6-of-7 at the constitutional layers to 2-of-3 at the extension layer. Modules cannot change consensus paths.</td></tr>
-<tr><td>Proportional benefits</td><td>Ostrom</td><td>Optional-module revenue follows use. Commons Pool, a separate product, is the non-custodial mining path, and using it is a pool's choice. A Plebly donation bears cost at a public address. Adoption is not a vote, and a donation is not a vote.</td></tr>
+<tr><td>Proportional benefits</td><td>Ostrom</td><td>Optional-module revenue follows use. A Plebly donation bears cost at a public address. Adoption is not a vote, and a donation is not a vote.</td></tr>
 <tr><td>Collective choice</td><td>Ostrom</td><td>Rules that bind every participant change through the tiers. A donation does not. A reading from BTCDecoded Intelligence does not. An operator's module stack binds only that operator.</td></tr>
 <tr><td>Monitoring</td><td>Ostrom</td><td>BTCDecoded Intelligence, a separate product, searches the public coordination record and cites the source. Governance actions are designed to be signed, published to Nostr, and anchored with OpenTimestamps. That monitor is not on.</td></tr>
 <tr><td>Graduated sanctions</td><td>Ostrom</td><td>A contributor ladder runs from censure to loss of standing. A profile drawn from the public record is not a sanction. Multisig thresholds are congruence, not sanctions.</td></tr>
@@ -391,7 +391,7 @@
 <tr><td>Anti-surveillance</td><td>Cypherpunk</td><td>Status publication uses Nostr relays. Anchors use Bitcoin. The GitHub deployment uses an outbound runner.</td></tr>
 </tbody>
 </table>
-<figcaption>Ostrom, Hayek, Bitcoin, and Cypherpunk, as rows in the design. Plebly, BTCDecoded Intelligence, and Commons Pool are separate products and appear only where a principle uses them. The merge gate, the contributor ladder, and the public anchors are not on.</figcaption>
+<figcaption>Ostrom, Hayek, Bitcoin, and Cypherpunk, as rows in the design. Plebly and BTCDecoded Intelligence are separate products and appear only where a principle uses them. The merge gate, the contributor ladder, and the public anchors are not on.</figcaption>
 </figure>
 <p>The modular architecture writes Ostrom's eight principles as a cryptographic check. This is Designed. Enforcement is not on today. The bullets below are the account of each principle in this design.</p>
 <h4 class="subheading">Principle 1. Clearly Defined Boundaries.</h4>
@@ -433,14 +433,13 @@
 <h4 class="subheading">Principle 8. Nested Enterprises.</h4>
 <ul>
 <li><strong>Layers inside one ruleset.</strong> Modules operate inside the consensus boundary. The extension, application, implementation, and constitutional layers each carry their own thresholds inside one ruleset.</li>
-<li><strong>Neighboring products.</strong> Plebly, BTCDecoded Intelligence, and Commons Pool are not layers of Commons. Each governs its own work, outside the merge set. None of them changes consensus rules, and none of them counts toward a signature.</li>
+<li><strong>Neighboring products.</strong> Plebly and BTCDecoded Intelligence are not layers of Commons. Each governs its own work, outside the merge set. None of them changes consensus rules, and none of them counts toward a signature.</li>
 </ul>
-<p>The eight principles are the account of this design. <a href="#3-theoretical-framework-the-triple-foundation">Cryptographic Polycentrism</a> is how Commons encodes boundaries, congruence, nesting, and auditability. Plebly, BTCDecoded Intelligence, and Commons Pool are separate products, purpose-built so funding, reading the public record, and non-custodial mining can follow those principles. They do not replace the ruleset. Enforcement of the merge gate is not on.</p>
+<p>The eight principles are the account of this design. <a href="#3-theoretical-framework-the-triple-foundation">Cryptographic Polycentrism</a> is how Commons encodes boundaries, congruence, nesting, and auditability. Plebly and BTCDecoded Intelligence are separate products, purpose-built so funding and reading the public record can follow those principles. They do not replace the ruleset. Enforcement of the merge gate is not on.</p>
 <h3>Related products</h3>
 <p>These products sit beside Commons. They were built so a principle has somewhere to operate. They are not the ruleset, and they are not the node.</p>
 <p><strong>Plebly</strong> lists public Bitcoin development work and takes donations into on-chain escrow. The coins sit at an address a donor can check. Plebly's keys are its own. A donation is a way to bear cost. It does not change a tier, and it is not standing.</p>
 <p><strong>BTCDecoded Intelligence</strong> is cited search over Bitcoin's public coordination record: IRC, mailing lists, GitHub, forums, specs, and papers. An answer comes back with its source. Access is GitHub or Nostr, paid in Lightning, and connected over MCP. The Orange Paper remains the normative layer. A note on a public pull request is an argument a person can check. It is not a signature, and it is not on the merge path.</p>
-<p><strong>Commons Pool</strong> is non-custodial mining: a found block can pay the miner's address. It is built. It is not a live mainnet pool. Using it is a pool's choice, and that choice is not a vote.</p>
 <h2 id="4-technical-solution-the-orange-paper">4. Technical Solution: The Orange Paper</h2>
 <h3>Problem</h3>
 <p>Bitcoin's consensus rules lacked a canonical mathematical specification industry-wide (<a href="#2-problem-statement">reference-client-as-spec remains the practical default</a>). The consensus-critical denial-of-service vulnerability CVE-2018-17144 existed undetected for years: exactly the class of error formal verification and layered testing aim to prevent. Forking the reference client keeps its codebase and its merge process. Independent clients that dropped the UTXO set, or that stopped active development, do not give operators a second consensus implementation.</p>
@@ -614,7 +613,7 @@
 <h4 class="subheading">Revenue Model</h4>
 <ul>
 <li>Self-sustaining development through optional modules</li>
-<li>Channels inside Commons, with no single stream required: <strong>optional modules</strong> (operational today), <strong>module registry and distribution</strong> (not live yet; discovery and fees when deployed), <strong>governance announcement zaps</strong> (Lightning), and <strong>optional merge mining</strong> for pools that choose it. Commons Pool is the separate product for that mining path. It is built. It is not a live mainnet pool.</li>
+<li>Channels inside Commons, with no single stream required: <strong>optional modules</strong> (operational today), <strong>module registry and distribution</strong> (not live yet; discovery and fees when deployed), <strong>governance announcement zaps</strong> (Lightning), and <strong>optional merge mining</strong> for pools that choose it.</li>
 <li>Plebly is separate as well. Donations go to on-chain escrow for listed work. A donation bears cost. It is not a module fee, and it is not a vote.</li>
 <li>Use-based revenue tracks who benefits. A checkable donation is a different object from a grant concentrated in one funder.</li>
 </ul>
@@ -857,7 +856,7 @@
 <p><strong>Module registry and distribution:</strong> Planned permissionless discovery, quality signals, and developer alignment with project revenue; <strong>not live yet</strong>.</p>
 <p><strong>Governance announcement zaps:</strong> Lightning zaps attached to governance announcements fund governance operations directly and tie community support to transparent announcements.</p>
 <p><strong>Plebly:</strong> A separate product. It lists public development work and takes donations into on-chain escrow. The address is public. A donation does not buy a tier.</p>
-<p><strong>Optional merge mining:</strong> Commons Pool is the separate non-custodial mining product. It is built, and it is not a live mainnet pool. For pools that enable merge mining, that revenue is <strong>supplemental</strong>, not a prerequisite for the economic model.</p>
+<p><strong>Optional merge mining:</strong> For pools that enable merge mining, that revenue is <strong>supplemental</strong>, not a prerequisite for the economic model.</p>
 <p>These self-sustaining models align incentives with usage and adoption, making the system less vulnerable to capture than grant-dependent funding models. Commons positions as <strong>infrastructure for multiple implementations</strong>, not a reference-client replacement: success is measured by ecosystem health and adoption of the model, not market share.</p>
 <h2 id="8-failure-modes-mitigations">8. Failure Modes & Mitigations</h2>
 <h3>Governance Capture</h3>
