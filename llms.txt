@@ -10,6 +10,7 @@ For operators: download verified **`blvm`** binaries from the install page. For 
 
 - [Orange Paper](https://thebitcoincommons.org/orange-paper.html): Mathematical Bitcoin consensus specification, for any implementation
 - [Consensus Spec register](https://thebitcoincommons.org/spec.html): Numbered rule register with cross-links and visualizations
+- [Specification tiers](https://thebitcoincommons.org/tiers.html): Observable split between mainnet consensus and the other Orange Paper rule classes
 - [Consensus math](https://thebitcoincommons.org/protocol.html): Formal consensus math (Orange Paper extended spec)
 - [Implementation design](https://thebitcoincommons.org/architecture.html): Implementation algorithms and design choices: one valid approach among others
 

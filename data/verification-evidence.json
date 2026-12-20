@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-13",
+  "generated_at": "2026-12-20",
   "sources": {
     "spec_lock": {
-      "commit": "244470ccee9f864164cd8d63cd3a3113b1171413",
+      "commit": "f4d2592dda836fc097383f544bc738731ffa1141",
       "readme": "README.md",
       "mutation": "docs/MUTATION_COVERAGE.md",
       "sentences": "docs/sentence-inventory.tsv",
       "attributes": "SPEC_LOCK_COVERAGE.md"
     },
     "consensus": {
-      "commit": "0a17b131d65dcb80620a87720a66f2f12b9de985",
+      "commit": "c0a3571be51eb142dd09fe537df4e194e0720a67",
       "verification": "docs/VERIFICATION.md"
     }
   },
@@ -26,8 +26,8 @@
     {
       "id": "tool_mutation_list",
       "label": "Tool mutation list",
-      "count": 34,
-      "denominator": 34,
+      "count": 43,
+      "denominator": 43,
       "counts_as_proof": true,
       "note": "docs/MUTATION_COVERAGE.md. A different list from the body-proof pass. Every row on that list is locked."
     },
@@ -42,22 +42,22 @@
     {
       "id": "spec_locked_attributes",
       "label": "spec_locked attributes",
-      "count": 281,
+      "count": 318,
       "denominator": null,
       "counts_as_proof": false,
       "note": "The spec-lock prover and Z3 check each annotated function's contract."
     }
   ],
   "sentences": {
-    "total": 275,
+    "total": 277,
     "both": 1,
-    "lean": 15,
+    "lean": 16,
     "disputed": 1,
-    "unsupported": 258,
-    "notYet": 259,
+    "unsupported": 259,
+    "notYet": 260,
     "reasons": {
       "parse_failed": 119,
-      "model_unwritten": 137,
+      "model_unwritten": 138,
       "emitter_shape_missing": 1,
       "out_of_scope": 1,
       "spec_disputed": 1
@@ -78,7 +78,7 @@
     "locktime_types_match",
     "tx_requires_witness_script_flags"
   ],
-  "text": "spec_locked attributes: 281. The spec-lock prover and Z3 check that surface. Body proofs: 13 functions. The spec-lock prover and Z3 pass on the written body, and two edits of the body make the check fail. Tool mutation list: 34 of 34, a different list. Older written mutation list: 93 of 224, not this pass. Of 275 Orange Paper sentences, 1 is proved in Rust and Lean, 15 in Lean only, 259 not yet. 119 of those rows are prose the inventory cannot turn into a check, and 137 have no Lean model yet. 1 row is spec_disputed (theorem 6.2.3 real series) and is not a Lean proof. The Lean inventory is a separate list. These lists stay separate.",
+  "text": "spec_locked attributes: 318. The spec-lock prover and Z3 check that surface. Body proofs: 13 functions. The spec-lock prover and Z3 pass on the written body, and two edits of the body make the check fail. Tool mutation list: 43 of 43, a different list. Older written mutation list: 93 of 224, not this pass. Of 277 Orange Paper sentences, 1 is proved in Rust and Lean, 16 in Lean only, 260 not yet. 119 of those rows are prose the inventory cannot turn into a check, and 138 have no Lean model yet. 1 row is spec_disputed (theorem 6.2.3 real series) and is not a Lean proof. The Lean inventory is a separate list. These lists stay separate.",
   "passing_contract_check": {
     "counts_as_proof": false,
     "measured": false,
