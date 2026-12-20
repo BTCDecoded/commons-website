@@ -70,7 +70,7 @@
       "basis": "README at dd169fe."
     }
   ],
-  "class": "Bitcoin full-node source trees already compared on this machine, plus Bitcoin Core as the secsov baseline and Knots Legacy, Knots Untangled, Bit-Block, and Bitcoin Roots because those checkouts use Core's src layout. GridPool is outside this class. The 2026-10-01 Commons Pool note is a reward-network request.",
+  "class": "Bitcoin full-node source trees already compared on this machine, plus Bitcoin Core as the secsov baseline and Knots Legacy, Knots Untangled, Bit-Block, and Bitcoin Roots because those checkouts use Core's src layout. GridPool is outside this class.",
   "tree_methods": [
     {
       "id": "implementation_code",
